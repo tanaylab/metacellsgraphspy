@@ -132,6 +132,7 @@
     <span class="s2">"GENE_FRACTION_REGULARIZATION_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"MAX_FOLD_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS"</span><span class="p">,</span>
+    <span class="s2">"MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"SIZE_HOVER_FORMAT_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"TOP_MARKERS_COUNT_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"Via"</span><span class="p">,</span>
@@ -193,6 +194,7 @@
     <span class="s2">"get_gene_correlation_vector"</span><span class="p">,</span>
     <span class="s2">"get_gene_expression_vector"</span><span class="p">,</span>
     <span class="s2">"get_gene_is_correlated_vector"</span><span class="p">,</span>
+    <span class="s2">"get_gene_markers_correlation_vector"</span><span class="p">,</span>
     <span class="s2">"get_genes_expression_matrix"</span><span class="p">,</span>
     <span class="s2">"get_genes_fold_matrix"</span><span class="p">,</span>
     <span class="s2">"get_global_flow_order_vector"</span><span class="p">,</span>
@@ -214,6 +216,7 @@
     <span class="s2">"get_mean_total_UMIs_per_cell_vector"</span><span class="p">,</span>
     <span class="s2">"get_mean_total_UMIs_per_metacell_vector"</span><span class="p">,</span>
     <span class="s2">"get_module_regulators_hovers"</span><span class="p">,</span>
+    <span class="s2">"get_most_correlated_gene_indices"</span><span class="p">,</span>
     <span class="s2">"get_n_cells_vector"</span><span class="p">,</span>
     <span class="s2">"get_n_metacells_vector"</span><span class="p">,</span>
     <span class="s2">"get_size_vector"</span><span class="p">,</span>
@@ -260,6 +263,11 @@
 <span class="c1">#: `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.TOP_MARKERS_COUNT_FOR_GRAPHS&gt;`__</span>
 <span class="c1">#: for details.</span>
 <span class="n">TOP_MARKERS_COUNT_FOR_GRAPHS</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">TOP_MARKERS_COUNT_FOR_GRAPHS</span><span class="p">)</span>
+
+<span class="c1">#: The number of the genes most correlated with a gene which are offered to pick from. See the Julia</span>
+<span class="c1">#: `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS&gt;`__</span>
+<span class="c1">#: for details.</span>
+<span class="n">MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS</span><span class="p">)</span>
 
 <span class="c1">#: The ``hover_format`` of a size (a count): a whole number. See the Julia</span>
 <span class="c1">#: `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.SIZE_HOVER_FORMAT_FOR_GRAPHS&gt;`__</span>
@@ -1367,6 +1375,38 @@
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_from_julia_array</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">get_skeleton_gene_indices</span><span class="p">(</span><span class="n">daf</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="get_most_correlated_gene_indices">
+<a class="viewcode-back" href="../../data_sources.html#metacellsgraphspy.data_sources.get_most_correlated_gene_indices">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_most_correlated_gene_indices</span><span class="p">(</span>
+    <span class="n">daf</span><span class="p">:</span> <span class="n">DafReader</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">gene</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">genes_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">is_anti_correlated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Get the (1-based) indices of the ``genes_count`` genes most correlated with the ``gene`` (or, if</span>
+<span class="sd">    ``is_anti_correlated``, most anti-correlated with it), strongest first. See the Julia</span>
+<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_most_correlated_gene_indices&gt;`__</span>
+<span class="sd">    for details.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_from_julia_array</span><span class="p">(</span>
+        <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">get_most_correlated_gene_indices</span><span class="p">(</span>
+            <span class="n">daf</span><span class="p">,</span> <span class="n">gene</span><span class="o">=</span><span class="n">gene</span><span class="p">,</span> <span class="n">genes_count</span><span class="o">=</span><span class="n">genes_count</span><span class="p">,</span> <span class="o">**</span><span class="n">_given</span><span class="p">(</span><span class="n">is_anti_correlated</span><span class="o">=</span><span class="n">is_anti_correlated</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="get_gene_markers_correlation_vector">
+<a class="viewcode-back" href="../../data_sources.html#metacellsgraphspy.data_sources.get_gene_markers_correlation_vector">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_gene_markers_correlation_vector</span><span class="p">(</span><span class="n">daf</span><span class="p">:</span> <span class="n">DafReader</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">gene</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Get the correlation between the log expression of the ``gene`` and of each gene across the metacells of a ``daf``</span>
+<span class="sd">    repository (zero for non-marker genes). See the Julia</span>
+<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_gene_markers_correlation_vector&gt;`__</span>
+<span class="sd">    for details.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_from_julia_array</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">get_gene_markers_correlation_vector</span><span class="p">(</span><span class="n">daf</span><span class="p">,</span> <span class="n">gene</span><span class="o">=</span><span class="n">gene</span><span class="p">))</span></div>
 
 
 

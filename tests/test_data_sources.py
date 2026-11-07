@@ -135,6 +135,27 @@ def test_get_vectors() -> None:
     assert list(mg.get_vector_query(daf, query="@ metacell : n_cells", indices=[2])) == [20]
 
 
+def test_get_correlated_genes() -> None:
+    """
+    The genes most correlated (or anti-correlated) with a marker gene, and its correlations.
+    """
+    daf = _test_daf()
+    daf.set_matrix(
+        "gene",
+        "gene",
+        "correlation_between_markers",
+        np.array([[1.0, 0.5, -0.3], [0.5, 1.0, 0.2], [-0.3, 0.2, 1.0]], dtype="float32", order="F"),
+    )
+    assert list(mg.get_gene_markers_correlation_vector(daf, gene="A")) == [
+        np.float32(1.0),
+        np.float32(0.5),
+        np.float32(-0.3),
+    ]
+    assert list(mg.get_most_correlated_gene_indices(daf, gene="B", genes_count=1)) == [1]
+    assert list(mg.get_most_correlated_gene_indices(daf, gene="A", genes_count=2, is_anti_correlated=True)) == [3]
+    assert mg.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS == 200
+
+
 def test_get_matrices() -> None:
     """
     The matrix getters return ``numpy`` matrices, with the rows and columns as Julia has them.

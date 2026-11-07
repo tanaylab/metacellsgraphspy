@@ -185,6 +185,15 @@
 </li>
 
 <li class="toctree-l3">
+<a class="reference internal" href="#metacellsgraphspy.data_sources.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS">
+<code class="docutils literal notranslate">
+<span class="pre">MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS
+</span>
+</code>
+</a>
+</li>
+
+<li class="toctree-l3">
 <a class="reference internal" href="#metacellsgraphspy.data_sources.SIZE_HOVER_FORMAT_FOR_GRAPHS">
 <code class="docutils literal notranslate">
 <span class="pre">SIZE_HOVER_FORMAT_FOR_GRAPHS
@@ -734,6 +743,15 @@
 </li>
 
 <li class="toctree-l3">
+<a class="reference internal" href="#metacellsgraphspy.data_sources.get_gene_markers_correlation_vector">
+<code class="docutils literal notranslate">
+<span class="pre">get_gene_markers_correlation_vector()
+</span>
+</code>
+</a>
+</li>
+
+<li class="toctree-l3">
 <a class="reference internal" href="#metacellsgraphspy.data_sources.get_genes_expression_matrix">
 <code class="docutils literal notranslate">
 <span class="pre">get_genes_expression_matrix()
@@ -917,6 +935,15 @@
 <a class="reference internal" href="#metacellsgraphspy.data_sources.get_module_regulators_hovers">
 <code class="docutils literal notranslate">
 <span class="pre">get_module_regulators_hovers()
+</span>
+</code>
+</a>
+</li>
+
+<li class="toctree-l3">
+<a class="reference internal" href="#metacellsgraphspy.data_sources.get_most_correlated_gene_indices">
+<code class="docutils literal notranslate">
+<span class="pre">get_most_correlated_gene_indices()
 </span>
 </code>
 </a>
@@ -1784,6 +1811,56 @@ for details.
 the Julia
 
 <a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS">documentation
+</a>
+for details.
+</p>
+
+</dd>
+</dl>
+
+
+<dl class="py data">
+
+<dt class="sig sig-object py" id="metacellsgraphspy.data_sources.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS">
+
+<span class="sig-prename descclassname">
+<span class="pre">metacellsgraphspy.data_sources.
+</span>
+</span>
+<span class="sig-name descname">
+<span class="pre">MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS
+</span>
+</span>
+<span class="property">
+<span class="p">
+<span class="pre">:
+</span>
+</span>
+<span class="w"> 
+</span>
+<span class="pre">int
+</span>
+</span>
+<span class="property">
+<span class="w"> 
+</span>
+<span class="p">
+<span class="pre">=
+</span>
+</span>
+<span class="w"> 
+</span>
+<span class="pre">200
+</span>
+</span>
+<a class="headerlink" href="#metacellsgraphspy.data_sources.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS" title="Link to this definition">
+</a>
+</dt>
+
+<dd>
+<p>The number of the genes most correlated with a gene which are offered to pick from. See the Julia
+
+<a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS">documentation
 </a>
 for details.
 </p>
@@ -24285,6 +24362,120 @@ for details.
 
 <dl class="py function">
 
+<dt class="sig sig-object py" id="metacellsgraphspy.data_sources.get_gene_markers_correlation_vector">
+
+<span class="sig-prename descclassname">
+<span class="pre">metacellsgraphspy.data_sources.
+</span>
+</span>
+<span class="sig-name descname">
+<span class="pre">get_gene_markers_correlation_vector
+</span>
+</span>
+<span class="sig-paren">(
+</span>
+<em class="sig-param">
+<span class="n">
+<span class="pre">daf
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="keyword-only-separator o">
+<abbr title="Keyword-only parameters separator (PEP 3102)">
+<span class="pre">*
+</span>
+</abbr>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">gene
+</span>
+</span>
+</em>
+<span class="sig-paren">)
+</span>
+<a class="reference internal" href="_modules/metacellsgraphspy/data_sources.html#get_gene_markers_correlation_vector">
+<span class="viewcode-link">
+<span class="pre">[source]
+</span>
+</span>
+</a>
+<a class="headerlink" href="#metacellsgraphspy.data_sources.get_gene_markers_correlation_vector" title="Link to this definition">
+</a>
+</dt>
+
+<dd>
+<p>Get the correlation between the log expression of the 
+<code class="docutils literal notranslate">
+<span class="pre">gene
+</span>
+</code> and of each gene across the metacells of a 
+<code class="docutils literal notranslate">
+<span class="pre">daf
+</span>
+</code>
+repository (zero for non-marker genes). See the Julia
+
+<a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_gene_markers_correlation_vector">documentation
+</a>
+for details.
+</p>
+
+<dl class="field-list simple">
+
+<dt class="field-odd">Parameters
+<span class="colon">:
+</span>
+</dt>
+
+<dd class="field-odd">
+<ul class="simple">
+
+<li>
+<p>
+<strong>daf
+</strong> (
+<em>DafReader
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>gene
+</strong> (
+<em>str
+</em>)
+</p>
+</li>
+
+</ul>
+
+</dd>
+
+<dt class="field-even">Return type
+<span class="colon">:
+</span>
+</dt>
+
+<dd class="field-even">
+<p>
+<em>ndarray
+</em>
+</p>
+
+</dd>
+
+</dl>
+
+</dd>
+</dl>
+
+
+<dl class="py function">
+
 <dt class="sig sig-object py" id="metacellsgraphspy.data_sources.get_genes_expression_matrix">
 
 <span class="sig-prename descclassname">
@@ -29049,6 +29240,166 @@ for details.
 <strong>regulators_count
 </strong> (
 <em>int
+</em>)
+</p>
+</li>
+
+</ul>
+
+</dd>
+
+<dt class="field-even">Return type
+<span class="colon">:
+</span>
+</dt>
+
+<dd class="field-even">
+<p>
+<em>ndarray
+</em>
+</p>
+
+</dd>
+
+</dl>
+
+</dd>
+</dl>
+
+
+<dl class="py function">
+
+<dt class="sig sig-object py" id="metacellsgraphspy.data_sources.get_most_correlated_gene_indices">
+
+<span class="sig-prename descclassname">
+<span class="pre">metacellsgraphspy.data_sources.
+</span>
+</span>
+<span class="sig-name descname">
+<span class="pre">get_most_correlated_gene_indices
+</span>
+</span>
+<span class="sig-paren">(
+</span>
+<em class="sig-param">
+<span class="n">
+<span class="pre">daf
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="keyword-only-separator o">
+<abbr title="Keyword-only parameters separator (PEP 3102)">
+<span class="pre">*
+</span>
+</abbr>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">gene
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">genes_count
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">is_anti_correlated
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>
+<span class="sig-paren">)
+</span>
+<a class="reference internal" href="_modules/metacellsgraphspy/data_sources.html#get_most_correlated_gene_indices">
+<span class="viewcode-link">
+<span class="pre">[source]
+</span>
+</span>
+</a>
+<a class="headerlink" href="#metacellsgraphspy.data_sources.get_most_correlated_gene_indices" title="Link to this definition">
+</a>
+</dt>
+
+<dd>
+<p>Get the (1-based) indices of the 
+<code class="docutils literal notranslate">
+<span class="pre">genes_count
+</span>
+</code> genes most correlated with the 
+<code class="docutils literal notranslate">
+<span class="pre">gene
+</span>
+</code> (or, if
+
+<code class="docutils literal notranslate">
+<span class="pre">is_anti_correlated
+</span>
+</code>, most anti-correlated with it), strongest first. See the Julia
+
+<a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_most_correlated_gene_indices">documentation
+</a>
+for details.
+</p>
+
+<dl class="field-list simple">
+
+<dt class="field-odd">Parameters
+<span class="colon">:
+</span>
+</dt>
+
+<dd class="field-odd">
+<ul class="simple">
+
+<li>
+<p>
+<strong>daf
+</strong> (
+<em>DafReader
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>gene
+</strong> (
+<em>str
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>genes_count
+</strong> (
+<em>int
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>is_anti_correlated
+</strong> (
+<em>bool
+</em>
+<em> | 
+</em>
+<em>EllipsisType
 </em>)
 </p>
 </li>

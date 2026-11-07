@@ -59,6 +59,7 @@ __all__ = [
     "GENE_FRACTION_REGULARIZATION_FOR_GRAPHS",
     "MAX_FOLD_FOR_GRAPHS",
     "MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS",
+    "MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS",
     "SIZE_HOVER_FORMAT_FOR_GRAPHS",
     "TOP_MARKERS_COUNT_FOR_GRAPHS",
     "Via",
@@ -120,6 +121,7 @@ __all__ = [
     "get_gene_correlation_vector",
     "get_gene_expression_vector",
     "get_gene_is_correlated_vector",
+    "get_gene_markers_correlation_vector",
     "get_genes_expression_matrix",
     "get_genes_fold_matrix",
     "get_global_flow_order_vector",
@@ -141,6 +143,7 @@ __all__ = [
     "get_mean_total_UMIs_per_cell_vector",
     "get_mean_total_UMIs_per_metacell_vector",
     "get_module_regulators_hovers",
+    "get_most_correlated_gene_indices",
     "get_n_cells_vector",
     "get_n_metacells_vector",
     "get_size_vector",
@@ -187,6 +190,11 @@ MAX_FOLD_FOR_GRAPHS: float = float(jl.MetacellsGraphs.MAX_FOLD_FOR_GRAPHS)
 #: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.TOP_MARKERS_COUNT_FOR_GRAPHS>`__
 #: for details.
 TOP_MARKERS_COUNT_FOR_GRAPHS: int = int(jl.MetacellsGraphs.TOP_MARKERS_COUNT_FOR_GRAPHS)
+
+#: The number of the genes most correlated with a gene which are offered to pick from. See the Julia
+#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS>`__
+#: for details.
+MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS: int = int(jl.MetacellsGraphs.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS)
 
 #: The ``hover_format`` of a size (a count): a whole number. See the Julia
 #: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.SIZE_HOVER_FORMAT_FOR_GRAPHS>`__
@@ -1166,6 +1174,32 @@ def get_skeleton_gene_indices(daf: DafReader) -> np.ndarray:
     for details.
     """
     return _from_julia_array(jl.MetacellsGraphs.get_skeleton_gene_indices(daf))
+
+
+def get_most_correlated_gene_indices(
+    daf: DafReader, *, gene: str, genes_count: int, is_anti_correlated: bool | DefaultValue = DEFAULT
+) -> np.ndarray:
+    """
+    Get the (1-based) indices of the ``genes_count`` genes most correlated with the ``gene`` (or, if
+    ``is_anti_correlated``, most anti-correlated with it), strongest first. See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_most_correlated_gene_indices>`__
+    for details.
+    """
+    return _from_julia_array(
+        jl.MetacellsGraphs.get_most_correlated_gene_indices(
+            daf, gene=gene, genes_count=genes_count, **_given(is_anti_correlated=is_anti_correlated)
+        )
+    )
+
+
+def get_gene_markers_correlation_vector(daf: DafReader, *, gene: str) -> np.ndarray:
+    """
+    Get the correlation between the log expression of the ``gene`` and of each gene across the metacells of a ``daf``
+    repository (zero for non-marker genes). See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_gene_markers_correlation_vector>`__
+    for details.
+    """
+    return _from_julia_array(jl.MetacellsGraphs.get_gene_markers_correlation_vector(daf, gene=gene))
 
 
 # Entry masks.
