@@ -40,7 +40,7 @@ def gene_gene_graph(
 ) -> PointsGraph:
     """
     The expression of ``x_gene`` against ``y_gene``, a point per each of the ``entries`` of the ``axis`` (by default,
-    the metacells), on log scale. Both axes use the same ``log_base`` (2 by default, or linear for ``None``). By
+    the metacells), on log scale. Both axes use the same ``log_base`` (10 by default, or linear for ``None``). By
     default, both axes have the ``same_scale``, from a fraction of 0 to the ``maximum_fraction`` (by default,
     :py:obj:`~metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS`, or the data's range for ``None``). See
     the Julia

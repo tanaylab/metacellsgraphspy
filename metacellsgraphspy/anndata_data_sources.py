@@ -93,7 +93,7 @@ def ad_fill_gene_expression(
 ) -> None:
     """
     Fill the ``sinks`` with the ``gene`` expression level (see :py:func:`ad_get_gene_expression_vector`) per each of the
-    ``entries`` of the ``adata``, shown on a log scale of the ``log_base`` (2 by default, or linear for ``None``), and
+    ``entries`` of the ``adata``, shown on a log scale of the ``log_base`` (10 by default, or linear for ``None``), and
     name the entities after the ``entries``. The default ``title`` is ``<gene> fraction``. The default ``hover_format`` is
     :py:obj:`~metacellsgraphspy.data_sources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS`. This is the ``AnnData``
     counterpart of :py:func:`~metacellsgraphspy.data_sources.fill_gene_expression`.

@@ -120,7 +120,7 @@ def test_ad_fill_gene_expression() -> None:
     assert all(hover.startswith("A fraction: ") for hover in _list(graph.data.points.entities.hovers))
     assert _list(graph.data.points.entities.names) == ["M1", "M2", "M3"]
     assert graph.configuration.x_axis.title == "A fraction"
-    assert graph.configuration.x_axis.scale.log_base == sg.LogBase.Log2Base
+    assert graph.configuration.x_axis.scale.log_base == sg.LogBase.Log10Base
     assert graph.configuration.x_axis.scale.log_regularization == mg.GENE_FRACTION_REGULARIZATION_FOR_GRAPHS
 
     graph = sg.points_graph()

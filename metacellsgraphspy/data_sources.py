@@ -538,7 +538,7 @@ def put_expression_level_configuration(
     log_base: LogBase | None | DefaultValue = DEFAULT,
 ) -> None:
     """
-    Show an expression level (of a gene, or of a gene module) on a log scale of the ``log_base`` (2 by default),
+    Show an expression level (of a gene, or of a gene module) on a log scale of the ``log_base`` (10 by default),
     regularized by ``gene_fraction_regularization``, named by the ``title``. A ``log_base`` of ``None`` gives a linear
     scale. See the Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_expression_level_configuration!>`__

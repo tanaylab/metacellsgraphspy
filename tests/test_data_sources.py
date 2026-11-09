@@ -69,7 +69,7 @@ def test_function_default() -> None:
     assert mg.function_default(mg.fill_n_cells, "show_legend") is True
     assert mg.function_default(mg.fill_n_cells, "log_base") == sg.LogBase.Log10Base
     assert mg.function_default(mg.fill_is_lateral, "show_legend") is False
-    assert mg.function_default(mg.fill_gene_expression, "log_base") == sg.LogBase.Log2Base
+    assert mg.function_default(mg.fill_gene_expression, "log_base") == sg.LogBase.Log10Base
     with pytest.raises(Exception, match="no parameter"):
         mg.function_default(mg.fill_gene_expression, "title")
 
@@ -87,7 +87,7 @@ def test_fill_a_points_graph() -> None:
 
     assert _list(graph.data.x.vector) == [np.float32(0.1), np.float32(0.2), np.float32(0.3)]
     assert graph.configuration.x_axis.title == "A fraction"
-    assert graph.configuration.x_axis.scale.log_base == sg.LogBase.Log2Base
+    assert graph.configuration.x_axis.scale.log_base == sg.LogBase.Log10Base
     assert _list(graph.data.points.entities.names) == ["M1", "M2", "M3"]
     assert _list(graph.data.points.colors.vector) == ["T1", "T2", ""]
     assert graph.configuration.points.colors.palette == {"T1": "red", "T2": "blue", "": "grey"}
