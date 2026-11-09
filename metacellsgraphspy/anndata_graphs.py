@@ -19,6 +19,7 @@ from .anndata_data_sources import ad_fill_is_lateral
 from .anndata_data_sources import ad_fill_n_cells
 from .anndata_data_sources import ad_fill_type
 from .anndata_data_sources import ad_get_top_marker_gene_indices
+from .data_sources import MAXIMUM_GENE_FRACTION_FOR_GRAPHS
 from .data_sources import TOP_MARKERS_COUNT_FOR_GRAPHS
 from .data_sources import Entries
 from .heatmap_graphs import put_genes_heatmap_configuration
@@ -43,13 +44,24 @@ def ad_gene_gene_graph(
     entries: Entries | None | DefaultValue = DEFAULT,
     gene_fraction_regularization: float | DefaultValue = DEFAULT,
     log_base: LogBase | None | DefaultValue = DEFAULT,
+    same_scale: bool | DefaultValue = DEFAULT,
+    maximum_fraction: float | None | DefaultValue = DEFAULT,
 ) -> PointsGraph:
     """
     The expression of ``x_gene`` against ``y_gene``, a point per each of the ``entries`` of the ``adata``, on log scale.
-    Both axes use the same ``log_base`` (2 by default, or linear for ``None``). This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.scatter_graphs.gene_gene_graph`.
+    Both axes use the same ``log_base`` (2 by default, or linear for ``None``). By default, both axes have the
+    ``same_scale``, from a fraction of 0 to the ``maximum_fraction`` (by default,
+    :py:obj:`~metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS`, or the data's range for ``None``). This
+    is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.scatter_graphs.gene_gene_graph`.
     """
     graph = points_graph()
+    graph.configuration.same_scale = True if isinstance(same_scale, DefaultValue) else same_scale
+    if isinstance(maximum_fraction, DefaultValue):
+        maximum_fraction = MAXIMUM_GENE_FRACTION_FOR_GRAPHS
+    if maximum_fraction is not None:
+        for scale in (graph.configuration.x_axis.scale, graph.configuration.y_axis.scale):
+            scale.minimum = 0
+            scale.maximum = maximum_fraction
     ad_fill_gene_expression(
         graph.x_axis_vector_fields(),
         adata,

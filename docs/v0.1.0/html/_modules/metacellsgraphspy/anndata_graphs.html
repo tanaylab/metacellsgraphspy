@@ -92,6 +92,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.anndata_data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">ad_fill_n_cells</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.anndata_data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">ad_fill_type</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.anndata_data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">ad_get_top_marker_gene_indices</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAXIMUM_GENE_FRACTION_FOR_GRAPHS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">TOP_MARKERS_COUNT_FOR_GRAPHS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">Entries</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.heatmap_graphs</span><span class="w"> </span><span class="kn">import</span> <span class="n">put_genes_heatmap_configuration</span>
@@ -118,13 +119,24 @@
     <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">gene_fraction_regularization</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">log_base</span><span class="p">:</span> <span class="n">LogBase</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">same_scale</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">maximum_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PointsGraph</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The expression of ``x_gene`` against ``y_gene``, a point per each of the ``entries`` of the ``adata``, on log scale.</span>
-<span class="sd">    Both axes use the same ``log_base`` (2 by default, or linear for ``None``). This is the ``AnnData`` counterpart of</span>
-<span class="sd">    :py:func:`~metacellsgraphspy.scatter_graphs.gene_gene_graph`.</span>
+<span class="sd">    Both axes use the same ``log_base`` (2 by default, or linear for ``None``). By default, both axes have the</span>
+<span class="sd">    ``same_scale``, from a fraction of 0 to the ``maximum_fraction`` (by default,</span>
+<span class="sd">    :py:obj:`~metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS`, or the data's range for ``None``). This</span>
+<span class="sd">    is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.scatter_graphs.gene_gene_graph`.</span>
 <span class="sd">    """</span>
     <span class="n">graph</span> <span class="o">=</span> <span class="n">points_graph</span><span class="p">()</span>
+    <span class="n">graph</span><span class="o">.</span><span class="n">configuration</span><span class="o">.</span><span class="n">same_scale</span> <span class="o">=</span> <span class="kc">True</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">same_scale</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">)</span> <span class="k">else</span> <span class="n">same_scale</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">maximum_fraction</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
+        <span class="n">maximum_fraction</span> <span class="o">=</span> <span class="n">MAXIMUM_GENE_FRACTION_FOR_GRAPHS</span>
+    <span class="k">if</span> <span class="n">maximum_fraction</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">scale</span> <span class="ow">in</span> <span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">configuration</span><span class="o">.</span><span class="n">x_axis</span><span class="o">.</span><span class="n">scale</span><span class="p">,</span> <span class="n">graph</span><span class="o">.</span><span class="n">configuration</span><span class="o">.</span><span class="n">y_axis</span><span class="o">.</span><span class="n">scale</span><span class="p">):</span>
+            <span class="n">scale</span><span class="o">.</span><span class="n">minimum</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="n">scale</span><span class="o">.</span><span class="n">maximum</span> <span class="o">=</span> <span class="n">maximum_fraction</span>
     <span class="n">ad_fill_gene_expression</span><span class="p">(</span>
         <span class="n">graph</span><span class="o">.</span><span class="n">x_axis_vector_fields</span><span class="p">(),</span>
         <span class="n">adata</span><span class="p">,</span>

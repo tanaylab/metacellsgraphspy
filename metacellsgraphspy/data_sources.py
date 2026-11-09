@@ -57,6 +57,7 @@ __all__ = [
     "Entries",
     "FOLD_HOVER_FORMAT_FOR_GRAPHS",
     "GENE_FRACTION_REGULARIZATION_FOR_GRAPHS",
+    "MAXIMUM_GENE_FRACTION_FOR_GRAPHS",
     "MAX_FOLD_FOR_GRAPHS",
     "MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS",
     "MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS",
@@ -179,6 +180,11 @@ Via = Sequence[str]
 #: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.GENE_FRACTION_REGULARIZATION_FOR_GRAPHS>`__
 #: for details.
 GENE_FRACTION_REGULARIZATION_FOR_GRAPHS: float = float(jl.MetacellsGraphs.GENE_FRACTION_REGULARIZATION_FOR_GRAPHS)
+
+#: The top of both axes of a gene-gene graph, as a gene fraction. See the Julia
+#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS>`__
+#: for details.
+MAXIMUM_GENE_FRACTION_FOR_GRAPHS: float = float(jl.MetacellsGraphs.MAXIMUM_GENE_FRACTION_FOR_GRAPHS)
 
 #: The extreme of the color scale of the log-base-2 fold factors between gene expression and median gene expression.
 #: See the Julia

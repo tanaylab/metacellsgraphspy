@@ -959,6 +959,34 @@ whether each gene is lateral, if the
 <span class="pre">Ellipsis
 </span>
 </span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">same_scale
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">maximum_fraction
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
 </em>
 <span class="sig-paren">)
 </span>
@@ -998,12 +1026,32 @@ Both axes use the same
 <code class="docutils literal notranslate">
 <span class="pre">None
 </span>
-</code>). This is the 
+</code>). By default, both axes have the
+
+<code class="docutils literal notranslate">
+<span class="pre">same_scale
+</span>
+</code>, from a fraction of 0 to the 
+<code class="docutils literal notranslate">
+<span class="pre">maximum_fraction
+</span>
+</code> (by default,
+
+<a class="reference internal" href="data_sources.html#metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS" title="metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS">
+<code class="xref py py-obj docutils literal notranslate">
+<span class="pre">MAXIMUM_GENE_FRACTION_FOR_GRAPHS
+</span>
+</code>
+</a>, or the data’s range for 
+<code class="docutils literal notranslate">
+<span class="pre">None
+</span>
+</code>). This
+is the 
 <code class="docutils literal notranslate">
 <span class="pre">AnnData
 </span>
-</code> counterpart of
-
+</code> counterpart of 
 <a class="reference internal" href="scatter_graphs.html#metacellsgraphspy.scatter_graphs.gene_gene_graph" title="metacellsgraphspy.scatter_graphs.gene_gene_graph">
 <code class="xref py py-func docutils literal notranslate">
 <span class="pre">gene_gene_graph()
@@ -1114,6 +1162,36 @@ Both axes use the same
 <strong>log_base
 </strong> (
 <em>LogBase
+</em>
+<em> | 
+</em>
+<em>None
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>same_scale
+</strong> (
+<em>bool
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>maximum_fraction
+</strong> (
+<em>float
 </em>
 <em> | 
 </em>

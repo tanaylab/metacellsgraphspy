@@ -80,6 +80,22 @@ def test_gene_gene_graph_linear() -> None:
     assert graph.fig is not None
 
 
+def test_gene_gene_graph_scale() -> None:
+    """
+    By default both axes have the same scale, from 0 to the maximum fraction; ``None`` covers the data.
+    """
+    assert mg.MAXIMUM_GENE_FRACTION_FOR_GRAPHS == 0.02
+    graph = mg.gene_gene_graph(_test_daf(), x_gene="A", y_gene="B")
+    assert graph.configuration.same_scale
+    assert graph.configuration.x_axis.scale.minimum == 0
+    assert graph.configuration.y_axis.scale.maximum == mg.MAXIMUM_GENE_FRACTION_FOR_GRAPHS
+
+    graph = mg.gene_gene_graph(_test_daf(), x_gene="A", y_gene="B", same_scale=False, maximum_fraction=None)
+    assert not graph.configuration.same_scale
+    assert graph.configuration.x_axis.scale.minimum is None
+    assert graph.configuration.y_axis.scale.maximum is None
+
+
 def test_gene_gene_graph_of_blocks() -> None:
     """
     The axis picks which entries the points are, and the entries pick which of them are shown.

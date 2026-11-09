@@ -940,6 +940,34 @@ for details.
 <span class="pre">Ellipsis
 </span>
 </span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">same_scale
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">maximum_fraction
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
 </em>
 <span class="sig-paren">)
 </span>
@@ -979,8 +1007,28 @@ the metacells), on log scale. Both axes use the same
 <code class="docutils literal notranslate">
 <span class="pre">None
 </span>
-</code>). See the
-Julia
+</code>). By
+default, both axes have the 
+<code class="docutils literal notranslate">
+<span class="pre">same_scale
+</span>
+</code>, from a fraction of 0 to the 
+<code class="docutils literal notranslate">
+<span class="pre">maximum_fraction
+</span>
+</code> (by default,
+
+<a class="reference internal" href="data_sources.html#metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS" title="metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS">
+<code class="xref py py-obj docutils literal notranslate">
+<span class="pre">MAXIMUM_GENE_FRACTION_FOR_GRAPHS
+</span>
+</code>
+</a>, or the data’s range for 
+<code class="docutils literal notranslate">
+<span class="pre">None
+</span>
+</code>). See
+the Julia
 
 <a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.gene_gene_graph">documentation
 </a>
@@ -1102,6 +1150,36 @@ for details.
 <strong>log_base
 </strong> (
 <em>LogBase
+</em>
+<em> | 
+</em>
+<em>None
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>same_scale
+</strong> (
+<em>bool
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>maximum_fraction
+</strong> (
+<em>float
 </em>
 <em> | 
 </em>
