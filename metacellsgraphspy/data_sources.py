@@ -164,6 +164,7 @@ __all__ = [
     "put_correlation_configuration",
     "put_correlation_values",
     "put_expression_level_configuration",
+    "put_fixed_size_configuration",
     "put_fold_configuration",
     "put_size_configuration",
     "put_size_values",
@@ -1301,6 +1302,16 @@ def put_size_configuration(
     jl.MetacellsGraphs.put_size_configuration_b(
         _to_julia(sinks), **_given(title=title, show_legend=show_legend, log_base=_to_julia(log_base))
     )
+
+
+def put_fixed_size_configuration(sinks: Sinks, *, size: float) -> None:
+    """
+    Show every entity in the ``sinks`` with the same ``size`` (in pixels), instead of sizing each by its data. Only sizes
+    can be fixed. See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_fixed_size_configuration!>`__
+    for details.
+    """
+    jl.MetacellsGraphs.put_fixed_size_configuration_b(_to_julia(sinks), size=size)
 
 
 def get_size_vector(

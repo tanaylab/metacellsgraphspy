@@ -158,6 +158,15 @@ def test_get_correlated_genes() -> None:
     assert mg.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS == 200
 
 
+def test_put_fixed_size_configuration() -> None:
+    """
+    A fixed size shows every point with the same size.
+    """
+    graph = sg.points_graph()
+    mg.put_fixed_size_configuration(graph.points_sizes_vector_fields(), size=8)
+    assert graph.configuration.points.sizes.fixed == 8
+
+
 def test_get_matrices() -> None:
     """
     The matrix getters return ``numpy`` matrices, with the rows and columns as Julia has them.
