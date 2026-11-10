@@ -44,8 +44,13 @@ def test_ad_gene_gene_graph() -> None:
     assert _list(graph.data.x.vector) == [np.float32(0.1), np.float32(0.2), np.float32(0.3)]
     assert _list(graph.data.y.vector) == [np.float32(0.3), np.float32(0.2), np.float32(0.1)]
     assert _list(graph.data.points.entities.names) == ["M1", "M2", "M3"]
-    assert graph.configuration.y_axis.title == "B fraction"
+    assert graph.configuration.y_axis.title == "B percent"
+    assert graph.configuration.y_axis.scale.percent
     assert graph.fig is not None
+
+    graph = mg.ad_gene_gene_graph(_test_adata(), x_gene="A", y_gene="B", percent=False)
+    assert graph.configuration.y_axis.title == "B fraction"
+    assert not graph.configuration.x_axis.scale.percent
 
 
 def test_ad_gene_gene_graph_log_base() -> None:

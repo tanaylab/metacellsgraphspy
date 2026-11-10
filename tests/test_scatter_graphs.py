@@ -90,7 +90,12 @@ def test_gene_gene_graph_scale() -> None:
     assert graph.configuration.x_axis.scale.minimum == 0
     assert graph.configuration.y_axis.scale.maximum == mg.MAXIMUM_GENE_FRACTION_FOR_GRAPHS
 
-    graph = mg.gene_gene_graph(_test_daf(), x_gene="A", y_gene="B", same_scale=False, maximum_fraction=None)
+    assert graph.configuration.x_axis.scale.percent
+
+    graph = mg.gene_gene_graph(
+        _test_daf(), x_gene="A", y_gene="B", percent=False, same_scale=False, maximum_fraction=None
+    )
+    assert not graph.configuration.x_axis.scale.percent
     assert not graph.configuration.same_scale
     assert graph.configuration.x_axis.scale.minimum is None
     assert graph.configuration.y_axis.scale.maximum is None

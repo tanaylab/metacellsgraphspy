@@ -617,6 +617,20 @@ the entries its
 </em>, 
 <em class="sig-param">
 <span class="n">
+<span class="pre">percent
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
 <span class="pre">title
 </span>
 </span>
@@ -715,8 +729,12 @@ the entries its
 <code class="docutils literal notranslate">
 <span class="pre">None
 </span>
-</code>), and
-name the entities after the 
+</code>), as
+percents if 
+<code class="docutils literal notranslate">
+<span class="pre">percent
+</span>
+</code> (by default), and name the entities after the 
 <code class="docutils literal notranslate">
 <span class="pre">entries
 </span>
@@ -724,24 +742,38 @@ name the entities after the
 <code class="docutils literal notranslate">
 <span class="pre">title
 </span>
-</code> is 
+</code> is
+
+<code class="docutils literal notranslate">
+<span class="pre">&lt;gene&gt;
+</span> 
+<span class="pre">percent
+</span>
+</code> (or 
 <code class="docutils literal notranslate">
 <span class="pre">&lt;gene&gt;
 </span> 
 <span class="pre">fraction
 </span>
-</code>. The default 
+</code>). The default 
 <code class="docutils literal notranslate">
 <span class="pre">hover_format
 </span>
 </code> is
+
+<a class="reference internal" href="data_sources.html#metacellsgraphspy.data_sources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS" title="metacellsgraphspy.data_sources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS">
+<code class="xref py py-obj docutils literal notranslate">
+<span class="pre">EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS
+</span>
+</code>
+</a> (or
 
 <a class="reference internal" href="data_sources.html#metacellsgraphspy.data_sources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS" title="metacellsgraphspy.data_sources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS">
 <code class="xref py py-obj docutils literal notranslate">
 <span class="pre">EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
 </span>
 </code>
-</a>. This is the 
+</a>). This is the 
 <code class="docutils literal notranslate">
 <span class="pre">AnnData
 </span>
@@ -984,6 +1016,19 @@ counterpart of
 
 <li>
 <p>
+<strong>percent
+</strong> (
+<em>bool
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
 <strong>title
 </strong> (
 <em>str
@@ -1145,6 +1190,20 @@ counterpart of
 </em>, 
 <em class="sig-param">
 <span class="n">
+<span class="pre">percent
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
 <span class="pre">title
 </span>
 </span>
@@ -1229,27 +1288,42 @@ columns) of the
 <code class="docutils literal notranslate">
 <span class="pre">adata
 </span>
-</code>, shown as an expression level, and name the rows and the columns. The default 
+</code>, shown as an expression level (as percents if 
+<code class="docutils literal notranslate">
+<span class="pre">percent
+</span>
+</code>, by default), and name the rows
+and the columns. The default 
 <code class="docutils literal notranslate">
 <span class="pre">title
 </span>
-</code>
-is 
+</code> is 
+<code class="docutils literal notranslate">
+<span class="pre">percent
+</span>
+</code> (or 
 <code class="docutils literal notranslate">
 <span class="pre">fraction
 </span>
-</code>. The default 
+</code>). The default 
 <code class="docutils literal notranslate">
 <span class="pre">hover_format
 </span>
 </code> is
+
+<a class="reference internal" href="data_sources.html#metacellsgraphspy.data_sources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS" title="metacellsgraphspy.data_sources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS">
+<code class="xref py py-obj docutils literal notranslate">
+<span class="pre">EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS
+</span>
+</code>
+</a> (or
 
 <a class="reference internal" href="data_sources.html#metacellsgraphspy.data_sources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS" title="metacellsgraphspy.data_sources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS">
 <code class="xref py py-obj docutils literal notranslate">
 <span class="pre">EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
 </span>
 </code>
-</a>. This is the 
+</a>). This is the 
 <code class="docutils literal notranslate">
 <span class="pre">AnnData
 </span>
@@ -1516,6 +1590,19 @@ counterpart of
 <strong>gene_fraction_regularization
 </strong> (
 <em>float
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>percent
+</strong> (
+<em>bool
 </em>
 <em> | 
 </em>

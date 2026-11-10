@@ -110,13 +110,15 @@
     <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">gene_fraction_regularization</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">log_base</span><span class="p">:</span> <span class="n">LogBase</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">percent</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">same_scale</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">maximum_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PointsGraph</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The expression of ``x_gene`` against ``y_gene``, a point per each of the ``entries`` of the ``axis`` (by default,</span>
-<span class="sd">    the metacells), on log scale. Both axes use the same ``log_base`` (10 by default, or linear for ``None``). By</span>
-<span class="sd">    default, both axes have the ``same_scale``, from a fraction of 0 to the ``maximum_fraction`` (by default,</span>
+<span class="sd">    the metacells), on log scale. Both axes use the same ``log_base`` (10 by default, or linear for ``None``), and show</span>
+<span class="sd">    the fractions as percents if ``percent`` (by default). By default, both axes have the ``same_scale``, from a</span>
+<span class="sd">    fraction of 0 to the ``maximum_fraction`` (by default,</span>
 <span class="sd">    :py:obj:`~metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS`, or the data's range for ``None``). See</span>
 <span class="sd">    the Julia</span>
 <span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.gene_gene_graph&gt;`__</span>
@@ -132,6 +134,7 @@
                 <span class="n">entries</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">entries</span><span class="p">),</span>
                 <span class="n">gene_fraction_regularization</span><span class="o">=</span><span class="n">gene_fraction_regularization</span><span class="p">,</span>
                 <span class="n">log_base</span><span class="o">=</span><span class="n">_to_julia</span><span class="p">(</span><span class="n">log_base</span><span class="p">),</span>
+                <span class="n">percent</span><span class="o">=</span><span class="n">percent</span><span class="p">,</span>
                 <span class="n">same_scale</span><span class="o">=</span><span class="n">same_scale</span><span class="p">,</span>
                 <span class="n">maximum_fraction</span><span class="o">=</span><span class="n">maximum_fraction</span><span class="p">,</span>
             <span class="p">),</span>

@@ -44,15 +44,17 @@ def ad_gene_gene_graph(
     entries: Entries | None | DefaultValue = DEFAULT,
     gene_fraction_regularization: float | DefaultValue = DEFAULT,
     log_base: LogBase | None | DefaultValue = DEFAULT,
+    percent: bool | DefaultValue = DEFAULT,
     same_scale: bool | DefaultValue = DEFAULT,
     maximum_fraction: float | None | DefaultValue = DEFAULT,
 ) -> PointsGraph:
     """
     The expression of ``x_gene`` against ``y_gene``, a point per each of the ``entries`` of the ``adata``, on log scale.
-    Both axes use the same ``log_base`` (10 by default, or linear for ``None``). By default, both axes have the
-    ``same_scale``, from a fraction of 0 to the ``maximum_fraction`` (by default,
-    :py:obj:`~metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS`, or the data's range for ``None``). This
-    is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.scatter_graphs.gene_gene_graph`.
+    Both axes use the same ``log_base`` (10 by default, or linear for ``None``), and show the fractions as percents if
+    ``percent`` (by default). By default, both axes have the ``same_scale``, from a fraction of 0 to the
+    ``maximum_fraction`` (by default, :py:obj:`~metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS`, or the
+    data's range for ``None``). This is the ``AnnData`` counterpart of
+    :py:func:`~metacellsgraphspy.scatter_graphs.gene_gene_graph`.
     """
     graph = points_graph()
     graph.configuration.same_scale = True if isinstance(same_scale, DefaultValue) else same_scale
@@ -69,6 +71,7 @@ def ad_gene_gene_graph(
         entries=entries,
         gene_fraction_regularization=gene_fraction_regularization,
         log_base=log_base,
+        percent=percent,
     )
     ad_fill_gene_expression(
         graph.y_axis_vector_fields(),
@@ -77,6 +80,7 @@ def ad_gene_gene_graph(
         entries=entries,
         gene_fraction_regularization=gene_fraction_regularization,
         log_base=log_base,
+        percent=percent,
     )
     return graph
 

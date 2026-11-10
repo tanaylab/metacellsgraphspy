@@ -35,13 +35,15 @@ def gene_gene_graph(
     entries: Entries | None | DefaultValue = DEFAULT,
     gene_fraction_regularization: float | DefaultValue = DEFAULT,
     log_base: LogBase | None | DefaultValue = DEFAULT,
+    percent: bool | DefaultValue = DEFAULT,
     same_scale: bool | DefaultValue = DEFAULT,
     maximum_fraction: float | None | DefaultValue = DEFAULT,
 ) -> PointsGraph:
     """
     The expression of ``x_gene`` against ``y_gene``, a point per each of the ``entries`` of the ``axis`` (by default,
-    the metacells), on log scale. Both axes use the same ``log_base`` (10 by default, or linear for ``None``). By
-    default, both axes have the ``same_scale``, from a fraction of 0 to the ``maximum_fraction`` (by default,
+    the metacells), on log scale. Both axes use the same ``log_base`` (10 by default, or linear for ``None``), and show
+    the fractions as percents if ``percent`` (by default). By default, both axes have the ``same_scale``, from a
+    fraction of 0 to the ``maximum_fraction`` (by default,
     :py:obj:`~metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS`, or the data's range for ``None``). See
     the Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.gene_gene_graph>`__
@@ -57,6 +59,7 @@ def gene_gene_graph(
                 entries=_to_julia_array(entries),
                 gene_fraction_regularization=gene_fraction_regularization,
                 log_base=_to_julia(log_base),
+                percent=percent,
                 same_scale=same_scale,
                 maximum_fraction=maximum_fraction,
             ),

@@ -37,8 +37,12 @@ from somegraphspy import put_vector_names_data
 
 from .data_sources import EMPTY_CATEGORY_COLOR
 from .data_sources import EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
+from .data_sources import EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS
 from .data_sources import FOLD_HOVER_FORMAT_FOR_GRAPHS
 from .data_sources import Entries
+from .data_sources import fill_gene_expression
+from .data_sources import fill_genes_expression_matrix
+from .data_sources import function_default
 from .data_sources import put_boolean_values
 from .data_sources import put_category_configuration
 from .data_sources import put_coordinates_configuration
@@ -86,6 +90,7 @@ def ad_fill_gene_expression(
     gene: str,
     entries: Entries | None | DefaultValue = DEFAULT,
     gene_fraction_regularization: float | DefaultValue = DEFAULT,
+    percent: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     show_legend: bool | DefaultValue = DEFAULT,
     log_base: LogBase | None | DefaultValue = DEFAULT,
@@ -93,15 +98,21 @@ def ad_fill_gene_expression(
 ) -> None:
     """
     Fill the ``sinks`` with the ``gene`` expression level (see :py:func:`ad_get_gene_expression_vector`) per each of the
-    ``entries`` of the ``adata``, shown on a log scale of the ``log_base`` (10 by default, or linear for ``None``), and
-    name the entities after the ``entries``. The default ``title`` is ``<gene> fraction``. The default ``hover_format`` is
-    :py:obj:`~metacellsgraphspy.data_sources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS`. This is the ``AnnData``
+    ``entries`` of the ``adata``, shown on a log scale of the ``log_base`` (10 by default, or linear for ``None``), as
+    percents if ``percent`` (by default), and name the entities after the ``entries``. The default ``title`` is
+    ``<gene> percent`` (or ``<gene> fraction``). The default ``hover_format`` is
+    :py:obj:`~metacellsgraphspy.data_sources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS` (or
+    :py:obj:`~metacellsgraphspy.data_sources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS`). This is the ``AnnData``
     counterpart of :py:func:`~metacellsgraphspy.data_sources.fill_gene_expression`.
     """
+    if isinstance(percent, DefaultValue):
+        percent = function_default(fill_gene_expression, "percent")
     if isinstance(title, DefaultValue):
-        title = f"{gene} fraction"
+        title = f"{gene} percent" if percent else f"{gene} fraction"
     if isinstance(hover_format, DefaultValue):
-        hover_format = EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
+        hover_format = (
+            EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS if percent else EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
+        )
     entries = _sinks_entries(sinks, entries)
     put_vector_data(
         sinks,
@@ -112,6 +123,7 @@ def ad_fill_gene_expression(
     put_expression_level_configuration(
         sinks,
         gene_fraction_regularization=gene_fraction_regularization,
+        percent=percent,
         title=title,
         show_legend=show_legend,
         log_base=log_base,
@@ -141,6 +153,7 @@ def ad_fill_genes_expression_matrix(
     genes: Entries | None | DefaultValue = DEFAULT,
     entries: Entries | None | DefaultValue = DEFAULT,
     gene_fraction_regularization: float | DefaultValue = DEFAULT,
+    percent: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     show_legend: bool | DefaultValue = DEFAULT,
     log_base: LogBase | None | DefaultValue = DEFAULT,
@@ -148,15 +161,20 @@ def ad_fill_genes_expression_matrix(
 ) -> None:
     """
     Fill the ``sinks`` with the expression level of each of the ``genes`` (the rows) in each of the ``entries`` (the
-    columns) of the ``adata``, shown as an expression level, and name the rows and the columns. The default ``title``
-    is ``fraction``. The default ``hover_format`` is
-    :py:obj:`~metacellsgraphspy.data_sources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS`. This is the ``AnnData``
+    columns) of the ``adata``, shown as an expression level (as percents if ``percent``, by default), and name the rows
+    and the columns. The default ``title`` is ``percent`` (or ``fraction``). The default ``hover_format`` is
+    :py:obj:`~metacellsgraphspy.data_sources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS` (or
+    :py:obj:`~metacellsgraphspy.data_sources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS`). This is the ``AnnData``
     counterpart of :py:func:`~metacellsgraphspy.data_sources.fill_genes_expression_matrix`.
     """
+    if isinstance(percent, DefaultValue):
+        percent = function_default(fill_genes_expression_matrix, "percent")
     if isinstance(title, DefaultValue):
-        title = "fraction"
+        title = "percent" if percent else "fraction"
     if isinstance(hover_format, DefaultValue):
-        hover_format = EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
+        hover_format = (
+            EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS if percent else EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
+        )
     genes, entries = _sinks_matrix_entries(sinks, genes, entries)
     put_matrix_data(
         sinks,
@@ -167,6 +185,7 @@ def ad_fill_genes_expression_matrix(
     put_expression_level_configuration(
         sinks,
         gene_fraction_regularization=gene_fraction_regularization,
+        percent=percent,
         title=title,
         show_legend=show_legend,
         log_base=log_base,

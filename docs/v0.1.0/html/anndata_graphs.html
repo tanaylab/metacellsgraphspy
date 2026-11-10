@@ -962,6 +962,20 @@ whether each gene is lateral, if the
 </em>, 
 <em class="sig-param">
 <span class="n">
+<span class="pre">percent
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
 <span class="pre">same_scale
 </span>
 </span>
@@ -1026,32 +1040,37 @@ Both axes use the same
 <code class="docutils literal notranslate">
 <span class="pre">None
 </span>
-</code>). By default, both axes have the
+</code>), and show the fractions as percents if
 
+<code class="docutils literal notranslate">
+<span class="pre">percent
+</span>
+</code> (by default). By default, both axes have the 
 <code class="docutils literal notranslate">
 <span class="pre">same_scale
 </span>
-</code>, from a fraction of 0 to the 
+</code>, from a fraction of 0 to the
+
 <code class="docutils literal notranslate">
 <span class="pre">maximum_fraction
 </span>
-</code> (by default,
-
+</code> (by default, 
 <a class="reference internal" href="data_sources.html#metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS" title="metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS">
 <code class="xref py py-obj docutils literal notranslate">
 <span class="pre">MAXIMUM_GENE_FRACTION_FOR_GRAPHS
 </span>
 </code>
-</a>, or the data’s range for 
+</a>, or the
+data’s range for 
 <code class="docutils literal notranslate">
 <span class="pre">None
 </span>
-</code>). This
-is the 
+</code>). This is the 
 <code class="docutils literal notranslate">
 <span class="pre">AnnData
 </span>
-</code> counterpart of 
+</code> counterpart of
+
 <a class="reference internal" href="scatter_graphs.html#metacellsgraphspy.scatter_graphs.gene_gene_graph" title="metacellsgraphspy.scatter_graphs.gene_gene_graph">
 <code class="xref py py-func docutils literal notranslate">
 <span class="pre">gene_gene_graph()
@@ -1166,6 +1185,19 @@ is the
 <em> | 
 </em>
 <em>None
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>percent
+</strong> (
+<em>bool
 </em>
 <em> | 
 </em>

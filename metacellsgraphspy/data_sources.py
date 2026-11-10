@@ -54,6 +54,7 @@ __all__ = [
     "CORRELATION_HOVER_FORMAT_FOR_GRAPHS",
     "EMPTY_CATEGORY_COLOR",
     "EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS",
+    "EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS",
     "Entries",
     "FOLD_HOVER_FORMAT_FOR_GRAPHS",
     "GENE_FRACTION_REGULARIZATION_FOR_GRAPHS",
@@ -213,11 +214,18 @@ SIZE_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(jl.MetacellsGraphs.SIZE_
 #: for details.
 MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(jl.MetacellsGraphs.MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS)
 
-#: The ``hover_format`` of an expression level: 3 significant digits. See the Julia
+#: The ``hover_format`` of an expression level shown as a fraction: 3 significant digits. See the Julia
 #: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS>`__
 #: for details.
 EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(
     jl.MetacellsGraphs.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
+)
+
+#: The ``hover_format`` of an expression level shown as a percent: 3 significant digits. See the Julia
+#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS>`__
+#: for details.
+EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(
+    jl.MetacellsGraphs.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS
 )
 
 #: The ``hover_format`` of a fold factor: two digits after the decimal point. See the Julia
@@ -533,6 +541,7 @@ def put_expression_level_configuration(
     sinks: Sinks,
     *,
     gene_fraction_regularization: float | DefaultValue = DEFAULT,
+    percent: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     show_legend: bool | DefaultValue = DEFAULT,
     log_base: LogBase | None | DefaultValue = DEFAULT,
@@ -540,7 +549,7 @@ def put_expression_level_configuration(
     """
     Show an expression level (of a gene, or of a gene module) on a log scale of the ``log_base`` (10 by default),
     regularized by ``gene_fraction_regularization``, named by the ``title``. A ``log_base`` of ``None`` gives a linear
-    scale. See the Julia
+    scale. If ``percent`` (by default), the fractions are shown as percents. See the Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_expression_level_configuration!>`__
     for details.
     """
@@ -548,6 +557,7 @@ def put_expression_level_configuration(
         _to_julia(sinks),
         **_given(
             gene_fraction_regularization=gene_fraction_regularization,
+            percent=percent,
             title=title,
             show_legend=show_legend,
             log_base=_to_julia(log_base),
@@ -563,6 +573,7 @@ def fill_gene_expression(
     axis: str | DefaultValue = DEFAULT,
     entries: Entries | None | DefaultValue = DEFAULT,
     gene_fraction_regularization: float | DefaultValue = DEFAULT,
+    percent: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     show_legend: bool | DefaultValue = DEFAULT,
     log_base: LogBase | None | DefaultValue = DEFAULT,
@@ -570,8 +581,8 @@ def fill_gene_expression(
 ) -> None:
     """
     Fill the ``sinks`` with the ``gene`` expression level (linear fraction) per each of the ``entries`` of some ``daf``
-    ``axis``, shown by :py:func:`put_expression_level_configuration`, and name the entities after the ``entries``. See
-    the Julia
+    ``axis``, shown by :py:func:`put_expression_level_configuration`, and name the entities after the ``entries``. The
+    default ``title`` and ``hover_format`` follow ``percent``. See the Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_gene_expression!>`__
     for details.
     """
@@ -583,6 +594,7 @@ def fill_gene_expression(
             axis=axis,
             entries=_to_julia_array(entries),
             gene_fraction_regularization=gene_fraction_regularization,
+            percent=percent,
             title=title,
             show_legend=show_legend,
             log_base=_to_julia(log_base),
@@ -615,6 +627,7 @@ def fill_genes_expression_matrix(
     axis: str | DefaultValue = DEFAULT,
     entries: Entries | None | DefaultValue = DEFAULT,
     gene_fraction_regularization: float | DefaultValue = DEFAULT,
+    percent: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     show_legend: bool | DefaultValue = DEFAULT,
     log_base: LogBase | None | DefaultValue = DEFAULT,
@@ -622,7 +635,8 @@ def fill_genes_expression_matrix(
 ) -> None:
     """
     Fill the ``sinks`` with the ``genes`` expression level (linear fraction) per each of the ``entries`` of some ``daf``
-    ``axis``, shown by :py:func:`put_expression_level_configuration`, and name the rows and the columns. See the Julia
+    ``axis``, shown by :py:func:`put_expression_level_configuration`, and name the rows and the columns. The default
+    ``title`` and ``hover_format`` follow ``percent``. See the Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_genes_expression_matrix!>`__
     for details.
     """
@@ -634,6 +648,7 @@ def fill_genes_expression_matrix(
             axis=axis,
             entries=_to_julia_array(entries),
             gene_fraction_regularization=gene_fraction_regularization,
+            percent=percent,
             title=title,
             show_legend=show_legend,
             log_base=_to_julia(log_base),

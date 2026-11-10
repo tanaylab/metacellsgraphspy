@@ -943,6 +943,20 @@ for details.
 </em>, 
 <em class="sig-param">
 <span class="n">
+<span class="pre">percent
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
 <span class="pre">same_scale
 </span>
 </span>
@@ -1007,12 +1021,17 @@ the metacells), on log scale. Both axes use the same
 <code class="docutils literal notranslate">
 <span class="pre">None
 </span>
-</code>). By
-default, both axes have the 
+</code>), and show
+the fractions as percents if 
+<code class="docutils literal notranslate">
+<span class="pre">percent
+</span>
+</code> (by default). By default, both axes have the 
 <code class="docutils literal notranslate">
 <span class="pre">same_scale
 </span>
-</code>, from a fraction of 0 to the 
+</code>, from a
+fraction of 0 to the 
 <code class="docutils literal notranslate">
 <span class="pre">maximum_fraction
 </span>
@@ -1154,6 +1173,19 @@ for details.
 <em> | 
 </em>
 <em>None
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>percent
+</strong> (
+<em>bool
 </em>
 <em> | 
 </em>

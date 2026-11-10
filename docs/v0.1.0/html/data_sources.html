@@ -140,6 +140,15 @@
 </li>
 
 <li class="toctree-l3">
+<a class="reference internal" href="#metacellsgraphspy.data_sources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS">
+<code class="docutils literal notranslate">
+<span class="pre">EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS
+</span>
+</code>
+</a>
+</li>
+
+<li class="toctree-l3">
 <a class="reference internal" href="#metacellsgraphspy.data_sources.Entries">
 <code class="docutils literal notranslate">
 <span class="pre">Entries
@@ -1389,7 +1398,7 @@ as the mask (e.g.,
 </span>
 <span class="pre">Julia:
 </span> 
-<span class="pre">#12
+<span class="pre">#17
 </span> 
 <span class="pre">(generic
 </span> 
@@ -1506,7 +1515,7 @@ for details.
 </span>
 <span class="pre">Julia:
 </span> 
-<span class="pre">#12
+<span class="pre">#5
 </span> 
 <span class="pre">(generic
 </span> 
@@ -1528,9 +1537,75 @@ for details.
 <code class="docutils literal notranslate">
 <span class="pre">hover_format
 </span>
-</code> of an expression level: 3 significant digits. See the Julia
+</code> of an expression level shown as a fraction: 3 significant digits. See the Julia
 
 <a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS">documentation
+</a>
+for details.
+</p>
+
+</dd>
+</dl>
+
+
+<dl class="py data">
+
+<dt class="sig sig-object py" id="metacellsgraphspy.data_sources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS">
+
+<span class="sig-prename descclassname">
+<span class="pre">metacellsgraphspy.data_sources.
+</span>
+</span>
+<span class="sig-name descname">
+<span class="pre">EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS
+</span>
+</span>
+<span class="property">
+<span class="p">
+<span class="pre">:
+</span>
+</span>
+<span class="w"> 
+</span>
+<span class="pre">HoverFormat
+</span>
+</span>
+<span class="property">
+<span class="w"> 
+</span>
+<span class="p">
+<span class="pre">=
+</span>
+</span>
+<span class="w"> 
+</span>
+<span class="pre">Julia:
+</span> 
+<span class="pre">#12
+</span> 
+<span class="pre">(generic
+</span> 
+<span class="pre">function
+</span> 
+<span class="pre">with
+</span> 
+<span class="pre">1
+</span> 
+<span class="pre">method)
+</span>
+</span>
+<a class="headerlink" href="#metacellsgraphspy.data_sources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS" title="Link to this definition">
+</a>
+</dt>
+
+<dd>
+<p>The 
+<code class="docutils literal notranslate">
+<span class="pre">hover_format
+</span>
+</code> of an expression level shown as a percent: 3 significant digits. See the Julia
+
+<a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS">documentation
 </a>
 for details.
 </p>
@@ -1627,7 +1702,7 @@ for details.
 </span>
 <span class="pre">Julia:
 </span> 
-<span class="pre">#12
+<span class="pre">#17
 </span> 
 <span class="pre">(generic
 </span> 
@@ -1844,7 +1919,7 @@ for details.
 </span>
 <span class="pre">Julia:
 </span> 
-<span class="pre">#12
+<span class="pre">#17
 </span> 
 <span class="pre">(generic
 </span> 
@@ -1961,7 +2036,7 @@ for details.
 </span>
 <span class="pre">Julia:
 </span> 
-<span class="pre">#12
+<span class="pre">#17
 </span> 
 <span class="pre">(generic
 </span> 
@@ -9205,6 +9280,20 @@ for details.
 </em>, 
 <em class="sig-param">
 <span class="n">
+<span class="pre">percent
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
 <span class="pre">title
 </span>
 </span>
@@ -9303,8 +9392,20 @@ for details.
 <code class="docutils literal notranslate">
 <span class="pre">entries
 </span>
-</code>. See
-the Julia
+</code>. The
+default 
+<code class="docutils literal notranslate">
+<span class="pre">title
+</span>
+</code> and 
+<code class="docutils literal notranslate">
+<span class="pre">hover_format
+</span>
+</code> follow 
+<code class="docutils literal notranslate">
+<span class="pre">percent
+</span>
+</code>. See the Julia
 
 <a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_gene_expression!">documentation
 </a>
@@ -9553,6 +9654,19 @@ for details.
 
 <li>
 <p>
+<strong>percent
+</strong> (
+<em>bool
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
 <strong>title
 </strong> (
 <em>str
@@ -9728,6 +9842,20 @@ for details.
 </em>, 
 <em class="sig-param">
 <span class="n">
+<span class="pre">percent
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
 <span class="pre">title
 </span>
 </span>
@@ -9822,7 +9950,20 @@ for details.
 <span class="pre">put_expression_level_configuration()
 </span>
 </code>
-</a>, and name the rows and the columns. See the Julia
+</a>, and name the rows and the columns. The default
+
+<code class="docutils literal notranslate">
+<span class="pre">title
+</span>
+</code> and 
+<code class="docutils literal notranslate">
+<span class="pre">hover_format
+</span>
+</code> follow 
+<code class="docutils literal notranslate">
+<span class="pre">percent
+</span>
+</code>. See the Julia
 
 <a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_genes_expression_matrix!">documentation
 </a>
@@ -10095,6 +10236,19 @@ for details.
 <strong>gene_fraction_regularization
 </strong> (
 <em>float
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>percent
+</strong> (
+<em>bool
 </em>
 <em> | 
 </em>
@@ -33842,6 +33996,20 @@ for details.
 </em>, 
 <em class="sig-param">
 <span class="n">
+<span class="pre">percent
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
 <span class="pre">title
 </span>
 </span>
@@ -33917,7 +34085,11 @@ regularized by
 <span class="pre">None
 </span>
 </code> gives a linear
-scale. See the Julia
+scale. If 
+<code class="docutils literal notranslate">
+<span class="pre">percent
+</span>
+</code> (by default), the fractions are shown as percents. See the Julia
 
 <a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_expression_level_configuration!">documentation
 </a>
@@ -34086,6 +34258,19 @@ for details.
 <strong>gene_fraction_regularization
 </strong> (
 <em>float
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>percent
+</strong> (
+<em>bool
 </em>
 <em> | 
 </em>
