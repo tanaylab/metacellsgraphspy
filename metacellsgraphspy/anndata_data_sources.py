@@ -30,6 +30,7 @@ from somegraphspy import MatrixDataSinks
 from somegraphspy import VectorDataSinks
 from somegraphspy import get_matrix_names_data
 from somegraphspy import get_vector_names_data
+from somegraphspy import log_hover_format
 from somegraphspy import put_matrix_data
 from somegraphspy import put_matrix_names_data
 from somegraphspy import put_vector_data
@@ -105,28 +106,32 @@ def ad_fill_gene_expression(
     :py:obj:`~metacellsgraphspy.data_sources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS`). This is the ``AnnData``
     counterpart of :py:func:`~metacellsgraphspy.data_sources.fill_gene_expression`.
     """
-    if isinstance(percent, DefaultValue):
-        percent = function_default(fill_gene_expression, "percent")
+    is_percent: bool = (
+        function_default(fill_gene_expression, "percent") if isinstance(percent, DefaultValue) else percent
+    )
+    shown_log_base: LogBase | None = (
+        function_default(fill_gene_expression, "log_base") if isinstance(log_base, DefaultValue) else log_base
+    )
     if isinstance(title, DefaultValue):
-        title = f"{gene} percent" if percent else f"{gene} fraction"
+        title = f"{gene} percent" if is_percent else f"{gene} fraction"
     if isinstance(hover_format, DefaultValue):
         hover_format = (
-            EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS if percent else EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
+            EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS if is_percent else EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
         )
     entries = _sinks_entries(sinks, entries)
     put_vector_data(
         sinks,
         ad_get_gene_expression_vector(adata, gene=gene, entries=entries),
         title=title,
-        hover_format=hover_format,
+        hover_format=_log_hover_format(hover_format, log_base=shown_log_base, percent=is_percent),
     )
     put_expression_level_configuration(
         sinks,
         gene_fraction_regularization=gene_fraction_regularization,
-        percent=percent,
+        percent=is_percent,
         title=title,
         show_legend=show_legend,
-        log_base=log_base,
+        log_base=shown_log_base,
     )
     put_vector_names_data(sinks, _entry_names(adata.obs_names, entries))
 
@@ -167,28 +172,32 @@ def ad_fill_genes_expression_matrix(
     :py:obj:`~metacellsgraphspy.data_sources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS`). This is the ``AnnData``
     counterpart of :py:func:`~metacellsgraphspy.data_sources.fill_genes_expression_matrix`.
     """
-    if isinstance(percent, DefaultValue):
-        percent = function_default(fill_genes_expression_matrix, "percent")
+    is_percent: bool = (
+        function_default(fill_genes_expression_matrix, "percent") if isinstance(percent, DefaultValue) else percent
+    )
+    shown_log_base: LogBase | None = (
+        function_default(fill_genes_expression_matrix, "log_base") if isinstance(log_base, DefaultValue) else log_base
+    )
     if isinstance(title, DefaultValue):
-        title = "percent" if percent else "fraction"
+        title = "percent" if is_percent else "fraction"
     if isinstance(hover_format, DefaultValue):
         hover_format = (
-            EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS if percent else EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
+            EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS if is_percent else EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
         )
     genes, entries = _sinks_matrix_entries(sinks, genes, entries)
     put_matrix_data(
         sinks,
         ad_get_genes_expression_matrix(adata, genes=genes, entries=entries),
         title=title,
-        hover_format=hover_format,
+        hover_format=_log_hover_format(hover_format, log_base=shown_log_base, percent=is_percent),
     )
     put_expression_level_configuration(
         sinks,
         gene_fraction_regularization=gene_fraction_regularization,
-        percent=percent,
+        percent=is_percent,
         title=title,
         show_legend=show_legend,
-        log_base=log_base,
+        log_base=shown_log_base,
     )
     put_matrix_names_data(sinks, _entry_names(adata.var_names, genes), _entry_names(adata.obs_names, entries))
 
@@ -224,7 +233,8 @@ def ad_fill_genes_fold_matrix(
 ) -> None:
     """
     Fill the ``sinks`` with the fold of the expression of each of the ``genes`` (the rows) from its median, in each of
-    the ``entries`` (the columns) of the ``adata``, shown as a fold, and name the rows and the columns. The default
+    the ``entries`` (the columns) of the ``adata``, shown as a fold, and name the rows and the columns. As there, the
+    values are the ratios the folds stand for (2 to the power of the fold), and the hovers add each fold. The default
     ``title`` is ``fold from median``. The default ``hover_format`` is
     :py:obj:`~metacellsgraphspy.data_sources.FOLD_HOVER_FORMAT_FOR_GRAPHS`. This is the ``AnnData`` counterpart of
     :py:func:`~metacellsgraphspy.data_sources.fill_genes_fold_matrix`.
@@ -236,9 +246,9 @@ def ad_fill_genes_fold_matrix(
     genes, entries = _sinks_matrix_entries(sinks, genes, entries)
     put_matrix_data(
         sinks,
-        ad_get_genes_fold_matrix(adata, genes=genes, entries=entries),
+        np.exp2(ad_get_genes_fold_matrix(adata, genes=genes, entries=entries)),
         title=title,
-        hover_format=hover_format,
+        hover_format=_log_hover_format(hover_format, log_base=LogBase.Log2Base, percent=False),
     )
     put_fold_configuration(sinks, max_fold=max_fold, title=title, show_legend=show_legend)
     put_matrix_names_data(sinks, _entry_names(adata.var_names, genes), _entry_names(adata.obs_names, entries))
@@ -583,6 +593,13 @@ def _fill_var_flag(
 # A Boolean ``column`` of the ``var`` for each of the gene ``entries``.
 def _var_flag_vector(adata: AnnData, *, column: str, entries: Entries | None | DefaultValue) -> np.ndarray:
     return np.asarray(adata.var[column], dtype=bool)[_entry_indices(adata.var_names, entries)]
+
+
+# The ``hover_format`` (or Julia's plain printing, if it is ``None``), followed by each value's exponent in the
+# ``log_base`` (if any), as the ``Daf`` data sources show the hovers of log-scaled values.
+def _log_hover_format(hover_format: HoverFormat | None, *, log_base: LogBase | None, percent: bool) -> HoverFormat:
+    format_of_values = HoverFormat(jl.Base.string) if hover_format is None else hover_format
+    return log_hover_format(format_of_values, log_base=log_base, percent=percent)
 
 
 # The entries a fill uses: the given ones, or else the names its sinks already hold. Both ``None`` and ``DEFAULT``

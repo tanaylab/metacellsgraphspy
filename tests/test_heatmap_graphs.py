@@ -54,7 +54,7 @@ def _test_daf() -> dp.DafWriter:
 def test_genes_heatmap_graph() -> None:
     """
     The genes heatmap is a heatmap with a row per gene (by default, the strongest markers, which leaves out ``C``) and a
-    column per metacell, showing the fold from the median.
+    column per metacell, showing the fold from the median as the ratio it stands for.
     """
     graph = mg.genes_heatmap_graph(_test_daf())
     assert isinstance(graph, HeatmapGraph)
@@ -62,7 +62,7 @@ def test_genes_heatmap_graph() -> None:
     assert _list(graph.data.columns.entities.names) == ["M1", "M2"]
     matrix = graph.data.entries.matrix
     assert matrix is not None
-    assert list(matrix[0, :]) == [-1.0, 1.0]
+    assert list(matrix[0, :]) == [0.5, 2.0]
     assert graph.fig is not None
 
 

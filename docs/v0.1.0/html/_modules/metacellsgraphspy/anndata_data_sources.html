@@ -103,6 +103,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">somegraphspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">VectorDataSinks</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">somegraphspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_matrix_names_data</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">somegraphspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_vector_names_data</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">somegraphspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">log_hover_format</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">somegraphspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">put_matrix_data</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">somegraphspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">put_matrix_names_data</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">somegraphspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">put_vector_data</span>
@@ -180,28 +181,32 @@
 <span class="sd">    :py:obj:`~metacellsgraphspy.data_sources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS`). This is the ``AnnData``</span>
 <span class="sd">    counterpart of :py:func:`~metacellsgraphspy.data_sources.fill_gene_expression`.</span>
 <span class="sd">    """</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">percent</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
-        <span class="n">percent</span> <span class="o">=</span> <span class="n">function_default</span><span class="p">(</span><span class="n">fill_gene_expression</span><span class="p">,</span> <span class="s2">"percent"</span><span class="p">)</span>
+    <span class="n">is_percent</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">function_default</span><span class="p">(</span><span class="n">fill_gene_expression</span><span class="p">,</span> <span class="s2">"percent"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">percent</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">)</span> <span class="k">else</span> <span class="n">percent</span>
+    <span class="p">)</span>
+    <span class="n">shown_log_base</span><span class="p">:</span> <span class="n">LogBase</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">function_default</span><span class="p">(</span><span class="n">fill_gene_expression</span><span class="p">,</span> <span class="s2">"log_base"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">log_base</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">)</span> <span class="k">else</span> <span class="n">log_base</span>
+    <span class="p">)</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
-        <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">gene</span><span class="si">}</span><span class="s2"> percent"</span> <span class="k">if</span> <span class="n">percent</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">gene</span><span class="si">}</span><span class="s2"> fraction"</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">gene</span><span class="si">}</span><span class="s2"> percent"</span> <span class="k">if</span> <span class="n">is_percent</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">gene</span><span class="si">}</span><span class="s2"> fraction"</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">hover_format</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
         <span class="n">hover_format</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS</span> <span class="k">if</span> <span class="n">percent</span> <span class="k">else</span> <span class="n">EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS</span>
+            <span class="n">EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS</span> <span class="k">if</span> <span class="n">is_percent</span> <span class="k">else</span> <span class="n">EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS</span>
         <span class="p">)</span>
     <span class="n">entries</span> <span class="o">=</span> <span class="n">_sinks_entries</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">entries</span><span class="p">)</span>
     <span class="n">put_vector_data</span><span class="p">(</span>
         <span class="n">sinks</span><span class="p">,</span>
         <span class="n">ad_get_gene_expression_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">gene</span><span class="o">=</span><span class="n">gene</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">),</span>
         <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span>
-        <span class="n">hover_format</span><span class="o">=</span><span class="n">hover_format</span><span class="p">,</span>
+        <span class="n">hover_format</span><span class="o">=</span><span class="n">_log_hover_format</span><span class="p">(</span><span class="n">hover_format</span><span class="p">,</span> <span class="n">log_base</span><span class="o">=</span><span class="n">shown_log_base</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="n">is_percent</span><span class="p">),</span>
     <span class="p">)</span>
     <span class="n">put_expression_level_configuration</span><span class="p">(</span>
         <span class="n">sinks</span><span class="p">,</span>
         <span class="n">gene_fraction_regularization</span><span class="o">=</span><span class="n">gene_fraction_regularization</span><span class="p">,</span>
-        <span class="n">percent</span><span class="o">=</span><span class="n">percent</span><span class="p">,</span>
+        <span class="n">percent</span><span class="o">=</span><span class="n">is_percent</span><span class="p">,</span>
         <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span>
         <span class="n">show_legend</span><span class="o">=</span><span class="n">show_legend</span><span class="p">,</span>
-        <span class="n">log_base</span><span class="o">=</span><span class="n">log_base</span><span class="p">,</span>
+        <span class="n">log_base</span><span class="o">=</span><span class="n">shown_log_base</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">put_vector_names_data</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">_entry_names</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">))</span></div>
 
@@ -248,28 +253,32 @@
 <span class="sd">    :py:obj:`~metacellsgraphspy.data_sources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS`). This is the ``AnnData``</span>
 <span class="sd">    counterpart of :py:func:`~metacellsgraphspy.data_sources.fill_genes_expression_matrix`.</span>
 <span class="sd">    """</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">percent</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
-        <span class="n">percent</span> <span class="o">=</span> <span class="n">function_default</span><span class="p">(</span><span class="n">fill_genes_expression_matrix</span><span class="p">,</span> <span class="s2">"percent"</span><span class="p">)</span>
+    <span class="n">is_percent</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">function_default</span><span class="p">(</span><span class="n">fill_genes_expression_matrix</span><span class="p">,</span> <span class="s2">"percent"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">percent</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">)</span> <span class="k">else</span> <span class="n">percent</span>
+    <span class="p">)</span>
+    <span class="n">shown_log_base</span><span class="p">:</span> <span class="n">LogBase</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">function_default</span><span class="p">(</span><span class="n">fill_genes_expression_matrix</span><span class="p">,</span> <span class="s2">"log_base"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">log_base</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">)</span> <span class="k">else</span> <span class="n">log_base</span>
+    <span class="p">)</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
-        <span class="n">title</span> <span class="o">=</span> <span class="s2">"percent"</span> <span class="k">if</span> <span class="n">percent</span> <span class="k">else</span> <span class="s2">"fraction"</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="s2">"percent"</span> <span class="k">if</span> <span class="n">is_percent</span> <span class="k">else</span> <span class="s2">"fraction"</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">hover_format</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
         <span class="n">hover_format</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS</span> <span class="k">if</span> <span class="n">percent</span> <span class="k">else</span> <span class="n">EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS</span>
+            <span class="n">EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS</span> <span class="k">if</span> <span class="n">is_percent</span> <span class="k">else</span> <span class="n">EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS</span>
         <span class="p">)</span>
     <span class="n">genes</span><span class="p">,</span> <span class="n">entries</span> <span class="o">=</span> <span class="n">_sinks_matrix_entries</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">genes</span><span class="p">,</span> <span class="n">entries</span><span class="p">)</span>
     <span class="n">put_matrix_data</span><span class="p">(</span>
         <span class="n">sinks</span><span class="p">,</span>
         <span class="n">ad_get_genes_expression_matrix</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">genes</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">),</span>
         <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span>
-        <span class="n">hover_format</span><span class="o">=</span><span class="n">hover_format</span><span class="p">,</span>
+        <span class="n">hover_format</span><span class="o">=</span><span class="n">_log_hover_format</span><span class="p">(</span><span class="n">hover_format</span><span class="p">,</span> <span class="n">log_base</span><span class="o">=</span><span class="n">shown_log_base</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="n">is_percent</span><span class="p">),</span>
     <span class="p">)</span>
     <span class="n">put_expression_level_configuration</span><span class="p">(</span>
         <span class="n">sinks</span><span class="p">,</span>
         <span class="n">gene_fraction_regularization</span><span class="o">=</span><span class="n">gene_fraction_regularization</span><span class="p">,</span>
-        <span class="n">percent</span><span class="o">=</span><span class="n">percent</span><span class="p">,</span>
+        <span class="n">percent</span><span class="o">=</span><span class="n">is_percent</span><span class="p">,</span>
         <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span>
         <span class="n">show_legend</span><span class="o">=</span><span class="n">show_legend</span><span class="p">,</span>
-        <span class="n">log_base</span><span class="o">=</span><span class="n">log_base</span><span class="p">,</span>
+        <span class="n">log_base</span><span class="o">=</span><span class="n">shown_log_base</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">put_matrix_names_data</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">_entry_names</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">genes</span><span class="p">),</span> <span class="n">_entry_names</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">))</span></div>
 
@@ -311,7 +320,8 @@
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Fill the ``sinks`` with the fold of the expression of each of the ``genes`` (the rows) from its median, in each of</span>
-<span class="sd">    the ``entries`` (the columns) of the ``adata``, shown as a fold, and name the rows and the columns. The default</span>
+<span class="sd">    the ``entries`` (the columns) of the ``adata``, shown as a fold, and name the rows and the columns. As there, the</span>
+<span class="sd">    values are the ratios the folds stand for (2 to the power of the fold), and the hovers add each fold. The default</span>
 <span class="sd">    ``title`` is ``fold from median``. The default ``hover_format`` is</span>
 <span class="sd">    :py:obj:`~metacellsgraphspy.data_sources.FOLD_HOVER_FORMAT_FOR_GRAPHS`. This is the ``AnnData`` counterpart of</span>
 <span class="sd">    :py:func:`~metacellsgraphspy.data_sources.fill_genes_fold_matrix`.</span>
@@ -323,9 +333,9 @@
     <span class="n">genes</span><span class="p">,</span> <span class="n">entries</span> <span class="o">=</span> <span class="n">_sinks_matrix_entries</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">genes</span><span class="p">,</span> <span class="n">entries</span><span class="p">)</span>
     <span class="n">put_matrix_data</span><span class="p">(</span>
         <span class="n">sinks</span><span class="p">,</span>
-        <span class="n">ad_get_genes_fold_matrix</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">genes</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">),</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">exp2</span><span class="p">(</span><span class="n">ad_get_genes_fold_matrix</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">genes</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">)),</span>
         <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span>
-        <span class="n">hover_format</span><span class="o">=</span><span class="n">hover_format</span><span class="p">,</span>
+        <span class="n">hover_format</span><span class="o">=</span><span class="n">_log_hover_format</span><span class="p">(</span><span class="n">hover_format</span><span class="p">,</span> <span class="n">log_base</span><span class="o">=</span><span class="n">LogBase</span><span class="o">.</span><span class="n">Log2Base</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
     <span class="p">)</span>
     <span class="n">put_fold_configuration</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">max_fold</span><span class="o">=</span><span class="n">max_fold</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">show_legend</span><span class="o">=</span><span class="n">show_legend</span><span class="p">)</span>
     <span class="n">put_matrix_names_data</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">_entry_names</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">genes</span><span class="p">),</span> <span class="n">_entry_names</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">))</span></div>
@@ -728,6 +738,13 @@
 <span class="c1"># A Boolean ``column`` of the ``var`` for each of the gene ``entries``.</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">_var_flag_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">column</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="n">column</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span>
+
+
+<span class="c1"># The ``hover_format`` (or Julia's plain printing, if it is ``None``), followed by each value's exponent in the</span>
+<span class="c1"># ``log_base`` (if any), as the ``Daf`` data sources show the hovers of log-scaled values.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_log_hover_format</span><span class="p">(</span><span class="n">hover_format</span><span class="p">:</span> <span class="n">HoverFormat</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">log_base</span><span class="p">:</span> <span class="n">LogBase</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">percent</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HoverFormat</span><span class="p">:</span>
+    <span class="n">format_of_values</span> <span class="o">=</span> <span class="n">HoverFormat</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">Base</span><span class="o">.</span><span class="n">string</span><span class="p">)</span> <span class="k">if</span> <span class="n">hover_format</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">hover_format</span>
+    <span class="k">return</span> <span class="n">log_hover_format</span><span class="p">(</span><span class="n">format_of_values</span><span class="p">,</span> <span class="n">log_base</span><span class="o">=</span><span class="n">log_base</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="n">percent</span><span class="p">)</span>
 
 
 <span class="c1"># The entries a fill uses: the given ones, or else the names its sinks already hold. Both ``None`` and ``DEFAULT``</span>

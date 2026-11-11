@@ -337,12 +337,17 @@ def test_hover_format() -> None:
 
 def test_bucket_hover_formats() -> None:
     """
-    The data sources of a bucket show the hovers by the bucket's hover format, unless given another one.
+    The data sources of a bucket show the hovers by the bucket's hover format, unless given another one. A log-scaled
+    bucket adds each value's exponent.
     """
     daf = _test_daf()
     points = sg.points_graph()
     mg.fill_n_cells(points.x_axis_vector_fields(), daf)
-    assert _list(points.data.points.entities.hovers) == ["cells: 10", "cells: 20", "cells: 30"]
+    assert _list(points.data.points.entities.hovers) == [
+        "cells: 10 (<sub>10</sub>1.00)",
+        "cells: 20 (<sub>10</sub>1.30)",
+        "cells: 30 (<sub>10</sub>1.48)",
+    ]
 
     points = sg.points_graph()
     mg.put_correlation_values(points.x_axis_vector_fields(), np.array([0.1234, -0.5]), ["A", "B"], title="Correlation")
@@ -356,7 +361,10 @@ def test_bucket_hover_formats() -> None:
         title="Mean",
         hover_format=mg.MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS,
     )
-    assert _list(points.data.points.entities.hovers) == ["Mean: 12.3", "Mean: 5.0"]
+    assert _list(points.data.points.entities.hovers) == [
+        "Mean: 12.3 (<sub>10</sub>1.09)",
+        "Mean: 5.0 (<sub>10</sub>0.70)",
+    ]
 
 
 def test_put_data_and_configuration() -> None:

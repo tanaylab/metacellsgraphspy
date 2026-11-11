@@ -117,7 +117,7 @@ def test_ad_fill_gene_expression() -> None:
     graph = sg.points_graph()
     mg.ad_fill_gene_expression(graph.x_axis_vector_fields(), _test_adata(), gene="A")
     assert _list(graph.data.x.vector) == [np.float32(0.1), np.float32(0.2), np.float32(0.3)]
-    assert _list(graph.data.points.entities.hovers)[0] == "A percent: 10.0%"
+    assert _list(graph.data.points.entities.hovers)[0] == "A percent: 10.0% (<sub>10</sub>1.00)"
     assert _list(graph.data.points.entities.names) == ["M1", "M2", "M3"]
     assert graph.configuration.x_axis.title == "A percent"
     assert graph.configuration.x_axis.scale.log_base == sg.LogBase.Log10Base
@@ -126,7 +126,7 @@ def test_ad_fill_gene_expression() -> None:
 
     graph = sg.points_graph()
     mg.ad_fill_gene_expression(graph.x_axis_vector_fields(), _test_adata(), gene="A", percent=False)
-    assert _list(graph.data.points.entities.hovers)[0] == "A fraction: 0.100"
+    assert _list(graph.data.points.entities.hovers)[0] == "A fraction: 0.100 (<sub>10</sub>-1.00)"
     assert graph.configuration.x_axis.title == "A fraction"
     assert not graph.configuration.x_axis.scale.percent
 
@@ -290,7 +290,8 @@ def test_ad_genes_expression_matrix() -> None:
 
 def test_ad_genes_fold_matrix() -> None:
     """
-    The fold is the log of the expression level, regularized as ``Metacells`` does, minus each gene's median.
+    The fold is the log of the expression level, regularized as ``Metacells`` does, minus each gene's median. The fill
+    shows the ratio each fold stands for.
     """
     adata = _test_adata()
     folds = mg.ad_get_genes_fold_matrix(adata)
@@ -300,7 +301,7 @@ def test_ad_genes_fold_matrix() -> None:
     mg.ad_fill_genes_fold_matrix(heatmap.entries_matrix_fields(), adata, genes=["B"], entries=["M3", "M1"])
     matrix = heatmap.data.entries.matrix
     assert matrix is not None
-    assert [round(float(fold), 3) for fold in matrix[0, :]] == [-0.792, 0.792]
+    assert [round(float(ratio), 3) for ratio in matrix[0, :]] == [0.577, 1.732]
     assert _list(heatmap.data.columns.entities.names) == ["M3", "M1"]
     assert heatmap.configuration.entries.colors.palette == "BuWtRd"
 
