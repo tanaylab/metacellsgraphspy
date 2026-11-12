@@ -1809,11 +1809,11 @@ def fill_global_flow_order(
     entries: Entries | None | DefaultValue = DEFAULT,
     type_property: str | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
-    title: str | None | DefaultValue = DEFAULT,
 ) -> None:
     """
     Fill the ``sinks`` with the global flow order of the type of each of the ``entries`` of the ``daf`` ``axis``, and
-    name the entities after the ``entries``. See the Julia
+    name the entities after the ``entries``. The flow order only arranges the entries, so it adds no hover line. See
+    the Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_global_flow_order!>`__
     for details.
     """
@@ -1825,7 +1825,6 @@ def fill_global_flow_order(
             entries=_to_julia_array(entries),
             type_property=type_property,
             empty_value=empty_value,
-            title=title,
         ),
     )
 
