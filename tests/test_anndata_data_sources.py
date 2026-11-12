@@ -211,7 +211,7 @@ def test_ad_umap() -> None:
     mg.ad_fill_umap(graph.x_axis_vector_fields(), adata, coordinate="x")
     mg.ad_fill_umap(graph.y_axis_vector_fields(), adata, coordinate="y")
     assert _list(graph.data.x.vector) == [0.0, 1.0, 2.0]
-    assert graph.configuration.x_axis.title == "UMAP X"
+    assert graph.configuration.x_axis.title == "umap_x"
     assert not graph.configuration.x_axis.show_ticks
     assert not graph.configuration.y_axis.show_grid
     assert _list(graph.data.points.entities.names) == ["M1", "M2", "M3"]
@@ -226,7 +226,7 @@ def test_ad_total_UMIs() -> None:  # pylint: disable=invalid-name
     graph = sg.points_graph()
     mg.ad_fill_total_UMIs(graph.points_colors_vector_fields(), adata, log_base=sg.LogBase.Log2Base)
     assert _list(graph.data.points.colors.vector) == [100.0, 200.0, 300.0]
-    assert graph.configuration.points.colors.title == "total UMIs"
+    assert graph.configuration.points.colors.title == "total_UMIs"
     assert graph.configuration.points.colors.scale.log_base == sg.LogBase.Log2Base
 
 
@@ -239,7 +239,7 @@ def test_ad_n_cells() -> None:
     graph = sg.points_graph()
     mg.ad_fill_n_cells(graph.points_sizes_vector_fields(), adata)
     assert _list(graph.data.points.sizes.vector) == [10, 20, 30]
-    assert graph.configuration.points.sizes.title == "cells"
+    assert graph.configuration.points.sizes.title == "n_cells"
 
 
 def test_ad_gene_flags() -> None:
@@ -257,9 +257,9 @@ def test_ad_gene_flags() -> None:
     mg.ad_fill_is_marker(heatmap.rows_annotations_colors_vector_fields(heatmap.add_rows_annotation()), adata)
     assert _list(heatmap.data.rows.entities.names) == ["A", "B"]
     assert _list(heatmap.data.rows.annotations[0].values.vector) == ["true", "false"]
-    assert heatmap.data.rows.annotations[0].colors.title == "lateral"
-    assert heatmap.data.rows.annotations[1].colors.title == "excluded"
-    assert heatmap.data.rows.annotations[2].colors.title == "marker"
+    assert heatmap.data.rows.annotations[0].colors.title == "is_lateral"
+    assert heatmap.data.rows.annotations[1].colors.title == "is_excluded"
+    assert heatmap.data.rows.annotations[2].colors.title == "is_marker"
 
 
 def test_ad_genes_expression_matrix() -> None:

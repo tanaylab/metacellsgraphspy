@@ -143,8 +143,8 @@ def test_ad_genes_heatmap_graph() -> None:
     assert isinstance(graph, HeatmapGraph)
     assert _list(graph.data.rows.entities.names) == ["A", "B"]
     assert _list(graph.data.columns.entities.names) == ["M1", "M2", "M3"]
-    assert graph.configuration.rows.title == "Genes"
-    assert graph.configuration.columns.title == "Metacells"
+    assert graph.configuration.rows.title == "gene"
+    assert graph.configuration.columns.title == "metacell"
     assert not graph.configuration.columns.show_ticks
     assert graph.fig is not None
 

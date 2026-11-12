@@ -57,6 +57,7 @@ def ad_gene_gene_graph(
     :py:func:`~metacellsgraphspy.scatter_graphs.gene_gene_graph`.
     """
     graph = points_graph()
+    graph.configuration.points_title = "metacell"
     graph.configuration.same_scale = True if isinstance(same_scale, DefaultValue) else same_scale
     if isinstance(maximum_fraction, DefaultValue):
         maximum_fraction = MAXIMUM_GENE_FRACTION_FOR_GRAPHS

@@ -287,7 +287,7 @@ def test_frame_sources() -> None:
     )
     graph.validate()
     assert _list(graph.data.values.vector) == [0.5, 1.5]
-    assert _list(graph.data.bars.hovers) == ["Score: 0.5<br>is_marker: true", "Score: 1.5<br>is_marker: false"]
+    assert _list(graph.data.bars.hovers) == ["Score: 0.500<br>is_marker: true", "Score: 1.50<br>is_marker: false"]
     assert _list(graph.data.bars.names) == ["A", "B"]
     assert _list(graph.data.annotations[0].values.vector) == ["true", "false"]
     assert list(mg.get_column_vector(frame, column="score")) == [0.5, 1.5]
@@ -344,9 +344,9 @@ def test_bucket_hover_formats() -> None:
     points = sg.points_graph()
     mg.fill_n_cells(points.x_axis_vector_fields(), daf)
     assert _list(points.data.points.entities.hovers) == [
-        "cells: 10 (<sub>10</sub>1.00)",
-        "cells: 20 (<sub>10</sub>1.30)",
-        "cells: 30 (<sub>10</sub>1.48)",
+        "n_cells: 10 (<sub>10</sub>1.00)",
+        "n_cells: 20 (<sub>10</sub>1.30)",
+        "n_cells: 30 (<sub>10</sub>1.48)",
     ]
 
     points = sg.points_graph()

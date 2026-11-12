@@ -110,7 +110,7 @@ def test_default_annotations() -> None:
     assert not graph.data.annotations
     base_daf.set_vector("gene", "is_lateral", np.array([False, True]))
     mg.add_changed_genes_default_annotations(graph, daf=daf, base_daf=base_daf)
-    assert [annotation.colors.title for annotation in graph.data.annotations] == ["lateral"]
+    assert [annotation.colors.title for annotation in graph.data.annotations] == ["is_lateral"]
 
 
 def test_put_changed_genes_configuration() -> None:
@@ -120,6 +120,6 @@ def test_put_changed_genes_configuration() -> None:
     graph = sg.series_bars_graph()
     mg.put_changed_genes_configuration(graph.configuration)
     assert graph.configuration.mirrored
-    assert graph.configuration.value_axis.title == "Base neighborhoods"
+    assert graph.configuration.value_axis.title == "base neighborhoods"
     assert graph.configuration.value_axis.scale.percent
-    assert graph.configuration.bar_axis.title == "Genes"
+    assert graph.configuration.bar_axis.title == "gene"

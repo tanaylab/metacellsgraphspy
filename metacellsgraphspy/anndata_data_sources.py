@@ -395,11 +395,11 @@ def ad_fill_umap(
 ) -> None:
     """
     Fill the ``sinks`` with the UMAP ``coordinate`` (``x`` or ``y``) of each of the ``entries`` of the ``adata``, and
-    name the entities after the ``entries``. The default ``title`` is ``UMAP X`` (or ``UMAP Y``). This is the
+    name the entities after the ``entries``. The default ``title`` is ``umap_x`` (or ``umap_y``). This is the
     ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.fill_umap`.
     """
     if isinstance(title, DefaultValue):
-        title = f"UMAP {coordinate.upper()}"
+        title = f"umap_{coordinate}"
     entries = _sinks_entries(sinks, entries)
     put_umap_data(sinks, ad_get_umap_vector(adata, coordinate=coordinate, entries=entries), title=title)
     put_coordinates_configuration(sinks, title=title)
@@ -428,11 +428,11 @@ def ad_fill_total_UMIs(  # pylint: disable=invalid-name
 ) -> None:
     """
     Fill the ``sinks`` with the total UMIs of each of the ``entries`` of the ``adata``, shown as a size, and name the
-    entities after the ``entries``. The default ``title`` is ``total UMIs``. This is the ``AnnData`` counterpart of
+    entities after the ``entries``. The default ``title`` is ``total_UMIs``. This is the ``AnnData`` counterpart of
     :py:func:`~metacellsgraphspy.data_sources.fill_total_UMIs`.
     """
     if isinstance(title, DefaultValue):
-        title = "total UMIs"
+        title = "total_UMIs"
     entries = _sinks_entries(sinks, entries)
     put_size_values(
         sinks,
@@ -467,11 +467,11 @@ def ad_fill_n_cells(
 ) -> None:
     """
     Fill the ``sinks`` with the number of cells of each of the ``entries`` of the ``adata``, shown as a size, and name
-    the entities after the ``entries``. The default ``title`` is ``cells``. This is the ``AnnData`` counterpart of
+    the entities after the ``entries``. The default ``title`` is ``n_cells``. This is the ``AnnData`` counterpart of
     :py:func:`~metacellsgraphspy.data_sources.fill_n_cells`.
     """
     if isinstance(title, DefaultValue):
-        title = "cells"
+        title = "n_cells"
     entries = _sinks_entries(sinks, entries)
     put_size_values(
         sinks,
@@ -502,11 +502,11 @@ def ad_fill_is_lateral(
 ) -> None:
     """
     Fill the ``sinks`` with whether each of the gene ``entries`` of the ``adata`` is lateral, and name the entities after
-    the ``entries``. The default ``title`` is ``lateral``. This is the ``AnnData`` counterpart of
+    the ``entries``. The default ``title`` is ``is_lateral``. This is the ``AnnData`` counterpart of
     :py:func:`~metacellsgraphspy.data_sources.fill_is_lateral`.
     """
     if isinstance(title, DefaultValue):
-        title = "lateral"
+        title = "is_lateral"
     _fill_var_flag(sinks, adata, column="lateral_gene", entries=entries, title=title, show_legend=show_legend)
 
 
@@ -528,11 +528,11 @@ def ad_fill_is_excluded(
 ) -> None:
     """
     Fill the ``sinks`` with whether each of the gene ``entries`` of the ``adata`` is excluded, and name the entities
-    after the ``entries``. The default ``title`` is ``excluded``. This is the ``AnnData`` counterpart of
+    after the ``entries``. The default ``title`` is ``is_excluded``. This is the ``AnnData`` counterpart of
     :py:func:`~metacellsgraphspy.data_sources.fill_is_excluded`.
     """
     if isinstance(title, DefaultValue):
-        title = "excluded"
+        title = "is_excluded"
     _fill_var_flag(sinks, adata, column="excluded_gene", entries=entries, title=title, show_legend=show_legend)
 
 
@@ -554,11 +554,11 @@ def ad_fill_is_marker(
 ) -> None:
     """
     Fill the ``sinks`` with whether each of the gene ``entries`` of the ``adata`` is a marker gene, and name the
-    entities after the ``entries``. The default ``title`` is ``marker``. This is the ``AnnData`` counterpart of
+    entities after the ``entries``. The default ``title`` is ``is_marker``. This is the ``AnnData`` counterpart of
     :py:func:`~metacellsgraphspy.data_sources.fill_is_marker`.
     """
     if isinstance(title, DefaultValue):
-        title = "marker"
+        title = "is_marker"
     _fill_var_flag(sinks, adata, column="marker_gene", entries=entries, title=title, show_legend=show_legend)
 
 

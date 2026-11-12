@@ -132,6 +132,7 @@
 <span class="sd">    :py:func:`~metacellsgraphspy.scatter_graphs.gene_gene_graph`.</span>
 <span class="sd">    """</span>
     <span class="n">graph</span> <span class="o">=</span> <span class="n">points_graph</span><span class="p">()</span>
+    <span class="n">graph</span><span class="o">.</span><span class="n">configuration</span><span class="o">.</span><span class="n">points_title</span> <span class="o">=</span> <span class="s2">"metacell"</span>
     <span class="n">graph</span><span class="o">.</span><span class="n">configuration</span><span class="o">.</span><span class="n">same_scale</span> <span class="o">=</span> <span class="kc">True</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">same_scale</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">)</span> <span class="k">else</span> <span class="n">same_scale</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">maximum_fraction</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
         <span class="n">maximum_fraction</span> <span class="o">=</span> <span class="n">MAXIMUM_GENE_FRACTION_FOR_GRAPHS</span>

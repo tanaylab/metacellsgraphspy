@@ -506,11 +506,11 @@
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Fill the ``sinks`` with the UMAP ``coordinate`` (``x`` or ``y``) of each of the ``entries`` of the ``adata``, and</span>
-<span class="sd">    name the entities after the ``entries``. The default ``title`` is ``UMAP X`` (or ``UMAP Y``). This is the</span>
+<span class="sd">    name the entities after the ``entries``. The default ``title`` is ``umap_x`` (or ``umap_y``). This is the</span>
 <span class="sd">    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.fill_umap`.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
-        <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"UMAP </span><span class="si">{</span><span class="n">coordinate</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"umap_</span><span class="si">{</span><span class="n">coordinate</span><span class="si">}</span><span class="s2">"</span>
     <span class="n">entries</span> <span class="o">=</span> <span class="n">_sinks_entries</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">entries</span><span class="p">)</span>
     <span class="n">put_umap_data</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">ad_get_umap_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">coordinate</span><span class="o">=</span><span class="n">coordinate</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">),</span> <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">)</span>
     <span class="n">put_coordinates_configuration</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">)</span>
@@ -545,11 +545,11 @@
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Fill the ``sinks`` with the total UMIs of each of the ``entries`` of the ``adata``, shown as a size, and name the</span>
-<span class="sd">    entities after the ``entries``. The default ``title`` is ``total UMIs``. This is the ``AnnData`` counterpart of</span>
+<span class="sd">    entities after the ``entries``. The default ``title`` is ``total_UMIs``. This is the ``AnnData`` counterpart of</span>
 <span class="sd">    :py:func:`~metacellsgraphspy.data_sources.fill_total_UMIs`.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
-        <span class="n">title</span> <span class="o">=</span> <span class="s2">"total UMIs"</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="s2">"total_UMIs"</span>
     <span class="n">entries</span> <span class="o">=</span> <span class="n">_sinks_entries</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">entries</span><span class="p">)</span>
     <span class="n">put_size_values</span><span class="p">(</span>
         <span class="n">sinks</span><span class="p">,</span>
@@ -590,11 +590,11 @@
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Fill the ``sinks`` with the number of cells of each of the ``entries`` of the ``adata``, shown as a size, and name</span>
-<span class="sd">    the entities after the ``entries``. The default ``title`` is ``cells``. This is the ``AnnData`` counterpart of</span>
+<span class="sd">    the entities after the ``entries``. The default ``title`` is ``n_cells``. This is the ``AnnData`` counterpart of</span>
 <span class="sd">    :py:func:`~metacellsgraphspy.data_sources.fill_n_cells`.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
-        <span class="n">title</span> <span class="o">=</span> <span class="s2">"cells"</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="s2">"n_cells"</span>
     <span class="n">entries</span> <span class="o">=</span> <span class="n">_sinks_entries</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">entries</span><span class="p">)</span>
     <span class="n">put_size_values</span><span class="p">(</span>
         <span class="n">sinks</span><span class="p">,</span>
@@ -631,11 +631,11 @@
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Fill the ``sinks`` with whether each of the gene ``entries`` of the ``adata`` is lateral, and name the entities after</span>
-<span class="sd">    the ``entries``. The default ``title`` is ``lateral``. This is the ``AnnData`` counterpart of</span>
+<span class="sd">    the ``entries``. The default ``title`` is ``is_lateral``. This is the ``AnnData`` counterpart of</span>
 <span class="sd">    :py:func:`~metacellsgraphspy.data_sources.fill_is_lateral`.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
-        <span class="n">title</span> <span class="o">=</span> <span class="s2">"lateral"</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="s2">"is_lateral"</span>
     <span class="n">_fill_var_flag</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">adata</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s2">"lateral_gene"</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">show_legend</span><span class="o">=</span><span class="n">show_legend</span><span class="p">)</span></div>
 
 
@@ -663,11 +663,11 @@
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Fill the ``sinks`` with whether each of the gene ``entries`` of the ``adata`` is excluded, and name the entities</span>
-<span class="sd">    after the ``entries``. The default ``title`` is ``excluded``. This is the ``AnnData`` counterpart of</span>
+<span class="sd">    after the ``entries``. The default ``title`` is ``is_excluded``. This is the ``AnnData`` counterpart of</span>
 <span class="sd">    :py:func:`~metacellsgraphspy.data_sources.fill_is_excluded`.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
-        <span class="n">title</span> <span class="o">=</span> <span class="s2">"excluded"</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="s2">"is_excluded"</span>
     <span class="n">_fill_var_flag</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">adata</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s2">"excluded_gene"</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">show_legend</span><span class="o">=</span><span class="n">show_legend</span><span class="p">)</span></div>
 
 
@@ -695,11 +695,11 @@
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Fill the ``sinks`` with whether each of the gene ``entries`` of the ``adata`` is a marker gene, and name the</span>
-<span class="sd">    entities after the ``entries``. The default ``title`` is ``marker``. This is the ``AnnData`` counterpart of</span>
+<span class="sd">    entities after the ``entries``. The default ``title`` is ``is_marker``. This is the ``AnnData`` counterpart of</span>
 <span class="sd">    :py:func:`~metacellsgraphspy.data_sources.fill_is_marker`.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
-        <span class="n">title</span> <span class="o">=</span> <span class="s2">"marker"</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="s2">"is_marker"</span>
     <span class="n">_fill_var_flag</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">adata</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s2">"marker_gene"</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">show_legend</span><span class="o">=</span><span class="n">show_legend</span><span class="p">)</span></div>
 
 
