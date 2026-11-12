@@ -98,8 +98,8 @@ def test_put_genes_heatmap_configuration() -> None:
     graph = sg.heatmap_graph()
     mg.put_genes_heatmap_configuration(graph.configuration, n_genes=1, n_entries=2, rows_axis_title="Markers")
     assert graph.configuration.rows.title == "Markers"
-    assert graph.configuration.rows.order_source is None
-    assert graph.configuration.columns.order_source == sg.OrderSource.OptimalTreeReorder
+    assert graph.configuration.rows.tree_source is None
+    assert graph.configuration.columns.tree_source == sg.TreeSource.ClusteredTree
     assert not graph.configuration.columns.show_ticks
 
 

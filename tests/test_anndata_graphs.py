@@ -160,8 +160,8 @@ def test_ad_markers_heatmap_graph() -> None:
     )
     assert _list(graph.data.rows.entities.names) == ["B"]
     assert graph.configuration.rows.title == "Markers"
-    assert graph.configuration.rows.order_source is None
-    assert graph.configuration.columns.order_source == sg.OrderSource.OptimalTreeReorder
+    assert graph.configuration.rows.tree_source is None
+    assert graph.configuration.columns.tree_source == sg.TreeSource.ClusteredTree
 
 
 def test_ad_default_annotations(tmp_path: Path) -> None:
