@@ -1294,8 +1294,8 @@ def put_size_configuration(
     log_base: LogBase | None | DefaultValue = DEFAULT,
 ) -> None:
     """
-    Show a size (a count) on a log scale of the ``log_base`` (10 by default), regularized by 1, in the ``YlOrRd`` color
-    scale, named by the ``title``. A ``log_base`` of ``None`` gives a linear scale. See the Julia
+    Show a size (a count) on a log scale of the ``log_base`` (10 by default), regularized by 1, in the ``YlOrRd_r`` color
+    scale (light yellow for low counts, dark red for high ones), named by the ``title``. A ``log_base`` of ``None`` gives a linear scale. See the Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_size_configuration!>`__
     for details.
     """
