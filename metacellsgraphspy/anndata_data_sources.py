@@ -24,6 +24,7 @@ import numpy as np
 import pandas as pd
 import scipy.sparse as sp  # type: ignore
 from anndata import AnnData  # type: ignore
+from somegraphspy import DEFAULT_HOVER_FORMAT
 from somegraphspy import HoverFormat
 from somegraphspy import LogBase
 from somegraphspy import MatrixDataSinks
@@ -595,10 +596,10 @@ def _var_flag_vector(adata: AnnData, *, column: str, entries: Entries | None | D
     return np.asarray(adata.var[column], dtype=bool)[_entry_indices(adata.var_names, entries)]
 
 
-# The ``hover_format`` (or Julia's plain printing, if it is ``None``), followed by each value's exponent in the
+# The ``hover_format`` (or ``DEFAULT_HOVER_FORMAT``, if it is ``None``), followed by each value's exponent in the
 # ``log_base`` (if any), as the ``Daf`` data sources show the hovers of log-scaled values.
 def _log_hover_format(hover_format: HoverFormat | None, *, log_base: LogBase | None, percent: bool) -> HoverFormat:
-    format_of_values = HoverFormat(jl.Base.string) if hover_format is None else hover_format
+    format_of_values = DEFAULT_HOVER_FORMAT if hover_format is None else hover_format
     return log_hover_format(format_of_values, log_base=log_base, percent=percent)
 
 

@@ -1407,17 +1407,1439 @@ as the mask (e.g.,
 </span>
 <span class="pre">Julia:
 </span> 
-<span class="pre">#19
+<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#131#132&quot;{Int64,
 </span> 
-<span class="pre">(generic
+<span class="pre">Nothing,
 </span> 
-<span class="pre">function
+<span class="pre">Bool}(3,
+</span> 
+<span class="pre">nothing,
+</span> 
+<span class="pre">true),
+</span> 
+<span class="pre">&quot;(()
+</span> 
+<span class="pre">=&gt;
+</span> 
+<span class="pre">{\n//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">browser
+</span> 
+<span class="pre">half
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">``SomeGraphs.NumberTexts``:
+</span> 
+<span class="pre">``numberText``,
+</span> 
+<span class="pre">``percentText``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``scientificText``
+</span> 
+<span class="pre">give
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">same\n//
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">as
+</span> 
+<span class="pre">``number_text``,
+</span> 
+<span class="pre">``percent_text``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``scientific_text``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">same
+</span> 
+<span class="pre">value.
+</span> 
+<span class="pre">An
+</span> 
+<span class="pre">absent
+</span> 
+<span class="pre">keyword
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">``null``.\n//
+</span> 
+<span class="pre">Both
+</span> 
+<span class="pre">halves
+</span> 
+<span class="pre">round
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">exact
+</span> 
+<span class="pre">binary
+</span> 
+<span class="pre">value
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">number
 </span> 
 <span class="pre">with
 </span> 
+<span class="pre">the
+</span> 
+<span class="pre">same
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">arithmetic.\n\n//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">separator
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">groups
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">digits:
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">narrow
+</span> 
+<span class="pre">no-break
+</span> 
+<span class="pre">space,
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">SI
+</span> 
+<span class="pre">digit
+</span> 
+<span class="pre">group
+</span> 
+<span class="pre">separator.\nconst
+</span> 
+<span class="pre">NUMBER_DIGITS_SEPARATOR
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">\&quot; \&quot;;\n\nfunction
+</span> 
+<span class="pre">numberExactParts(value)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">``mantissa``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``exponent``
+</span> 
+<span class="pre">(a
+</span> 
+<span class="pre">``BigInt``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">number)
+</span> 
+<span class="pre">whose
+</span> 
+<span class="pre">``mantissa
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">2
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">exponent``
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">exactly\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">(finite)
+</span> 
+<span class="pre">``value``.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">view
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">new
+</span> 
+<span class="pre">DataView(new
+</span> 
+<span class="pre">ArrayBuffer(8));\n
+</span>&#160; 
+<span class="pre">view.setFloat64(0,
+</span> 
+<span class="pre">value);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">high
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">view.getUint32(0);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">low
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">view.getUint32(4);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">biased
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(high
+</span> 
+<span class="pre">&gt;&gt;&gt;
+</span> 
+<span class="pre">20)
+</span> 
+<span class="pre">&amp;
+</span> 
+<span class="pre">0x7ff;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">mantissa
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(BigInt(high
+</span> 
+<span class="pre">&amp;
+</span> 
+<span class="pre">0xfffff)
+</span> 
+<span class="pre">&lt;&lt;
+</span> 
+<span class="pre">32n)
+</span> 
+<span class="pre">|
+</span> 
+<span class="pre">BigInt(low);\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">-1074;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(biased
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">mantissa
+</span> 
+<span class="pre">|=
+</span> 
+<span class="pre">1n
+</span> 
+<span class="pre">&lt;&lt;
+</span> 
+<span class="pre">52n;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">biased
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1075;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">[high
+</span> 
+<span class="pre">&gt;&gt;&gt;
+</span> 
+<span class="pre">31
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-mantissa
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">mantissa,
+</span> 
+<span class="pre">exponent];\n}\n\nfunction
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">(finite)
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">times
+</span> 
+<span class="pre">``10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">decimals``,
+</span> 
+<span class="pre">rounded
+</span> 
+<span class="pre">to
+</span> 
+<span class="pre">an
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">(a
+</span> 
+<span class="pre">``BigInt``),
+</span> 
+<span class="pre">with
+</span> 
+<span class="pre">ties
+</span> 
+<span class="pre">away
+</span> 
+<span class="pre">from
+</span> 
+<span class="pre">zero.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">[mantissa,
+</span> 
+<span class="pre">exponent]
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberExactParts(value);\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">numerator
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">mantissa;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">denominator
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">1n;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(decimals
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">numerator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(decimals);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">denominator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(-decimals);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(exponent
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">numerator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">2n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(exponent);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">denominator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">2n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(-exponent);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numerator
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n;\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-numerator
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">numerator;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">rounded
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">/
+</span> 
+<span class="pre">denominator;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(2n
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">%
+</span> 
+<span class="pre">denominator)
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">denominator)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">rounded
+</span> 
+<span class="pre">+=
+</span> 
+<span class="pre">1n;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-rounded
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">rounded;\n}\n\nfunction
+</span> 
+<span class="pre">numberPlacePoint(scaled,
+</span> 
+<span class="pre">decimals)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">``scaled
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">-decimals``:
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">point
+</span> 
+<span class="pre">before
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">last
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">or
+</span> 
+<span class="pre">trailing
+</span> 
+<span class="pre">zeros
+</span> 
+<span class="pre">if\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">negative.
+</span> 
+<span class="pre">A
+</span> 
+<span class="pre">zero
+</span> 
+<span class="pre">has
+</span> 
+<span class="pre">no
+</span> 
+<span class="pre">sign.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">sign
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;-\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;\&quot;;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-scaled
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">scaled).toString();\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(decimals
+</span> 
+<span class="pre">&lt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">sign
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">(digits
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">\&quot;0\&quot;
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">\&quot;0\&quot;.repeat(-decimals));\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">digits
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits.padStart(decimals
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">1,
+</span> 
+<span class="pre">\&quot;0\&quot;);\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${digits.slice(0,
+</span> 
+<span class="pre">-decimals)}.\${digits.slice(-decimals)}`;\n}\n\nfunction
+</span> 
+<span class="pre">numberSeparateDigits(text)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">``text``
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">number,
+</span> 
+<span class="pre">with
+</span> 
+<span class="pre">its
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">grouped
+</span> 
+<span class="pre">by
+</span> 
+<span class="pre">3
+</span> 
+<span class="pre">on
+</span> 
+<span class="pre">both
+</span> 
+<span class="pre">sides
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">decimal
+</span> 
+<span class="pre">point:
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">from\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">right,
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">fraction
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">from
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">left.
+</span> 
+<span class="pre">What
+</span> 
+<span class="pre">follows
+</span> 
+<span class="pre">them
+</span> 
+<span class="pre">(an
+</span> 
+<span class="pre">exponent,
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">percent
+</span> 
+<span class="pre">sign)
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">left
+</span> 
+<span class="pre">as
+</span> 
+<span class="pre">is.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">parts
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">/^([+-]?)([0-9]+)(?:\\.([0-9]+))?(.*)\$/s.exec(text);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(!parts)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">text;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">[,
+</span> 
+<span class="pre">sign,
+</span> 
+<span class="pre">integer,
+</span> 
+<span class="pre">fraction,
+</span> 
+<span class="pre">rest]
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">parts;\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">grouped
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">integer.replace(/(?&lt;=[0-9])(?=(?:[0-9]{3})+\$)/g,
+</span> 
+<span class="pre">NUMBER_DIGITS_SEPARATOR);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(fraction
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">undefined)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${grouped}\${rest}`;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${grouped}.\${fraction.match(/.{1,3}/g).join(NUMBER_DIGITS_SEPARATOR)}\${rest}`;\n}\n\nfunction
+</span> 
+<span class="pre">numberSpecialText(value)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">which
+</span> 
+<span class="pre">isn't
+</span> 
+<span class="pre">finite,
+</span> 
+<span class="pre">or
+</span> 
+<span class="pre">``null``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">finite
+</span> 
+<span class="pre">one.\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(Number.isNaN(value))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">\&quot;NaN\&quot;;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(!Number.isFinite(value))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">value
+</span> 
+<span class="pre">&gt;
+</span> 
+<span class="pre">0
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;Inf\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;-Inf\&quot;;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">null;\n}\n\nfunction
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">digits)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">which
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">times
+</span> 
+<span class="pre">``10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">decimals``,
+</span> 
+<span class="pre">rounded,
+</span> 
+<span class="pre">has
+</span> 
+<span class="pre">exactly
+</span> 
+<span class="pre">``digits``
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">(a\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">nonzero,
+</span> 
+<span class="pre">finite
+</span> 
+<span class="pre">``value``).
+</span> 
+<span class="pre">A
+</span> 
+<span class="pre">floating
+</span> 
+<span class="pre">estimate
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">corrected
+</span> 
+<span class="pre">exactly,
+</span> 
+<span class="pre">so
+</span> 
+<span class="pre">it
+</span> 
+<span class="pre">can't
+</span> 
+<span class="pre">change
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">result.\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">-
+</span> 
 <span class="pre">1
 </span> 
-<span class="pre">method)
+<span class="pre">-
+</span> 
+<span class="pre">Math.floor(Math.log10(Math.abs(value)));\n
+</span>&#160; 
+<span class="pre">for
+</span> 
+<span class="pre">(;;)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-scaled
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">scaled;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(digits))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">decimals
+</span> 
+<span class="pre">-=
+</span> 
+<span class="pre">1;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">if
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(digits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">decimals
+</span> 
+<span class="pre">+=
+</span> 
+<span class="pre">1;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">decimals;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">}\n}\n\nfunction
+</span> 
+<span class="pre">numberText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">text;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(digits
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(numberRoundScaled(value,
+</span> 
+<span class="pre">digits),
+</span> 
+<span class="pre">digits);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">if
+</span> 
+<span class="pre">(value
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(0n,
+</span> 
+<span class="pre">sigdigits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">sigdigits);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(numberRoundScaled(value,
+</span> 
+<span class="pre">decimals),
+</span> 
+<span class="pre">decimals);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">separated
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">numberSeparateDigits(text)
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">text;\n}\n\nfunction
+</span> 
+<span class="pre">percentText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">`\${numberText(100
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)}%`;\n}\n\nfunction
+</span> 
+<span class="pre">scientificText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">0n;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">power
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">0;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(value
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">1);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">power
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">decimals;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">mantissa
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(scaled,
+</span> 
+<span class="pre">digits);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">`\${power
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;-\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;+\&quot;}\${String(Math.abs(power)).padStart(2,
+</span> 
+<span class="pre">\&quot;0\&quot;)}`;\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${separated
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">numberSeparateDigits(mantissa)
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">mantissa}e\${exponent}`;\n}\n\nreturn
+</span> 
+<span class="pre">(value)
+</span> 
+<span class="pre">=&gt;
+</span> 
+<span class="pre">numberText(value,
+</span> 
+<span class="pre">3,
+</span> 
+<span class="pre">null,
+</span> 
+<span class="pre">true);\n})()&quot;,
+</span> 
+<span class="pre">&quot;%{value:.3f}&quot;)
 </span>
 </span>
 <a class="headerlink" href="#metacellsgraphspy.data_sources.CORRELATION_HOVER_FORMAT_FOR_GRAPHS" title="Link to this definition">
@@ -1524,17 +2946,1439 @@ for details.
 </span>
 <span class="pre">Julia:
 </span> 
-<span class="pre">#5
+<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#131#132&quot;{Nothing,
 </span> 
-<span class="pre">(generic
+<span class="pre">Int64,
 </span> 
-<span class="pre">function
+<span class="pre">Bool}(nothing,
+</span> 
+<span class="pre">3,
+</span> 
+<span class="pre">true),
+</span> 
+<span class="pre">&quot;(()
+</span> 
+<span class="pre">=&gt;
+</span> 
+<span class="pre">{\n//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">browser
+</span> 
+<span class="pre">half
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">``SomeGraphs.NumberTexts``:
+</span> 
+<span class="pre">``numberText``,
+</span> 
+<span class="pre">``percentText``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``scientificText``
+</span> 
+<span class="pre">give
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">same\n//
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">as
+</span> 
+<span class="pre">``number_text``,
+</span> 
+<span class="pre">``percent_text``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``scientific_text``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">same
+</span> 
+<span class="pre">value.
+</span> 
+<span class="pre">An
+</span> 
+<span class="pre">absent
+</span> 
+<span class="pre">keyword
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">``null``.\n//
+</span> 
+<span class="pre">Both
+</span> 
+<span class="pre">halves
+</span> 
+<span class="pre">round
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">exact
+</span> 
+<span class="pre">binary
+</span> 
+<span class="pre">value
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">number
 </span> 
 <span class="pre">with
 </span> 
+<span class="pre">the
+</span> 
+<span class="pre">same
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">arithmetic.\n\n//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">separator
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">groups
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">digits:
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">narrow
+</span> 
+<span class="pre">no-break
+</span> 
+<span class="pre">space,
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">SI
+</span> 
+<span class="pre">digit
+</span> 
+<span class="pre">group
+</span> 
+<span class="pre">separator.\nconst
+</span> 
+<span class="pre">NUMBER_DIGITS_SEPARATOR
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">\&quot; \&quot;;\n\nfunction
+</span> 
+<span class="pre">numberExactParts(value)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">``mantissa``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``exponent``
+</span> 
+<span class="pre">(a
+</span> 
+<span class="pre">``BigInt``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">number)
+</span> 
+<span class="pre">whose
+</span> 
+<span class="pre">``mantissa
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">2
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">exponent``
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">exactly\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">(finite)
+</span> 
+<span class="pre">``value``.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">view
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">new
+</span> 
+<span class="pre">DataView(new
+</span> 
+<span class="pre">ArrayBuffer(8));\n
+</span>&#160; 
+<span class="pre">view.setFloat64(0,
+</span> 
+<span class="pre">value);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">high
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">view.getUint32(0);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">low
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">view.getUint32(4);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">biased
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(high
+</span> 
+<span class="pre">&gt;&gt;&gt;
+</span> 
+<span class="pre">20)
+</span> 
+<span class="pre">&amp;
+</span> 
+<span class="pre">0x7ff;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">mantissa
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(BigInt(high
+</span> 
+<span class="pre">&amp;
+</span> 
+<span class="pre">0xfffff)
+</span> 
+<span class="pre">&lt;&lt;
+</span> 
+<span class="pre">32n)
+</span> 
+<span class="pre">|
+</span> 
+<span class="pre">BigInt(low);\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">-1074;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(biased
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">mantissa
+</span> 
+<span class="pre">|=
+</span> 
+<span class="pre">1n
+</span> 
+<span class="pre">&lt;&lt;
+</span> 
+<span class="pre">52n;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">biased
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1075;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">[high
+</span> 
+<span class="pre">&gt;&gt;&gt;
+</span> 
+<span class="pre">31
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-mantissa
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">mantissa,
+</span> 
+<span class="pre">exponent];\n}\n\nfunction
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">(finite)
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">times
+</span> 
+<span class="pre">``10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">decimals``,
+</span> 
+<span class="pre">rounded
+</span> 
+<span class="pre">to
+</span> 
+<span class="pre">an
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">(a
+</span> 
+<span class="pre">``BigInt``),
+</span> 
+<span class="pre">with
+</span> 
+<span class="pre">ties
+</span> 
+<span class="pre">away
+</span> 
+<span class="pre">from
+</span> 
+<span class="pre">zero.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">[mantissa,
+</span> 
+<span class="pre">exponent]
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberExactParts(value);\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">numerator
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">mantissa;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">denominator
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">1n;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(decimals
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">numerator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(decimals);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">denominator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(-decimals);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(exponent
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">numerator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">2n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(exponent);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">denominator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">2n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(-exponent);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numerator
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n;\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-numerator
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">numerator;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">rounded
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">/
+</span> 
+<span class="pre">denominator;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(2n
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">%
+</span> 
+<span class="pre">denominator)
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">denominator)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">rounded
+</span> 
+<span class="pre">+=
+</span> 
+<span class="pre">1n;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-rounded
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">rounded;\n}\n\nfunction
+</span> 
+<span class="pre">numberPlacePoint(scaled,
+</span> 
+<span class="pre">decimals)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">``scaled
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">-decimals``:
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">point
+</span> 
+<span class="pre">before
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">last
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">or
+</span> 
+<span class="pre">trailing
+</span> 
+<span class="pre">zeros
+</span> 
+<span class="pre">if\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">negative.
+</span> 
+<span class="pre">A
+</span> 
+<span class="pre">zero
+</span> 
+<span class="pre">has
+</span> 
+<span class="pre">no
+</span> 
+<span class="pre">sign.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">sign
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;-\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;\&quot;;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-scaled
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">scaled).toString();\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(decimals
+</span> 
+<span class="pre">&lt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">sign
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">(digits
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">\&quot;0\&quot;
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">\&quot;0\&quot;.repeat(-decimals));\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">digits
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits.padStart(decimals
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">1,
+</span> 
+<span class="pre">\&quot;0\&quot;);\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${digits.slice(0,
+</span> 
+<span class="pre">-decimals)}.\${digits.slice(-decimals)}`;\n}\n\nfunction
+</span> 
+<span class="pre">numberSeparateDigits(text)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">``text``
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">number,
+</span> 
+<span class="pre">with
+</span> 
+<span class="pre">its
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">grouped
+</span> 
+<span class="pre">by
+</span> 
+<span class="pre">3
+</span> 
+<span class="pre">on
+</span> 
+<span class="pre">both
+</span> 
+<span class="pre">sides
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">decimal
+</span> 
+<span class="pre">point:
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">from\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">right,
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">fraction
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">from
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">left.
+</span> 
+<span class="pre">What
+</span> 
+<span class="pre">follows
+</span> 
+<span class="pre">them
+</span> 
+<span class="pre">(an
+</span> 
+<span class="pre">exponent,
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">percent
+</span> 
+<span class="pre">sign)
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">left
+</span> 
+<span class="pre">as
+</span> 
+<span class="pre">is.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">parts
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">/^([+-]?)([0-9]+)(?:\\.([0-9]+))?(.*)\$/s.exec(text);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(!parts)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">text;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">[,
+</span> 
+<span class="pre">sign,
+</span> 
+<span class="pre">integer,
+</span> 
+<span class="pre">fraction,
+</span> 
+<span class="pre">rest]
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">parts;\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">grouped
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">integer.replace(/(?&lt;=[0-9])(?=(?:[0-9]{3})+\$)/g,
+</span> 
+<span class="pre">NUMBER_DIGITS_SEPARATOR);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(fraction
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">undefined)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${grouped}\${rest}`;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${grouped}.\${fraction.match(/.{1,3}/g).join(NUMBER_DIGITS_SEPARATOR)}\${rest}`;\n}\n\nfunction
+</span> 
+<span class="pre">numberSpecialText(value)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">which
+</span> 
+<span class="pre">isn't
+</span> 
+<span class="pre">finite,
+</span> 
+<span class="pre">or
+</span> 
+<span class="pre">``null``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">finite
+</span> 
+<span class="pre">one.\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(Number.isNaN(value))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">\&quot;NaN\&quot;;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(!Number.isFinite(value))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">value
+</span> 
+<span class="pre">&gt;
+</span> 
+<span class="pre">0
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;Inf\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;-Inf\&quot;;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">null;\n}\n\nfunction
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">digits)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">which
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">times
+</span> 
+<span class="pre">``10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">decimals``,
+</span> 
+<span class="pre">rounded,
+</span> 
+<span class="pre">has
+</span> 
+<span class="pre">exactly
+</span> 
+<span class="pre">``digits``
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">(a\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">nonzero,
+</span> 
+<span class="pre">finite
+</span> 
+<span class="pre">``value``).
+</span> 
+<span class="pre">A
+</span> 
+<span class="pre">floating
+</span> 
+<span class="pre">estimate
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">corrected
+</span> 
+<span class="pre">exactly,
+</span> 
+<span class="pre">so
+</span> 
+<span class="pre">it
+</span> 
+<span class="pre">can't
+</span> 
+<span class="pre">change
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">result.\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">-
+</span> 
 <span class="pre">1
 </span> 
-<span class="pre">method)
+<span class="pre">-
+</span> 
+<span class="pre">Math.floor(Math.log10(Math.abs(value)));\n
+</span>&#160; 
+<span class="pre">for
+</span> 
+<span class="pre">(;;)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-scaled
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">scaled;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(digits))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">decimals
+</span> 
+<span class="pre">-=
+</span> 
+<span class="pre">1;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">if
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(digits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">decimals
+</span> 
+<span class="pre">+=
+</span> 
+<span class="pre">1;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">decimals;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">}\n}\n\nfunction
+</span> 
+<span class="pre">numberText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">text;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(digits
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(numberRoundScaled(value,
+</span> 
+<span class="pre">digits),
+</span> 
+<span class="pre">digits);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">if
+</span> 
+<span class="pre">(value
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(0n,
+</span> 
+<span class="pre">sigdigits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">sigdigits);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(numberRoundScaled(value,
+</span> 
+<span class="pre">decimals),
+</span> 
+<span class="pre">decimals);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">separated
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">numberSeparateDigits(text)
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">text;\n}\n\nfunction
+</span> 
+<span class="pre">percentText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">`\${numberText(100
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)}%`;\n}\n\nfunction
+</span> 
+<span class="pre">scientificText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">0n;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">power
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">0;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(value
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">1);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">power
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">decimals;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">mantissa
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(scaled,
+</span> 
+<span class="pre">digits);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">`\${power
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;-\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;+\&quot;}\${String(Math.abs(power)).padStart(2,
+</span> 
+<span class="pre">\&quot;0\&quot;)}`;\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${separated
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">numberSeparateDigits(mantissa)
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">mantissa}e\${exponent}`;\n}\n\nreturn
+</span> 
+<span class="pre">(value)
+</span> 
+<span class="pre">=&gt;
+</span> 
+<span class="pre">numberText(value,
+</span> 
+<span class="pre">null,
+</span> 
+<span class="pre">3,
+</span> 
+<span class="pre">true);\n})()&quot;,
+</span> 
+<span class="pre">&quot;%{value:.3g}&quot;)
 </span>
 </span>
 <a class="headerlink" href="#metacellsgraphspy.data_sources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS" title="Link to this definition">
@@ -1590,17 +4434,1439 @@ for details.
 </span>
 <span class="pre">Julia:
 </span> 
-<span class="pre">#12
+<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#139#140&quot;{Nothing,
 </span> 
-<span class="pre">(generic
+<span class="pre">Int64,
 </span> 
-<span class="pre">function
+<span class="pre">Bool}(nothing,
+</span> 
+<span class="pre">3,
+</span> 
+<span class="pre">true),
+</span> 
+<span class="pre">&quot;(()
+</span> 
+<span class="pre">=&gt;
+</span> 
+<span class="pre">{\n//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">browser
+</span> 
+<span class="pre">half
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">``SomeGraphs.NumberTexts``:
+</span> 
+<span class="pre">``numberText``,
+</span> 
+<span class="pre">``percentText``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``scientificText``
+</span> 
+<span class="pre">give
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">same\n//
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">as
+</span> 
+<span class="pre">``number_text``,
+</span> 
+<span class="pre">``percent_text``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``scientific_text``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">same
+</span> 
+<span class="pre">value.
+</span> 
+<span class="pre">An
+</span> 
+<span class="pre">absent
+</span> 
+<span class="pre">keyword
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">``null``.\n//
+</span> 
+<span class="pre">Both
+</span> 
+<span class="pre">halves
+</span> 
+<span class="pre">round
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">exact
+</span> 
+<span class="pre">binary
+</span> 
+<span class="pre">value
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">number
 </span> 
 <span class="pre">with
 </span> 
+<span class="pre">the
+</span> 
+<span class="pre">same
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">arithmetic.\n\n//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">separator
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">groups
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">digits:
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">narrow
+</span> 
+<span class="pre">no-break
+</span> 
+<span class="pre">space,
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">SI
+</span> 
+<span class="pre">digit
+</span> 
+<span class="pre">group
+</span> 
+<span class="pre">separator.\nconst
+</span> 
+<span class="pre">NUMBER_DIGITS_SEPARATOR
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">\&quot; \&quot;;\n\nfunction
+</span> 
+<span class="pre">numberExactParts(value)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">``mantissa``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``exponent``
+</span> 
+<span class="pre">(a
+</span> 
+<span class="pre">``BigInt``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">number)
+</span> 
+<span class="pre">whose
+</span> 
+<span class="pre">``mantissa
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">2
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">exponent``
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">exactly\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">(finite)
+</span> 
+<span class="pre">``value``.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">view
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">new
+</span> 
+<span class="pre">DataView(new
+</span> 
+<span class="pre">ArrayBuffer(8));\n
+</span>&#160; 
+<span class="pre">view.setFloat64(0,
+</span> 
+<span class="pre">value);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">high
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">view.getUint32(0);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">low
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">view.getUint32(4);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">biased
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(high
+</span> 
+<span class="pre">&gt;&gt;&gt;
+</span> 
+<span class="pre">20)
+</span> 
+<span class="pre">&amp;
+</span> 
+<span class="pre">0x7ff;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">mantissa
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(BigInt(high
+</span> 
+<span class="pre">&amp;
+</span> 
+<span class="pre">0xfffff)
+</span> 
+<span class="pre">&lt;&lt;
+</span> 
+<span class="pre">32n)
+</span> 
+<span class="pre">|
+</span> 
+<span class="pre">BigInt(low);\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">-1074;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(biased
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">mantissa
+</span> 
+<span class="pre">|=
+</span> 
+<span class="pre">1n
+</span> 
+<span class="pre">&lt;&lt;
+</span> 
+<span class="pre">52n;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">biased
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1075;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">[high
+</span> 
+<span class="pre">&gt;&gt;&gt;
+</span> 
+<span class="pre">31
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-mantissa
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">mantissa,
+</span> 
+<span class="pre">exponent];\n}\n\nfunction
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">(finite)
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">times
+</span> 
+<span class="pre">``10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">decimals``,
+</span> 
+<span class="pre">rounded
+</span> 
+<span class="pre">to
+</span> 
+<span class="pre">an
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">(a
+</span> 
+<span class="pre">``BigInt``),
+</span> 
+<span class="pre">with
+</span> 
+<span class="pre">ties
+</span> 
+<span class="pre">away
+</span> 
+<span class="pre">from
+</span> 
+<span class="pre">zero.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">[mantissa,
+</span> 
+<span class="pre">exponent]
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberExactParts(value);\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">numerator
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">mantissa;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">denominator
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">1n;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(decimals
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">numerator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(decimals);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">denominator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(-decimals);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(exponent
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">numerator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">2n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(exponent);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">denominator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">2n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(-exponent);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numerator
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n;\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-numerator
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">numerator;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">rounded
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">/
+</span> 
+<span class="pre">denominator;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(2n
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">%
+</span> 
+<span class="pre">denominator)
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">denominator)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">rounded
+</span> 
+<span class="pre">+=
+</span> 
+<span class="pre">1n;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-rounded
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">rounded;\n}\n\nfunction
+</span> 
+<span class="pre">numberPlacePoint(scaled,
+</span> 
+<span class="pre">decimals)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">``scaled
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">-decimals``:
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">point
+</span> 
+<span class="pre">before
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">last
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">or
+</span> 
+<span class="pre">trailing
+</span> 
+<span class="pre">zeros
+</span> 
+<span class="pre">if\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">negative.
+</span> 
+<span class="pre">A
+</span> 
+<span class="pre">zero
+</span> 
+<span class="pre">has
+</span> 
+<span class="pre">no
+</span> 
+<span class="pre">sign.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">sign
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;-\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;\&quot;;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-scaled
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">scaled).toString();\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(decimals
+</span> 
+<span class="pre">&lt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">sign
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">(digits
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">\&quot;0\&quot;
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">\&quot;0\&quot;.repeat(-decimals));\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">digits
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits.padStart(decimals
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">1,
+</span> 
+<span class="pre">\&quot;0\&quot;);\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${digits.slice(0,
+</span> 
+<span class="pre">-decimals)}.\${digits.slice(-decimals)}`;\n}\n\nfunction
+</span> 
+<span class="pre">numberSeparateDigits(text)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">``text``
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">number,
+</span> 
+<span class="pre">with
+</span> 
+<span class="pre">its
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">grouped
+</span> 
+<span class="pre">by
+</span> 
+<span class="pre">3
+</span> 
+<span class="pre">on
+</span> 
+<span class="pre">both
+</span> 
+<span class="pre">sides
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">decimal
+</span> 
+<span class="pre">point:
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">from\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">right,
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">fraction
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">from
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">left.
+</span> 
+<span class="pre">What
+</span> 
+<span class="pre">follows
+</span> 
+<span class="pre">them
+</span> 
+<span class="pre">(an
+</span> 
+<span class="pre">exponent,
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">percent
+</span> 
+<span class="pre">sign)
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">left
+</span> 
+<span class="pre">as
+</span> 
+<span class="pre">is.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">parts
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">/^([+-]?)([0-9]+)(?:\\.([0-9]+))?(.*)\$/s.exec(text);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(!parts)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">text;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">[,
+</span> 
+<span class="pre">sign,
+</span> 
+<span class="pre">integer,
+</span> 
+<span class="pre">fraction,
+</span> 
+<span class="pre">rest]
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">parts;\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">grouped
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">integer.replace(/(?&lt;=[0-9])(?=(?:[0-9]{3})+\$)/g,
+</span> 
+<span class="pre">NUMBER_DIGITS_SEPARATOR);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(fraction
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">undefined)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${grouped}\${rest}`;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${grouped}.\${fraction.match(/.{1,3}/g).join(NUMBER_DIGITS_SEPARATOR)}\${rest}`;\n}\n\nfunction
+</span> 
+<span class="pre">numberSpecialText(value)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">which
+</span> 
+<span class="pre">isn't
+</span> 
+<span class="pre">finite,
+</span> 
+<span class="pre">or
+</span> 
+<span class="pre">``null``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">finite
+</span> 
+<span class="pre">one.\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(Number.isNaN(value))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">\&quot;NaN\&quot;;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(!Number.isFinite(value))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">value
+</span> 
+<span class="pre">&gt;
+</span> 
+<span class="pre">0
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;Inf\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;-Inf\&quot;;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">null;\n}\n\nfunction
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">digits)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">which
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">times
+</span> 
+<span class="pre">``10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">decimals``,
+</span> 
+<span class="pre">rounded,
+</span> 
+<span class="pre">has
+</span> 
+<span class="pre">exactly
+</span> 
+<span class="pre">``digits``
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">(a\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">nonzero,
+</span> 
+<span class="pre">finite
+</span> 
+<span class="pre">``value``).
+</span> 
+<span class="pre">A
+</span> 
+<span class="pre">floating
+</span> 
+<span class="pre">estimate
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">corrected
+</span> 
+<span class="pre">exactly,
+</span> 
+<span class="pre">so
+</span> 
+<span class="pre">it
+</span> 
+<span class="pre">can't
+</span> 
+<span class="pre">change
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">result.\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">-
+</span> 
 <span class="pre">1
 </span> 
-<span class="pre">method)
+<span class="pre">-
+</span> 
+<span class="pre">Math.floor(Math.log10(Math.abs(value)));\n
+</span>&#160; 
+<span class="pre">for
+</span> 
+<span class="pre">(;;)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-scaled
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">scaled;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(digits))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">decimals
+</span> 
+<span class="pre">-=
+</span> 
+<span class="pre">1;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">if
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(digits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">decimals
+</span> 
+<span class="pre">+=
+</span> 
+<span class="pre">1;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">decimals;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">}\n}\n\nfunction
+</span> 
+<span class="pre">numberText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">text;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(digits
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(numberRoundScaled(value,
+</span> 
+<span class="pre">digits),
+</span> 
+<span class="pre">digits);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">if
+</span> 
+<span class="pre">(value
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(0n,
+</span> 
+<span class="pre">sigdigits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">sigdigits);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(numberRoundScaled(value,
+</span> 
+<span class="pre">decimals),
+</span> 
+<span class="pre">decimals);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">separated
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">numberSeparateDigits(text)
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">text;\n}\n\nfunction
+</span> 
+<span class="pre">percentText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">`\${numberText(100
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)}%`;\n}\n\nfunction
+</span> 
+<span class="pre">scientificText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">0n;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">power
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">0;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(value
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">1);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">power
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">decimals;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">mantissa
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(scaled,
+</span> 
+<span class="pre">digits);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">`\${power
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;-\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;+\&quot;}\${String(Math.abs(power)).padStart(2,
+</span> 
+<span class="pre">\&quot;0\&quot;)}`;\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${separated
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">numberSeparateDigits(mantissa)
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">mantissa}e\${exponent}`;\n}\n\nreturn
+</span> 
+<span class="pre">(value)
+</span> 
+<span class="pre">=&gt;
+</span> 
+<span class="pre">percentText(value,
+</span> 
+<span class="pre">null,
+</span> 
+<span class="pre">3,
+</span> 
+<span class="pre">true);\n})()&quot;,
+</span> 
+<span class="pre">&quot;%{value:.3g}%&quot;)
 </span>
 </span>
 <a class="headerlink" href="#metacellsgraphspy.data_sources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS" title="Link to this definition">
@@ -1711,17 +5977,1439 @@ for details.
 </span>
 <span class="pre">Julia:
 </span> 
-<span class="pre">#5
+<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#131#132&quot;{Nothing,
 </span> 
-<span class="pre">(generic
+<span class="pre">Int64,
 </span> 
-<span class="pre">function
+<span class="pre">Bool}(nothing,
+</span> 
+<span class="pre">3,
+</span> 
+<span class="pre">true),
+</span> 
+<span class="pre">&quot;(()
+</span> 
+<span class="pre">=&gt;
+</span> 
+<span class="pre">{\n//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">browser
+</span> 
+<span class="pre">half
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">``SomeGraphs.NumberTexts``:
+</span> 
+<span class="pre">``numberText``,
+</span> 
+<span class="pre">``percentText``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``scientificText``
+</span> 
+<span class="pre">give
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">same\n//
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">as
+</span> 
+<span class="pre">``number_text``,
+</span> 
+<span class="pre">``percent_text``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``scientific_text``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">same
+</span> 
+<span class="pre">value.
+</span> 
+<span class="pre">An
+</span> 
+<span class="pre">absent
+</span> 
+<span class="pre">keyword
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">``null``.\n//
+</span> 
+<span class="pre">Both
+</span> 
+<span class="pre">halves
+</span> 
+<span class="pre">round
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">exact
+</span> 
+<span class="pre">binary
+</span> 
+<span class="pre">value
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">number
 </span> 
 <span class="pre">with
 </span> 
+<span class="pre">the
+</span> 
+<span class="pre">same
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">arithmetic.\n\n//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">separator
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">groups
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">digits:
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">narrow
+</span> 
+<span class="pre">no-break
+</span> 
+<span class="pre">space,
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">SI
+</span> 
+<span class="pre">digit
+</span> 
+<span class="pre">group
+</span> 
+<span class="pre">separator.\nconst
+</span> 
+<span class="pre">NUMBER_DIGITS_SEPARATOR
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">\&quot; \&quot;;\n\nfunction
+</span> 
+<span class="pre">numberExactParts(value)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">``mantissa``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``exponent``
+</span> 
+<span class="pre">(a
+</span> 
+<span class="pre">``BigInt``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">number)
+</span> 
+<span class="pre">whose
+</span> 
+<span class="pre">``mantissa
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">2
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">exponent``
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">exactly\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">(finite)
+</span> 
+<span class="pre">``value``.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">view
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">new
+</span> 
+<span class="pre">DataView(new
+</span> 
+<span class="pre">ArrayBuffer(8));\n
+</span>&#160; 
+<span class="pre">view.setFloat64(0,
+</span> 
+<span class="pre">value);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">high
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">view.getUint32(0);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">low
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">view.getUint32(4);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">biased
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(high
+</span> 
+<span class="pre">&gt;&gt;&gt;
+</span> 
+<span class="pre">20)
+</span> 
+<span class="pre">&amp;
+</span> 
+<span class="pre">0x7ff;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">mantissa
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(BigInt(high
+</span> 
+<span class="pre">&amp;
+</span> 
+<span class="pre">0xfffff)
+</span> 
+<span class="pre">&lt;&lt;
+</span> 
+<span class="pre">32n)
+</span> 
+<span class="pre">|
+</span> 
+<span class="pre">BigInt(low);\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">-1074;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(biased
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">mantissa
+</span> 
+<span class="pre">|=
+</span> 
+<span class="pre">1n
+</span> 
+<span class="pre">&lt;&lt;
+</span> 
+<span class="pre">52n;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">biased
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1075;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">[high
+</span> 
+<span class="pre">&gt;&gt;&gt;
+</span> 
+<span class="pre">31
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-mantissa
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">mantissa,
+</span> 
+<span class="pre">exponent];\n}\n\nfunction
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">(finite)
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">times
+</span> 
+<span class="pre">``10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">decimals``,
+</span> 
+<span class="pre">rounded
+</span> 
+<span class="pre">to
+</span> 
+<span class="pre">an
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">(a
+</span> 
+<span class="pre">``BigInt``),
+</span> 
+<span class="pre">with
+</span> 
+<span class="pre">ties
+</span> 
+<span class="pre">away
+</span> 
+<span class="pre">from
+</span> 
+<span class="pre">zero.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">[mantissa,
+</span> 
+<span class="pre">exponent]
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberExactParts(value);\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">numerator
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">mantissa;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">denominator
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">1n;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(decimals
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">numerator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(decimals);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">denominator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(-decimals);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(exponent
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">numerator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">2n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(exponent);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">denominator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">2n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(-exponent);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numerator
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n;\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-numerator
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">numerator;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">rounded
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">/
+</span> 
+<span class="pre">denominator;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(2n
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">%
+</span> 
+<span class="pre">denominator)
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">denominator)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">rounded
+</span> 
+<span class="pre">+=
+</span> 
+<span class="pre">1n;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-rounded
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">rounded;\n}\n\nfunction
+</span> 
+<span class="pre">numberPlacePoint(scaled,
+</span> 
+<span class="pre">decimals)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">``scaled
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">-decimals``:
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">point
+</span> 
+<span class="pre">before
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">last
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">or
+</span> 
+<span class="pre">trailing
+</span> 
+<span class="pre">zeros
+</span> 
+<span class="pre">if\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">negative.
+</span> 
+<span class="pre">A
+</span> 
+<span class="pre">zero
+</span> 
+<span class="pre">has
+</span> 
+<span class="pre">no
+</span> 
+<span class="pre">sign.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">sign
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;-\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;\&quot;;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-scaled
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">scaled).toString();\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(decimals
+</span> 
+<span class="pre">&lt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">sign
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">(digits
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">\&quot;0\&quot;
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">\&quot;0\&quot;.repeat(-decimals));\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">digits
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits.padStart(decimals
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">1,
+</span> 
+<span class="pre">\&quot;0\&quot;);\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${digits.slice(0,
+</span> 
+<span class="pre">-decimals)}.\${digits.slice(-decimals)}`;\n}\n\nfunction
+</span> 
+<span class="pre">numberSeparateDigits(text)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">``text``
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">number,
+</span> 
+<span class="pre">with
+</span> 
+<span class="pre">its
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">grouped
+</span> 
+<span class="pre">by
+</span> 
+<span class="pre">3
+</span> 
+<span class="pre">on
+</span> 
+<span class="pre">both
+</span> 
+<span class="pre">sides
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">decimal
+</span> 
+<span class="pre">point:
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">from\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">right,
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">fraction
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">from
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">left.
+</span> 
+<span class="pre">What
+</span> 
+<span class="pre">follows
+</span> 
+<span class="pre">them
+</span> 
+<span class="pre">(an
+</span> 
+<span class="pre">exponent,
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">percent
+</span> 
+<span class="pre">sign)
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">left
+</span> 
+<span class="pre">as
+</span> 
+<span class="pre">is.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">parts
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">/^([+-]?)([0-9]+)(?:\\.([0-9]+))?(.*)\$/s.exec(text);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(!parts)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">text;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">[,
+</span> 
+<span class="pre">sign,
+</span> 
+<span class="pre">integer,
+</span> 
+<span class="pre">fraction,
+</span> 
+<span class="pre">rest]
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">parts;\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">grouped
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">integer.replace(/(?&lt;=[0-9])(?=(?:[0-9]{3})+\$)/g,
+</span> 
+<span class="pre">NUMBER_DIGITS_SEPARATOR);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(fraction
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">undefined)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${grouped}\${rest}`;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${grouped}.\${fraction.match(/.{1,3}/g).join(NUMBER_DIGITS_SEPARATOR)}\${rest}`;\n}\n\nfunction
+</span> 
+<span class="pre">numberSpecialText(value)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">which
+</span> 
+<span class="pre">isn't
+</span> 
+<span class="pre">finite,
+</span> 
+<span class="pre">or
+</span> 
+<span class="pre">``null``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">finite
+</span> 
+<span class="pre">one.\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(Number.isNaN(value))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">\&quot;NaN\&quot;;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(!Number.isFinite(value))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">value
+</span> 
+<span class="pre">&gt;
+</span> 
+<span class="pre">0
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;Inf\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;-Inf\&quot;;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">null;\n}\n\nfunction
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">digits)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">which
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">times
+</span> 
+<span class="pre">``10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">decimals``,
+</span> 
+<span class="pre">rounded,
+</span> 
+<span class="pre">has
+</span> 
+<span class="pre">exactly
+</span> 
+<span class="pre">``digits``
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">(a\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">nonzero,
+</span> 
+<span class="pre">finite
+</span> 
+<span class="pre">``value``).
+</span> 
+<span class="pre">A
+</span> 
+<span class="pre">floating
+</span> 
+<span class="pre">estimate
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">corrected
+</span> 
+<span class="pre">exactly,
+</span> 
+<span class="pre">so
+</span> 
+<span class="pre">it
+</span> 
+<span class="pre">can't
+</span> 
+<span class="pre">change
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">result.\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">-
+</span> 
 <span class="pre">1
 </span> 
-<span class="pre">method)
+<span class="pre">-
+</span> 
+<span class="pre">Math.floor(Math.log10(Math.abs(value)));\n
+</span>&#160; 
+<span class="pre">for
+</span> 
+<span class="pre">(;;)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-scaled
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">scaled;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(digits))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">decimals
+</span> 
+<span class="pre">-=
+</span> 
+<span class="pre">1;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">if
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(digits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">decimals
+</span> 
+<span class="pre">+=
+</span> 
+<span class="pre">1;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">decimals;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">}\n}\n\nfunction
+</span> 
+<span class="pre">numberText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">text;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(digits
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(numberRoundScaled(value,
+</span> 
+<span class="pre">digits),
+</span> 
+<span class="pre">digits);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">if
+</span> 
+<span class="pre">(value
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(0n,
+</span> 
+<span class="pre">sigdigits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">sigdigits);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(numberRoundScaled(value,
+</span> 
+<span class="pre">decimals),
+</span> 
+<span class="pre">decimals);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">separated
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">numberSeparateDigits(text)
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">text;\n}\n\nfunction
+</span> 
+<span class="pre">percentText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">`\${numberText(100
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)}%`;\n}\n\nfunction
+</span> 
+<span class="pre">scientificText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">0n;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">power
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">0;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(value
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">1);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">power
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">decimals;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">mantissa
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(scaled,
+</span> 
+<span class="pre">digits);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">`\${power
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;-\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;+\&quot;}\${String(Math.abs(power)).padStart(2,
+</span> 
+<span class="pre">\&quot;0\&quot;)}`;\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${separated
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">numberSeparateDigits(mantissa)
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">mantissa}e\${exponent}`;\n}\n\nreturn
+</span> 
+<span class="pre">(value)
+</span> 
+<span class="pre">=&gt;
+</span> 
+<span class="pre">numberText(value,
+</span> 
+<span class="pre">null,
+</span> 
+<span class="pre">3,
+</span> 
+<span class="pre">true);\n})()&quot;,
+</span> 
+<span class="pre">&quot;%{value:.3g}&quot;)
 </span>
 </span>
 <a class="headerlink" href="#metacellsgraphspy.data_sources.FOLD_HOVER_FORMAT_FOR_GRAPHS" title="Link to this definition">
@@ -1928,17 +7616,1439 @@ for details.
 </span>
 <span class="pre">Julia:
 </span> 
-<span class="pre">#19
+<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#131#132&quot;{Int64,
 </span> 
-<span class="pre">(generic
+<span class="pre">Nothing,
 </span> 
-<span class="pre">function
+<span class="pre">Bool}(1,
+</span> 
+<span class="pre">nothing,
+</span> 
+<span class="pre">true),
+</span> 
+<span class="pre">&quot;(()
+</span> 
+<span class="pre">=&gt;
+</span> 
+<span class="pre">{\n//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">browser
+</span> 
+<span class="pre">half
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">``SomeGraphs.NumberTexts``:
+</span> 
+<span class="pre">``numberText``,
+</span> 
+<span class="pre">``percentText``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``scientificText``
+</span> 
+<span class="pre">give
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">same\n//
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">as
+</span> 
+<span class="pre">``number_text``,
+</span> 
+<span class="pre">``percent_text``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``scientific_text``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">same
+</span> 
+<span class="pre">value.
+</span> 
+<span class="pre">An
+</span> 
+<span class="pre">absent
+</span> 
+<span class="pre">keyword
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">``null``.\n//
+</span> 
+<span class="pre">Both
+</span> 
+<span class="pre">halves
+</span> 
+<span class="pre">round
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">exact
+</span> 
+<span class="pre">binary
+</span> 
+<span class="pre">value
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">number
 </span> 
 <span class="pre">with
 </span> 
+<span class="pre">the
+</span> 
+<span class="pre">same
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">arithmetic.\n\n//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">separator
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">groups
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">digits:
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">narrow
+</span> 
+<span class="pre">no-break
+</span> 
+<span class="pre">space,
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">SI
+</span> 
+<span class="pre">digit
+</span> 
+<span class="pre">group
+</span> 
+<span class="pre">separator.\nconst
+</span> 
+<span class="pre">NUMBER_DIGITS_SEPARATOR
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">\&quot; \&quot;;\n\nfunction
+</span> 
+<span class="pre">numberExactParts(value)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">``mantissa``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``exponent``
+</span> 
+<span class="pre">(a
+</span> 
+<span class="pre">``BigInt``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">number)
+</span> 
+<span class="pre">whose
+</span> 
+<span class="pre">``mantissa
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">2
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">exponent``
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">exactly\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">(finite)
+</span> 
+<span class="pre">``value``.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">view
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">new
+</span> 
+<span class="pre">DataView(new
+</span> 
+<span class="pre">ArrayBuffer(8));\n
+</span>&#160; 
+<span class="pre">view.setFloat64(0,
+</span> 
+<span class="pre">value);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">high
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">view.getUint32(0);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">low
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">view.getUint32(4);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">biased
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(high
+</span> 
+<span class="pre">&gt;&gt;&gt;
+</span> 
+<span class="pre">20)
+</span> 
+<span class="pre">&amp;
+</span> 
+<span class="pre">0x7ff;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">mantissa
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(BigInt(high
+</span> 
+<span class="pre">&amp;
+</span> 
+<span class="pre">0xfffff)
+</span> 
+<span class="pre">&lt;&lt;
+</span> 
+<span class="pre">32n)
+</span> 
+<span class="pre">|
+</span> 
+<span class="pre">BigInt(low);\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">-1074;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(biased
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">mantissa
+</span> 
+<span class="pre">|=
+</span> 
+<span class="pre">1n
+</span> 
+<span class="pre">&lt;&lt;
+</span> 
+<span class="pre">52n;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">biased
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1075;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">[high
+</span> 
+<span class="pre">&gt;&gt;&gt;
+</span> 
+<span class="pre">31
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-mantissa
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">mantissa,
+</span> 
+<span class="pre">exponent];\n}\n\nfunction
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">(finite)
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">times
+</span> 
+<span class="pre">``10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">decimals``,
+</span> 
+<span class="pre">rounded
+</span> 
+<span class="pre">to
+</span> 
+<span class="pre">an
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">(a
+</span> 
+<span class="pre">``BigInt``),
+</span> 
+<span class="pre">with
+</span> 
+<span class="pre">ties
+</span> 
+<span class="pre">away
+</span> 
+<span class="pre">from
+</span> 
+<span class="pre">zero.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">[mantissa,
+</span> 
+<span class="pre">exponent]
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberExactParts(value);\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">numerator
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">mantissa;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">denominator
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">1n;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(decimals
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">numerator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(decimals);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">denominator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(-decimals);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(exponent
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">numerator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">2n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(exponent);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">denominator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">2n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(-exponent);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numerator
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n;\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-numerator
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">numerator;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">rounded
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">/
+</span> 
+<span class="pre">denominator;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(2n
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">%
+</span> 
+<span class="pre">denominator)
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">denominator)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">rounded
+</span> 
+<span class="pre">+=
+</span> 
+<span class="pre">1n;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-rounded
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">rounded;\n}\n\nfunction
+</span> 
+<span class="pre">numberPlacePoint(scaled,
+</span> 
+<span class="pre">decimals)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">``scaled
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">-decimals``:
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">point
+</span> 
+<span class="pre">before
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">last
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">or
+</span> 
+<span class="pre">trailing
+</span> 
+<span class="pre">zeros
+</span> 
+<span class="pre">if\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">negative.
+</span> 
+<span class="pre">A
+</span> 
+<span class="pre">zero
+</span> 
+<span class="pre">has
+</span> 
+<span class="pre">no
+</span> 
+<span class="pre">sign.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">sign
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;-\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;\&quot;;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-scaled
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">scaled).toString();\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(decimals
+</span> 
+<span class="pre">&lt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">sign
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">(digits
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">\&quot;0\&quot;
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">\&quot;0\&quot;.repeat(-decimals));\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">digits
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits.padStart(decimals
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">1,
+</span> 
+<span class="pre">\&quot;0\&quot;);\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${digits.slice(0,
+</span> 
+<span class="pre">-decimals)}.\${digits.slice(-decimals)}`;\n}\n\nfunction
+</span> 
+<span class="pre">numberSeparateDigits(text)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">``text``
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">number,
+</span> 
+<span class="pre">with
+</span> 
+<span class="pre">its
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">grouped
+</span> 
+<span class="pre">by
+</span> 
+<span class="pre">3
+</span> 
+<span class="pre">on
+</span> 
+<span class="pre">both
+</span> 
+<span class="pre">sides
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">decimal
+</span> 
+<span class="pre">point:
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">from\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">right,
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">fraction
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">from
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">left.
+</span> 
+<span class="pre">What
+</span> 
+<span class="pre">follows
+</span> 
+<span class="pre">them
+</span> 
+<span class="pre">(an
+</span> 
+<span class="pre">exponent,
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">percent
+</span> 
+<span class="pre">sign)
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">left
+</span> 
+<span class="pre">as
+</span> 
+<span class="pre">is.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">parts
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">/^([+-]?)([0-9]+)(?:\\.([0-9]+))?(.*)\$/s.exec(text);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(!parts)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">text;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">[,
+</span> 
+<span class="pre">sign,
+</span> 
+<span class="pre">integer,
+</span> 
+<span class="pre">fraction,
+</span> 
+<span class="pre">rest]
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">parts;\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">grouped
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">integer.replace(/(?&lt;=[0-9])(?=(?:[0-9]{3})+\$)/g,
+</span> 
+<span class="pre">NUMBER_DIGITS_SEPARATOR);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(fraction
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">undefined)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${grouped}\${rest}`;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${grouped}.\${fraction.match(/.{1,3}/g).join(NUMBER_DIGITS_SEPARATOR)}\${rest}`;\n}\n\nfunction
+</span> 
+<span class="pre">numberSpecialText(value)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">which
+</span> 
+<span class="pre">isn't
+</span> 
+<span class="pre">finite,
+</span> 
+<span class="pre">or
+</span> 
+<span class="pre">``null``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">finite
+</span> 
+<span class="pre">one.\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(Number.isNaN(value))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">\&quot;NaN\&quot;;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(!Number.isFinite(value))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">value
+</span> 
+<span class="pre">&gt;
+</span> 
+<span class="pre">0
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;Inf\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;-Inf\&quot;;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">null;\n}\n\nfunction
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">digits)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">which
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">times
+</span> 
+<span class="pre">``10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">decimals``,
+</span> 
+<span class="pre">rounded,
+</span> 
+<span class="pre">has
+</span> 
+<span class="pre">exactly
+</span> 
+<span class="pre">``digits``
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">(a\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">nonzero,
+</span> 
+<span class="pre">finite
+</span> 
+<span class="pre">``value``).
+</span> 
+<span class="pre">A
+</span> 
+<span class="pre">floating
+</span> 
+<span class="pre">estimate
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">corrected
+</span> 
+<span class="pre">exactly,
+</span> 
+<span class="pre">so
+</span> 
+<span class="pre">it
+</span> 
+<span class="pre">can't
+</span> 
+<span class="pre">change
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">result.\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">-
+</span> 
 <span class="pre">1
 </span> 
-<span class="pre">method)
+<span class="pre">-
+</span> 
+<span class="pre">Math.floor(Math.log10(Math.abs(value)));\n
+</span>&#160; 
+<span class="pre">for
+</span> 
+<span class="pre">(;;)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-scaled
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">scaled;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(digits))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">decimals
+</span> 
+<span class="pre">-=
+</span> 
+<span class="pre">1;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">if
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(digits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">decimals
+</span> 
+<span class="pre">+=
+</span> 
+<span class="pre">1;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">decimals;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">}\n}\n\nfunction
+</span> 
+<span class="pre">numberText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">text;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(digits
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(numberRoundScaled(value,
+</span> 
+<span class="pre">digits),
+</span> 
+<span class="pre">digits);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">if
+</span> 
+<span class="pre">(value
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(0n,
+</span> 
+<span class="pre">sigdigits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">sigdigits);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(numberRoundScaled(value,
+</span> 
+<span class="pre">decimals),
+</span> 
+<span class="pre">decimals);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">separated
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">numberSeparateDigits(text)
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">text;\n}\n\nfunction
+</span> 
+<span class="pre">percentText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">`\${numberText(100
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)}%`;\n}\n\nfunction
+</span> 
+<span class="pre">scientificText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">0n;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">power
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">0;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(value
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">1);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">power
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">decimals;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">mantissa
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(scaled,
+</span> 
+<span class="pre">digits);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">`\${power
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;-\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;+\&quot;}\${String(Math.abs(power)).padStart(2,
+</span> 
+<span class="pre">\&quot;0\&quot;)}`;\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${separated
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">numberSeparateDigits(mantissa)
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">mantissa}e\${exponent}`;\n}\n\nreturn
+</span> 
+<span class="pre">(value)
+</span> 
+<span class="pre">=&gt;
+</span> 
+<span class="pre">numberText(value,
+</span> 
+<span class="pre">1,
+</span> 
+<span class="pre">null,
+</span> 
+<span class="pre">true);\n})()&quot;,
+</span> 
+<span class="pre">&quot;%{value:.1f}&quot;)
 </span>
 </span>
 <a class="headerlink" href="#metacellsgraphspy.data_sources.MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS" title="Link to this definition">
@@ -2045,17 +9155,1439 @@ for details.
 </span>
 <span class="pre">Julia:
 </span> 
-<span class="pre">#19
+<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#131#132&quot;{Int64,
 </span> 
-<span class="pre">(generic
+<span class="pre">Nothing,
 </span> 
-<span class="pre">function
+<span class="pre">Bool}(0,
+</span> 
+<span class="pre">nothing,
+</span> 
+<span class="pre">true),
+</span> 
+<span class="pre">&quot;(()
+</span> 
+<span class="pre">=&gt;
+</span> 
+<span class="pre">{\n//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">browser
+</span> 
+<span class="pre">half
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">``SomeGraphs.NumberTexts``:
+</span> 
+<span class="pre">``numberText``,
+</span> 
+<span class="pre">``percentText``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``scientificText``
+</span> 
+<span class="pre">give
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">same\n//
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">as
+</span> 
+<span class="pre">``number_text``,
+</span> 
+<span class="pre">``percent_text``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``scientific_text``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">same
+</span> 
+<span class="pre">value.
+</span> 
+<span class="pre">An
+</span> 
+<span class="pre">absent
+</span> 
+<span class="pre">keyword
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">``null``.\n//
+</span> 
+<span class="pre">Both
+</span> 
+<span class="pre">halves
+</span> 
+<span class="pre">round
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">exact
+</span> 
+<span class="pre">binary
+</span> 
+<span class="pre">value
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">number
 </span> 
 <span class="pre">with
 </span> 
+<span class="pre">the
+</span> 
+<span class="pre">same
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">arithmetic.\n\n//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">separator
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">groups
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">digits:
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">narrow
+</span> 
+<span class="pre">no-break
+</span> 
+<span class="pre">space,
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">SI
+</span> 
+<span class="pre">digit
+</span> 
+<span class="pre">group
+</span> 
+<span class="pre">separator.\nconst
+</span> 
+<span class="pre">NUMBER_DIGITS_SEPARATOR
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">\&quot; \&quot;;\n\nfunction
+</span> 
+<span class="pre">numberExactParts(value)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">``mantissa``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">``exponent``
+</span> 
+<span class="pre">(a
+</span> 
+<span class="pre">``BigInt``
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">number)
+</span> 
+<span class="pre">whose
+</span> 
+<span class="pre">``mantissa
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">2
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">exponent``
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">exactly\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">(finite)
+</span> 
+<span class="pre">``value``.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">view
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">new
+</span> 
+<span class="pre">DataView(new
+</span> 
+<span class="pre">ArrayBuffer(8));\n
+</span>&#160; 
+<span class="pre">view.setFloat64(0,
+</span> 
+<span class="pre">value);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">high
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">view.getUint32(0);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">low
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">view.getUint32(4);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">biased
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(high
+</span> 
+<span class="pre">&gt;&gt;&gt;
+</span> 
+<span class="pre">20)
+</span> 
+<span class="pre">&amp;
+</span> 
+<span class="pre">0x7ff;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">mantissa
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(BigInt(high
+</span> 
+<span class="pre">&amp;
+</span> 
+<span class="pre">0xfffff)
+</span> 
+<span class="pre">&lt;&lt;
+</span> 
+<span class="pre">32n)
+</span> 
+<span class="pre">|
+</span> 
+<span class="pre">BigInt(low);\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">-1074;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(biased
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">mantissa
+</span> 
+<span class="pre">|=
+</span> 
+<span class="pre">1n
+</span> 
+<span class="pre">&lt;&lt;
+</span> 
+<span class="pre">52n;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">biased
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1075;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">[high
+</span> 
+<span class="pre">&gt;&gt;&gt;
+</span> 
+<span class="pre">31
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-mantissa
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">mantissa,
+</span> 
+<span class="pre">exponent];\n}\n\nfunction
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">(finite)
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">times
+</span> 
+<span class="pre">``10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">decimals``,
+</span> 
+<span class="pre">rounded
+</span> 
+<span class="pre">to
+</span> 
+<span class="pre">an
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">(a
+</span> 
+<span class="pre">``BigInt``),
+</span> 
+<span class="pre">with
+</span> 
+<span class="pre">ties
+</span> 
+<span class="pre">away
+</span> 
+<span class="pre">from
+</span> 
+<span class="pre">zero.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">[mantissa,
+</span> 
+<span class="pre">exponent]
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberExactParts(value);\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">numerator
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">mantissa;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">denominator
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">1n;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(decimals
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">numerator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(decimals);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">denominator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(-decimals);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(exponent
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">numerator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">2n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(exponent);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">denominator
+</span> 
+<span class="pre">*=
+</span> 
+<span class="pre">2n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(-exponent);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numerator
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n;\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-numerator
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">numerator;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">rounded
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">/
+</span> 
+<span class="pre">denominator;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(2n
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">%
+</span> 
+<span class="pre">denominator)
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">denominator)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">rounded
+</span> 
+<span class="pre">+=
+</span> 
+<span class="pre">1n;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">isNegative
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-rounded
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">rounded;\n}\n\nfunction
+</span> 
+<span class="pre">numberPlacePoint(scaled,
+</span> 
+<span class="pre">decimals)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">``scaled
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">-decimals``:
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">point
+</span> 
+<span class="pre">before
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">last
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">or
+</span> 
+<span class="pre">trailing
+</span> 
+<span class="pre">zeros
+</span> 
+<span class="pre">if\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">negative.
+</span> 
+<span class="pre">A
+</span> 
+<span class="pre">zero
+</span> 
+<span class="pre">has
+</span> 
+<span class="pre">no
+</span> 
+<span class="pre">sign.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">sign
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;-\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;\&quot;;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">(scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-scaled
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">scaled).toString();\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(decimals
+</span> 
+<span class="pre">&lt;=
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">sign
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">(digits
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">\&quot;0\&quot;
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">\&quot;0\&quot;.repeat(-decimals));\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">digits
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits.padStart(decimals
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">1,
+</span> 
+<span class="pre">\&quot;0\&quot;);\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${digits.slice(0,
+</span> 
+<span class="pre">-decimals)}.\${digits.slice(-decimals)}`;\n}\n\nfunction
+</span> 
+<span class="pre">numberSeparateDigits(text)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">``text``
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">number,
+</span> 
+<span class="pre">with
+</span> 
+<span class="pre">its
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">grouped
+</span> 
+<span class="pre">by
+</span> 
+<span class="pre">3
+</span> 
+<span class="pre">on
+</span> 
+<span class="pre">both
+</span> 
+<span class="pre">sides
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">decimal
+</span> 
+<span class="pre">point:
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">integer
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">from\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">right,
+</span> 
+<span class="pre">and
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">fraction
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">from
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">left.
+</span> 
+<span class="pre">What
+</span> 
+<span class="pre">follows
+</span> 
+<span class="pre">them
+</span> 
+<span class="pre">(an
+</span> 
+<span class="pre">exponent,
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">percent
+</span> 
+<span class="pre">sign)
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">left
+</span> 
+<span class="pre">as
+</span> 
+<span class="pre">is.\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">parts
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">/^([+-]?)([0-9]+)(?:\\.([0-9]+))?(.*)\$/s.exec(text);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(!parts)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">text;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">[,
+</span> 
+<span class="pre">sign,
+</span> 
+<span class="pre">integer,
+</span> 
+<span class="pre">fraction,
+</span> 
+<span class="pre">rest]
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">parts;\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">grouped
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">integer.replace(/(?&lt;=[0-9])(?=(?:[0-9]{3})+\$)/g,
+</span> 
+<span class="pre">NUMBER_DIGITS_SEPARATOR);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(fraction
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">undefined)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${grouped}\${rest}`;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${sign}\${grouped}.\${fraction.match(/.{1,3}/g).join(NUMBER_DIGITS_SEPARATOR)}\${rest}`;\n}\n\nfunction
+</span> 
+<span class="pre">numberSpecialText(value)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">text
+</span> 
+<span class="pre">of
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">which
+</span> 
+<span class="pre">isn't
+</span> 
+<span class="pre">finite,
+</span> 
+<span class="pre">or
+</span> 
+<span class="pre">``null``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">a
+</span> 
+<span class="pre">finite
+</span> 
+<span class="pre">one.\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(Number.isNaN(value))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">\&quot;NaN\&quot;;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(!Number.isFinite(value))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">value
+</span> 
+<span class="pre">&gt;
+</span> 
+<span class="pre">0
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;Inf\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;-Inf\&quot;;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">null;\n}\n\nfunction
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">digits)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">The
+</span> 
+<span class="pre">``decimals``
+</span> 
+<span class="pre">for
+</span> 
+<span class="pre">which
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">``value``
+</span> 
+<span class="pre">times
+</span> 
+<span class="pre">``10
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">decimals``,
+</span> 
+<span class="pre">rounded,
+</span> 
+<span class="pre">has
+</span> 
+<span class="pre">exactly
+</span> 
+<span class="pre">``digits``
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">(a\n
+</span>&#160; 
+<span class="pre">//
+</span> 
+<span class="pre">nonzero,
+</span> 
+<span class="pre">finite
+</span> 
+<span class="pre">``value``).
+</span> 
+<span class="pre">A
+</span> 
+<span class="pre">floating
+</span> 
+<span class="pre">estimate
+</span> 
+<span class="pre">is
+</span> 
+<span class="pre">corrected
+</span> 
+<span class="pre">exactly,
+</span> 
+<span class="pre">so
+</span> 
+<span class="pre">it
+</span> 
+<span class="pre">can't
+</span> 
+<span class="pre">change
+</span> 
+<span class="pre">the
+</span> 
+<span class="pre">result.\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">-
+</span> 
 <span class="pre">1
 </span> 
-<span class="pre">method)
+<span class="pre">-
+</span> 
+<span class="pre">Math.floor(Math.log10(Math.abs(value)));\n
+</span>&#160; 
+<span class="pre">for
+</span> 
+<span class="pre">(;;)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">magnitude
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0n
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">-scaled
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">scaled;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">&gt;=
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(digits))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">decimals
+</span> 
+<span class="pre">-=
+</span> 
+<span class="pre">1;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">if
+</span> 
+<span class="pre">(magnitude
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">10n
+</span> 
+<span class="pre">**
+</span> 
+<span class="pre">BigInt(digits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1))
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">decimals
+</span> 
+<span class="pre">+=
+</span> 
+<span class="pre">1;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">decimals;\n
+</span>&#160;&#160;&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">}\n}\n\nfunction
+</span> 
+<span class="pre">numberText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">text;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(digits
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(numberRoundScaled(value,
+</span> 
+<span class="pre">digits),
+</span> 
+<span class="pre">digits);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">if
+</span> 
+<span class="pre">(value
+</span> 
+<span class="pre">===
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(0n,
+</span> 
+<span class="pre">sigdigits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">1);\n
+</span>&#160; 
+<span class="pre">}
+</span> 
+<span class="pre">else
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">sigdigits);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">text
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(numberRoundScaled(value,
+</span> 
+<span class="pre">decimals),
+</span> 
+<span class="pre">decimals);\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">separated
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">numberSeparateDigits(text)
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">text;\n}\n\nfunction
+</span> 
+<span class="pre">percentText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">`\${numberText(100
+</span> 
+<span class="pre">*
+</span> 
+<span class="pre">value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">sigdigits,
+</span> 
+<span class="pre">separated)}%`;\n}\n\nfunction
+</span> 
+<span class="pre">scientificText(value,
+</span> 
+<span class="pre">digits,
+</span> 
+<span class="pre">separated)
+</span> 
+<span class="pre">{\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">special
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberSpecialText(value);\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(special
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">null)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">special;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">0n;\n
+</span>&#160; 
+<span class="pre">let
+</span> 
+<span class="pre">power
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">0;\n
+</span>&#160; 
+<span class="pre">if
+</span> 
+<span class="pre">(value
+</span> 
+<span class="pre">!==
+</span> 
+<span class="pre">0)
+</span> 
+<span class="pre">{\n
+</span>&#160;&#160;&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">decimals
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberDigitsDecimals(value,
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">+
+</span> 
+<span class="pre">1);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">scaled
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberRoundScaled(value,
+</span> 
+<span class="pre">decimals);\n
+</span>&#160;&#160;&#160; 
+<span class="pre">power
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">digits
+</span> 
+<span class="pre">-
+</span> 
+<span class="pre">decimals;\n
+</span>&#160; 
+<span class="pre">}\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">mantissa
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">numberPlacePoint(scaled,
+</span> 
+<span class="pre">digits);\n
+</span>&#160; 
+<span class="pre">const
+</span> 
+<span class="pre">exponent
+</span> 
+<span class="pre">=
+</span> 
+<span class="pre">`\${power
+</span> 
+<span class="pre">&lt;
+</span> 
+<span class="pre">0
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">\&quot;-\&quot;
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">\&quot;+\&quot;}\${String(Math.abs(power)).padStart(2,
+</span> 
+<span class="pre">\&quot;0\&quot;)}`;\n
+</span>&#160; 
+<span class="pre">return
+</span> 
+<span class="pre">`\${separated
+</span> 
+<span class="pre">?
+</span> 
+<span class="pre">numberSeparateDigits(mantissa)
+</span> 
+<span class="pre">:
+</span> 
+<span class="pre">mantissa}e\${exponent}`;\n}\n\nreturn
+</span> 
+<span class="pre">(value)
+</span> 
+<span class="pre">=&gt;
+</span> 
+<span class="pre">numberText(value,
+</span> 
+<span class="pre">0,
+</span> 
+<span class="pre">null,
+</span> 
+<span class="pre">true);\n})()&quot;,
+</span> 
+<span class="pre">&quot;%{value:.0f}&quot;)
 </span>
 </span>
 <a class="headerlink" href="#metacellsgraphspy.data_sources.SIZE_HOVER_FORMAT_FOR_GRAPHS" title="Link to this definition">

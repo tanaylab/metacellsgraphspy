@@ -13,6 +13,8 @@ import numpy as np
 import pandas as pd
 import pytest
 import somegraphspy as sg
+from somegraphspy.julia_import import _from_julia
+from somegraphspy.julia_import import jl
 
 import metacellsgraphspy as mg
 
@@ -23,6 +25,13 @@ def _list(values: Any) -> List[Any]:
     """
     assert values is not None
     return list(values)
+
+
+def _hover_texts(entities: Any) -> Any:
+    """
+    The hover text of each of the ``entities``, joined from their hover lines.
+    """
+    return _from_julia(jl.SomeGraphs.Common.hover_lines_texts(entities.jl_obj.hover_lines))
 
 
 def _test_daf() -> dp.DafWriter:
@@ -287,7 +296,10 @@ def test_frame_sources() -> None:
     )
     graph.validate()
     assert _list(graph.data.values.vector) == [0.5, 1.5]
-    assert _list(graph.data.bars.hovers) == ["Score: 0.500<br>is_marker: true", "Score: 1.50<br>is_marker: false"]
+    assert _list(_hover_texts(graph.data.bars)) == [
+        "Score: 0.500<br>is_marker: true",
+        "Score: 1.50<br>is_marker: false",
+    ]
     assert _list(graph.data.bars.names) == ["A", "B"]
     assert _list(graph.data.annotations[0].values.vector) == ["true", "false"]
     assert list(mg.get_column_vector(frame, column="score")) == [0.5, 1.5]
@@ -307,7 +319,7 @@ def test_hover_format() -> None:
         hover_format=sg.percent_format(digits=1),
     )
     assert _list(graph.data.values.vector) == [0.25, 1.0]
-    assert _list(graph.data.bars.hovers) == ["Share: 25.0%", "Share: 100.0%"]
+    assert _list(_hover_texts(graph.data.bars)) == ["Share: 25.0%", "Share: 100.0%"]
 
     daf = _test_daf()
     points = sg.points_graph()
@@ -319,7 +331,7 @@ def test_hover_format() -> None:
         title="Cells",
         hover_format=sg.scientific_format(digits=1),
     )
-    assert _list(points.data.points.entities.hovers) == ["Cells: 1.0e+01", "Cells: 2.0e+01", "Cells: 3.0e+01"]
+    assert _list(_hover_texts(points.data.points.entities)) == ["Cells: 1.0e+01", "Cells: 2.0e+01", "Cells: 3.0e+01"]
 
     heatmap = sg.heatmap_graph()
     mg.fill_axes_matrix_data(
@@ -330,7 +342,7 @@ def test_hover_format() -> None:
         query_suffix=":: linear_fraction",
         hover_format=sg.number_format(digits=2),
     )
-    cells_hovers = heatmap.data.cells.hovers
+    cells_hovers = _hover_texts(heatmap.data.cells)
     assert cells_hovers is not None
     assert cells_hovers[0, 0] == "0.10"
 
@@ -343,7 +355,7 @@ def test_bucket_hover_formats() -> None:
     daf = _test_daf()
     points = sg.points_graph()
     mg.fill_n_cells(points.x_axis_vector_fields(), daf)
-    assert _list(points.data.points.entities.hovers) == [
+    assert _list(_hover_texts(points.data.points.entities)) == [
         "n_cells: 10 (<sub>10</sub>1.00)",
         "n_cells: 20 (<sub>10</sub>1.30)",
         "n_cells: 30 (<sub>10</sub>1.48)",
@@ -351,7 +363,7 @@ def test_bucket_hover_formats() -> None:
 
     points = sg.points_graph()
     mg.put_correlation_values(points.x_axis_vector_fields(), np.array([0.1234, -0.5]), ["A", "B"], title="Correlation")
-    assert _list(points.data.points.entities.hovers) == ["Correlation: 0.123", "Correlation: -0.500"]
+    assert _list(_hover_texts(points.data.points.entities)) == ["Correlation: 0.123", "Correlation: -0.500"]
 
     points = sg.points_graph()
     mg.put_size_values(
@@ -361,7 +373,7 @@ def test_bucket_hover_formats() -> None:
         title="Mean",
         hover_format=mg.MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS,
     )
-    assert _list(points.data.points.entities.hovers) == [
+    assert _list(_hover_texts(points.data.points.entities)) == [
         "Mean: 12.3 (<sub>10</sub>1.09)",
         "Mean: 5.0 (<sub>10</sub>0.70)",
     ]

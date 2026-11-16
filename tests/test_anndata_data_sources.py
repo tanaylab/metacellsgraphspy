@@ -13,6 +13,8 @@ import pytest
 import scipy.sparse as sp  # type: ignore
 import somegraphspy as sg
 from anndata import AnnData  # type: ignore
+from somegraphspy.julia_import import _from_julia
+from somegraphspy.julia_import import jl
 
 import metacellsgraphspy as mg
 
@@ -23,6 +25,13 @@ def _list(values: Any) -> List[Any]:
     """
     assert values is not None
     return list(values)
+
+
+def _hover_texts(entities: Any) -> Any:
+    """
+    The hover text of each of the ``entities``, joined from their hover lines.
+    """
+    return _from_julia(jl.SomeGraphs.Common.hover_lines_texts(entities.jl_obj.hover_lines))
 
 
 def _test_adata() -> AnnData:
@@ -117,7 +126,7 @@ def test_ad_fill_gene_expression() -> None:
     graph = sg.points_graph()
     mg.ad_fill_gene_expression(graph.x_axis_vector_fields(), _test_adata(), gene="A")
     assert _list(graph.data.x.vector) == [np.float32(0.1), np.float32(0.2), np.float32(0.3)]
-    assert _list(graph.data.points.entities.hovers)[0] == "A percent: 10.0% (<sub>10</sub>1.00)"
+    assert _list(_hover_texts(graph.data.points.entities))[0] == "A percent: 10.0% (<sub>10</sub>1.00)"
     assert _list(graph.data.points.entities.names) == ["M1", "M2", "M3"]
     assert graph.configuration.x_axis.title == "A percent"
     assert graph.configuration.x_axis.scale.log_base == sg.LogBase.Log10Base
@@ -126,7 +135,7 @@ def test_ad_fill_gene_expression() -> None:
 
     graph = sg.points_graph()
     mg.ad_fill_gene_expression(graph.x_axis_vector_fields(), _test_adata(), gene="A", percent=False)
-    assert _list(graph.data.points.entities.hovers)[0] == "A fraction: 0.100 (<sub>10</sub>-1.00)"
+    assert _list(_hover_texts(graph.data.points.entities))[0] == "A fraction: 0.100 (<sub>10</sub>-1.00)"
     assert graph.configuration.x_axis.title == "A fraction"
     assert not graph.configuration.x_axis.scale.percent
 
@@ -170,7 +179,7 @@ def test_ad_fill_type(tmp_path: Path) -> None:
         type_colors_csv=_type_colors_csv(tmp_path),
     )
     assert _list(graph.data.points.colors.vector) == ["T1", "", "T2"]
-    assert _list(graph.data.points.entities.hovers) == ["type: T1", "type: ", "type: T2"]
+    assert _list(_hover_texts(graph.data.points.entities)) == ["type: T1", "type: ", "type: T2"]
     assert _list(graph.data.points.entities.names) == ["M1", "M2", "M3"]
     palette = graph.configuration.points.colors.palette
     assert isinstance(palette, Mapping)
