@@ -403,7 +403,7 @@ def test_put_data_and_configuration() -> None:
     graph = sg.points_graph()
     mg.put_correlation_configuration(graph.points_colors_vector_fields(), np.array([0.2, 0.6]))
     assert graph.configuration.points.colors.scale.minimum == 0
-    assert graph.configuration.points.colors.scale.maximum == 0.6
+    assert graph.configuration.points.colors.scale.maximum == np.float32(0.6)
 
 
 def test_entry_masks() -> None:

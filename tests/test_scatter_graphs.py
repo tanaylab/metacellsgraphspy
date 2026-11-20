@@ -88,7 +88,7 @@ def test_gene_gene_graph_scale() -> None:
     graph = mg.gene_gene_graph(_test_daf(), x_gene="A", y_gene="B")
     assert graph.configuration.same_scale
     assert graph.configuration.x_axis.scale.minimum == 0
-    assert graph.configuration.y_axis.scale.maximum == mg.MAXIMUM_GENE_FRACTION_FOR_GRAPHS
+    assert graph.configuration.y_axis.scale.maximum == np.float32(mg.MAXIMUM_GENE_FRACTION_FOR_GRAPHS)
 
     assert graph.configuration.x_axis.scale.percent
 
@@ -196,5 +196,5 @@ def test_gene_fraction_regularization() -> None:
     The regularization reaches the axes it is applied on.
     """
     graph = mg.gene_gene_graph(_test_daf(), x_gene="A", y_gene="B", gene_fraction_regularization=1e-3)
-    assert graph.configuration.x_axis.scale.log_regularization == 1e-3
-    assert graph.configuration.y_axis.scale.log_regularization == 1e-3
+    assert graph.configuration.x_axis.scale.log_regularization == np.float32(1e-3)
+    assert graph.configuration.y_axis.scale.log_regularization == np.float32(1e-3)

@@ -130,7 +130,7 @@ def test_ad_fill_gene_expression() -> None:
     assert _list(graph.data.points.entities.names) == ["M1", "M2", "M3"]
     assert graph.configuration.x_axis.title == "A percent"
     assert graph.configuration.x_axis.scale.log_base == sg.LogBase.Log10Base
-    assert graph.configuration.x_axis.scale.log_regularization == mg.GENE_FRACTION_REGULARIZATION_FOR_GRAPHS
+    assert graph.configuration.x_axis.scale.log_regularization == np.float32(mg.GENE_FRACTION_REGULARIZATION_FOR_GRAPHS)
     assert graph.configuration.x_axis.scale.percent
 
     graph = sg.points_graph()

@@ -79,7 +79,7 @@ def test_ad_gene_gene_graph_scale() -> None:
     graph = mg.ad_gene_gene_graph(_test_adata(), x_gene="A", y_gene="B")
     assert graph.configuration.same_scale
     assert graph.configuration.x_axis.scale.minimum == 0
-    assert graph.configuration.y_axis.scale.maximum == mg.MAXIMUM_GENE_FRACTION_FOR_GRAPHS
+    assert graph.configuration.y_axis.scale.maximum == np.float32(mg.MAXIMUM_GENE_FRACTION_FOR_GRAPHS)
     assert graph.fig is not None
 
     graph = mg.ad_gene_gene_graph(_test_adata(), x_gene="A", y_gene="B", same_scale=False, maximum_fraction=None)
