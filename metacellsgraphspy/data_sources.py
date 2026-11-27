@@ -79,6 +79,7 @@ __all__ = [
     "fill_correlation_between_cells_and_projected_metacells",
     "fill_correlation_between_cells_and_projected_punctuated_metacells",
     "fill_correlation_between_cells_and_punctuated_metacells",
+    "fill_focused_type",
     "fill_gene_correlation",
     "fill_gene_correlation_change",
     "fill_gene_expression",
@@ -119,6 +120,8 @@ __all__ = [
     "get_correlation_between_cells_and_projected_punctuated_metacells_vector",
     "get_correlation_between_cells_and_punctuated_metacells_vector",
     "get_correlation_vector",
+    "get_focused_type_colors",
+    "get_focused_type_vector",
     "get_gene_correlation_change_vector",
     "get_gene_correlation_vector",
     "get_gene_expression_vector",
@@ -152,7 +155,9 @@ __all__ = [
     "get_skeleton_gene_indices",
     "get_top_marker_gene_indices",
     "get_total_UMIs_vector",
+    "get_type_axes",
     "get_type_colors",
+    "get_type_group_axes",
     "get_type_vector",
     "get_umap_vector",
     "get_vector_query",
@@ -1920,6 +1925,124 @@ def get_type_colors(
     """
     colors = jl.MetacellsGraphs.get_type_colors(daf, **_given(empty_value=empty_value, empty_color=empty_color))
     return {str(key): str(jl.getindex(colors, key)) for key in jl.keys(colors)}
+
+
+def get_type_axes(daf: DafReader, *, axis: str) -> list[str]:
+    """
+    Get the names of the type axes of the entries of the ``daf`` ``axis``, sorted by name. An axis ``X`` is a type axis
+    if the ``daf`` has a ``Bool`` scalar ``X_is_type`` which is true; the ``type`` axis is one unless ``type_is_type`` is
+    false. See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_type_axes>`__
+    for details.
+    """
+    return [str(name) for name in jl.MetacellsGraphs.get_type_axes(daf, axis=axis)]
+
+
+def get_type_group_axes(daf: DafReader, *, type_axis: str) -> list[str]:
+    """
+    Get the names of the axes which group the types of the ``daf`` ``type_axis``, sorted by name. An axis ``Y`` groups
+    types if the ``daf`` has a ``Bool`` scalar ``Y_is_type_group`` which is true. See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_type_group_axes>`__
+    for details.
+    """
+    return [str(name) for name in jl.MetacellsGraphs.get_type_group_axes(daf, type_axis=type_axis)]
+
+
+def get_focused_type_vector(
+    daf: DafReader,
+    *,
+    axis: str,
+    type_axis: str,
+    group_axis: str,
+    group: str,
+    entries: Entries | None | DefaultValue = DEFAULT,
+    via: Via | None | DefaultValue = DEFAULT,
+    empty_value: str | DefaultValue = DEFAULT,
+) -> np.ndarray:
+    """
+    Get the type of each of the ``entries`` of the ``daf`` ``axis``, focused on one ``group`` of the ``group_axis``: an
+    entry whose type is in the ``group`` gets its type, and any other entry gets the group of its type. See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_focused_type_vector>`__
+    for details.
+    """
+    return _from_julia_array(
+        jl.MetacellsGraphs.get_focused_type_vector(
+            daf,
+            axis=axis,
+            type_axis=type_axis,
+            group_axis=group_axis,
+            group=group,
+            **_given(entries=_to_julia_array(entries), via=_to_julia_array(via), empty_value=empty_value),
+        )
+    )
+
+
+def get_focused_type_colors(
+    daf: DafReader,
+    *,
+    type_axis: str,
+    group_axis: str,
+    group: str,
+    color_other_groups: bool | DefaultValue = DEFAULT,
+    empty_value: str | DefaultValue = DEFAULT,
+    empty_color: str | None | DefaultValue = DEFAULT,
+) -> Mapping[str, str]:
+    """
+    Get the palette of the values of :py:func:`get_focused_type_vector`: the types of the ``group`` in their colors, and
+    the other groups grey, or with ``color_other_groups`` in their own colors. See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_focused_type_colors>`__
+    for details.
+    """
+    colors = jl.MetacellsGraphs.get_focused_type_colors(
+        daf,
+        type_axis=type_axis,
+        group_axis=group_axis,
+        group=group,
+        **_given(color_other_groups=color_other_groups, empty_value=empty_value, empty_color=empty_color),
+    )
+    return {str(key): str(jl.getindex(colors, key)) for key in jl.keys(colors)}
+
+
+def fill_focused_type(
+    sinks: VectorDataSinks,
+    daf: DafReader,
+    *,
+    axis: str,
+    type_axis: str,
+    group_axis: str,
+    group: str,
+    entries: Entries | None | DefaultValue = DEFAULT,
+    via: Via | None | DefaultValue = DEFAULT,
+    title: str | None | DefaultValue = DEFAULT,
+    empty_value: str | DefaultValue = DEFAULT,
+    color_other_groups: bool | DefaultValue = DEFAULT,
+    empty_color: str | None | DefaultValue = DEFAULT,
+    show_legend: bool | DefaultValue = DEFAULT,
+) -> None:
+    """
+    Fill the ``sinks`` with the type of each of the ``entries`` of the ``daf`` ``axis``, focused on one ``group`` (see
+    :py:func:`get_focused_type_vector`), shown using the palette of :py:func:`get_focused_type_colors`, and name the
+    entities after the ``entries``. See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_focused_type!>`__
+    for details.
+    """
+    jl.MetacellsGraphs.fill_focused_type_b(
+        _to_julia(sinks),
+        daf,
+        axis=axis,
+        type_axis=type_axis,
+        group_axis=group_axis,
+        group=group,
+        **_given(
+            entries=_to_julia_array(entries),
+            via=_to_julia_array(via),
+            title=title,
+            empty_value=empty_value,
+            color_other_groups=color_other_groups,
+            empty_color=empty_color,
+            show_legend=show_legend,
+        ),
+    )
 
 
 # Categories.

@@ -146,6 +146,33 @@ def test_get_vectors() -> None:
     assert list(mg.get_vector_query(daf, query="@ metacell : n_cells", indices=[2])) == [20]
 
 
+def test_type_axes() -> None:
+    """
+    The type axes of an axis, the axes grouping a type axis, and the types focused on one group (each other entry shows
+    its group).
+    """
+    daf = _test_daf()
+    daf.add_axis("system", ["S1", "S2"])
+    daf.set_vector("system", "color", np.array(["green", "purple"], dtype=str))
+    daf.set_vector("type", "system", np.array(["S1", "S2"], dtype=str))
+    daf.set_scalar("system_is_type_group", True)
+    assert mg.get_type_axes(daf, axis="metacell") == ["type"]
+    assert mg.get_type_group_axes(daf, type_axis="type") == ["system"]
+    assert list(
+        mg.get_focused_type_vector(daf, axis="metacell", type_axis="type", group_axis="system", group="S1")
+    ) == ["T1", "S2", ""]
+    assert mg.get_focused_type_colors(
+        daf, type_axis="type", group_axis="system", group="S1", color_other_groups=True
+    ) == {"T1": "red", "S2": "purple", "": "grey"}
+    graph = sg.points_graph()
+    mg.fill_focused_type(
+        graph.points_colors_vector_fields(), daf, axis="metacell", type_axis="type", group_axis="system", group="S1"
+    )
+    assert _list(graph.data.points.colors.vector) == ["T1", "S2", ""]
+    assert graph.configuration.points.colors.palette == {"T1": "red", "S2": "grey", "": "grey"}
+    assert graph.configuration.points.colors.title == "type"
+
+
 def test_get_correlated_genes() -> None:
     """
     The genes most correlated (or anti-correlated) with a marker gene, and its correlations.

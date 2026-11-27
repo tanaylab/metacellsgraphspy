@@ -27,6 +27,7 @@ from .anndata_graphs import ad_gene_gene_graph
 from .anndata_graphs import ad_genes_heatmap_graph
 from .data_sources import fill_block
 from .data_sources import fill_boolean
+from .data_sources import fill_focused_type
 from .data_sources import fill_gene_expression
 from .data_sources import fill_global_flow_order
 from .data_sources import fill_is_marker
@@ -41,6 +42,8 @@ from .data_sources import get_is_in_environment_vector
 from .data_sources import get_is_in_neighborhood_vector
 from .data_sources import get_skeleton_gene_indices
 from .data_sources import get_top_marker_gene_indices
+from .data_sources import get_type_axes
+from .data_sources import get_type_group_axes
 from .heatmap_graphs import add_genes_heatmap_default_columns_annotations
 from .heatmap_graphs import add_genes_heatmap_default_rows_annotations
 from .heatmap_graphs import genes_heatmap_graph
@@ -98,6 +101,14 @@ def _run_daf_workload(directory: str) -> None:
     fill_umap(points.points_entities(), daf, axis="metacell", coordinate="x")
     get_is_in_environment_vector(daf, axis="metacell", block="B1")
     get_skeleton_gene_indices(daf)
+    get_type_axes(daf, axis="metacell")
+    get_type_group_axes(daf, type_axis="type")
+    _ = points.fig
+
+    points = gene_gene_graph(daf, axis="metacell", x_gene="A", y_gene="B")
+    fill_focused_type(
+        points.points_colors_vector_fields(), daf, axis="metacell", type_axis="type", group_axis="system", group="S1"
+    )
     _ = points.fig
 
     points = gene_gene_graph(daf, axis="block", x_gene="A", y_gene="B")
