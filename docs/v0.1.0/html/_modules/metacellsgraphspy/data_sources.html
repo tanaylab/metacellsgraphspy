@@ -152,6 +152,7 @@
     <span class="s2">"fill_correlation_between_cells_and_projected_metacells"</span><span class="p">,</span>
     <span class="s2">"fill_correlation_between_cells_and_projected_punctuated_metacells"</span><span class="p">,</span>
     <span class="s2">"fill_correlation_between_cells_and_punctuated_metacells"</span><span class="p">,</span>
+    <span class="s2">"fill_focused_type"</span><span class="p">,</span>
     <span class="s2">"fill_gene_correlation"</span><span class="p">,</span>
     <span class="s2">"fill_gene_correlation_change"</span><span class="p">,</span>
     <span class="s2">"fill_gene_expression"</span><span class="p">,</span>
@@ -192,6 +193,8 @@
     <span class="s2">"get_correlation_between_cells_and_projected_punctuated_metacells_vector"</span><span class="p">,</span>
     <span class="s2">"get_correlation_between_cells_and_punctuated_metacells_vector"</span><span class="p">,</span>
     <span class="s2">"get_correlation_vector"</span><span class="p">,</span>
+    <span class="s2">"get_focused_type_colors"</span><span class="p">,</span>
+    <span class="s2">"get_focused_type_vector"</span><span class="p">,</span>
     <span class="s2">"get_gene_correlation_change_vector"</span><span class="p">,</span>
     <span class="s2">"get_gene_correlation_vector"</span><span class="p">,</span>
     <span class="s2">"get_gene_expression_vector"</span><span class="p">,</span>
@@ -225,7 +228,9 @@
     <span class="s2">"get_skeleton_gene_indices"</span><span class="p">,</span>
     <span class="s2">"get_top_marker_gene_indices"</span><span class="p">,</span>
     <span class="s2">"get_total_UMIs_vector"</span><span class="p">,</span>
+    <span class="s2">"get_type_axes"</span><span class="p">,</span>
     <span class="s2">"get_type_colors"</span><span class="p">,</span>
+    <span class="s2">"get_type_group_axes"</span><span class="p">,</span>
     <span class="s2">"get_type_vector"</span><span class="p">,</span>
     <span class="s2">"get_umap_vector"</span><span class="p">,</span>
     <span class="s2">"get_vector_query"</span><span class="p">,</span>
@@ -2211,6 +2216,139 @@
 <span class="sd">    """</span>
     <span class="n">colors</span> <span class="o">=</span> <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">get_type_colors</span><span class="p">(</span><span class="n">daf</span><span class="p">,</span> <span class="o">**</span><span class="n">_given</span><span class="p">(</span><span class="n">empty_value</span><span class="o">=</span><span class="n">empty_value</span><span class="p">,</span> <span class="n">empty_color</span><span class="o">=</span><span class="n">empty_color</span><span class="p">))</span>
     <span class="k">return</span> <span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">key</span><span class="p">):</span> <span class="nb">str</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">getindex</span><span class="p">(</span><span class="n">colors</span><span class="p">,</span> <span class="n">key</span><span class="p">))</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">jl</span><span class="o">.</span><span class="n">keys</span><span class="p">(</span><span class="n">colors</span><span class="p">)}</span></div>
+
+
+
+<div class="viewcode-block" id="get_type_axes">
+<a class="viewcode-back" href="../../data_sources.html#metacellsgraphspy.data_sources.get_type_axes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_type_axes</span><span class="p">(</span><span class="n">daf</span><span class="p">:</span> <span class="n">DafReader</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Get the names of the type axes of the entries of the ``daf`` ``axis``, sorted by name. An axis ``X`` is a type axis</span>
+<span class="sd">    if the ``daf`` has a ``Bool`` scalar ``X_is_type`` which is true; the ``type`` axis is one unless ``type_is_type`` is</span>
+<span class="sd">    false. See the Julia</span>
+<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_type_axes&gt;`__</span>
+<span class="sd">    for details.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">get_type_axes</span><span class="p">(</span><span class="n">daf</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">)]</span></div>
+
+
+
+<div class="viewcode-block" id="get_type_group_axes">
+<a class="viewcode-back" href="../../data_sources.html#metacellsgraphspy.data_sources.get_type_group_axes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_type_group_axes</span><span class="p">(</span><span class="n">daf</span><span class="p">:</span> <span class="n">DafReader</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">type_axis</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Get the names of the axes which group the types of the ``daf`` ``type_axis``, sorted by name. An axis ``Y`` groups</span>
+<span class="sd">    types if the ``daf`` has a ``Bool`` scalar ``Y_is_type_group`` which is true. See the Julia</span>
+<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_type_group_axes&gt;`__</span>
+<span class="sd">    for details.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">get_type_group_axes</span><span class="p">(</span><span class="n">daf</span><span class="p">,</span> <span class="n">type_axis</span><span class="o">=</span><span class="n">type_axis</span><span class="p">)]</span></div>
+
+
+
+<div class="viewcode-block" id="get_focused_type_vector">
+<a class="viewcode-back" href="../../data_sources.html#metacellsgraphspy.data_sources.get_focused_type_vector">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_focused_type_vector</span><span class="p">(</span>
+    <span class="n">daf</span><span class="p">:</span> <span class="n">DafReader</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">axis</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">type_axis</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">group_axis</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">via</span><span class="p">:</span> <span class="n">Via</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">empty_value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Get the type of each of the ``entries`` of the ``daf`` ``axis``, focused on one ``group`` of the ``group_axis``: an</span>
+<span class="sd">    entry whose type is in the ``group`` gets its type, and any other entry gets the group of its type. See the Julia</span>
+<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_focused_type_vector&gt;`__</span>
+<span class="sd">    for details.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_from_julia_array</span><span class="p">(</span>
+        <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">get_focused_type_vector</span><span class="p">(</span>
+            <span class="n">daf</span><span class="p">,</span>
+            <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span>
+            <span class="n">type_axis</span><span class="o">=</span><span class="n">type_axis</span><span class="p">,</span>
+            <span class="n">group_axis</span><span class="o">=</span><span class="n">group_axis</span><span class="p">,</span>
+            <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">_given</span><span class="p">(</span><span class="n">entries</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">entries</span><span class="p">),</span> <span class="n">via</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">via</span><span class="p">),</span> <span class="n">empty_value</span><span class="o">=</span><span class="n">empty_value</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="get_focused_type_colors">
+<a class="viewcode-back" href="../../data_sources.html#metacellsgraphspy.data_sources.get_focused_type_colors">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_focused_type_colors</span><span class="p">(</span>
+    <span class="n">daf</span><span class="p">:</span> <span class="n">DafReader</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">type_axis</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">group_axis</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">color_other_groups</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">empty_value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">empty_color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Get the palette of the values of :py:func:`get_focused_type_vector`: the types of the ``group`` in their colors, and</span>
+<span class="sd">    the other groups grey, or with ``color_other_groups`` in their own colors. See the Julia</span>
+<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_focused_type_colors&gt;`__</span>
+<span class="sd">    for details.</span>
+<span class="sd">    """</span>
+    <span class="n">colors</span> <span class="o">=</span> <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">get_focused_type_colors</span><span class="p">(</span>
+        <span class="n">daf</span><span class="p">,</span>
+        <span class="n">type_axis</span><span class="o">=</span><span class="n">type_axis</span><span class="p">,</span>
+        <span class="n">group_axis</span><span class="o">=</span><span class="n">group_axis</span><span class="p">,</span>
+        <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">_given</span><span class="p">(</span><span class="n">color_other_groups</span><span class="o">=</span><span class="n">color_other_groups</span><span class="p">,</span> <span class="n">empty_value</span><span class="o">=</span><span class="n">empty_value</span><span class="p">,</span> <span class="n">empty_color</span><span class="o">=</span><span class="n">empty_color</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">key</span><span class="p">):</span> <span class="nb">str</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">getindex</span><span class="p">(</span><span class="n">colors</span><span class="p">,</span> <span class="n">key</span><span class="p">))</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">jl</span><span class="o">.</span><span class="n">keys</span><span class="p">(</span><span class="n">colors</span><span class="p">)}</span></div>
+
+
+
+<div class="viewcode-block" id="fill_focused_type">
+<a class="viewcode-back" href="../../data_sources.html#metacellsgraphspy.data_sources.fill_focused_type">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fill_focused_type</span><span class="p">(</span>
+    <span class="n">sinks</span><span class="p">:</span> <span class="n">VectorDataSinks</span><span class="p">,</span>
+    <span class="n">daf</span><span class="p">:</span> <span class="n">DafReader</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">axis</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">type_axis</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">group_axis</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">via</span><span class="p">:</span> <span class="n">Via</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">empty_value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">color_other_groups</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">empty_color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">show_legend</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Fill the ``sinks`` with the type of each of the ``entries`` of the ``daf`` ``axis``, focused on one ``group`` (see</span>
+<span class="sd">    :py:func:`get_focused_type_vector`), shown using the palette of :py:func:`get_focused_type_colors`, and name the</span>
+<span class="sd">    entities after the ``entries``. See the Julia</span>
+<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_focused_type!&gt;`__</span>
+<span class="sd">    for details.</span>
+<span class="sd">    """</span>
+    <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">fill_focused_type_b</span><span class="p">(</span>
+        <span class="n">_to_julia</span><span class="p">(</span><span class="n">sinks</span><span class="p">),</span>
+        <span class="n">daf</span><span class="p">,</span>
+        <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span>
+        <span class="n">type_axis</span><span class="o">=</span><span class="n">type_axis</span><span class="p">,</span>
+        <span class="n">group_axis</span><span class="o">=</span><span class="n">group_axis</span><span class="p">,</span>
+        <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">_given</span><span class="p">(</span>
+            <span class="n">entries</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">entries</span><span class="p">),</span>
+            <span class="n">via</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">via</span><span class="p">),</span>
+            <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span>
+            <span class="n">empty_value</span><span class="o">=</span><span class="n">empty_value</span><span class="p">,</span>
+            <span class="n">color_other_groups</span><span class="o">=</span><span class="n">color_other_groups</span><span class="p">,</span>
+            <span class="n">empty_color</span><span class="o">=</span><span class="n">empty_color</span><span class="p">,</span>
+            <span class="n">show_legend</span><span class="o">=</span><span class="n">show_legend</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">)</span></div>
 
 
 
