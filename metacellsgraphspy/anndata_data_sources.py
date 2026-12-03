@@ -45,6 +45,7 @@ from .data_sources import Entries
 from .data_sources import fill_gene_expression
 from .data_sources import fill_genes_expression_matrix
 from .data_sources import function_default
+from .data_sources import get_differential_expression_report_of_UMIs
 from .data_sources import put_boolean_values
 from .data_sources import put_category_configuration
 from .data_sources import put_coordinates_configuration
@@ -68,6 +69,7 @@ __all__ = [
     "ad_fill_total_UMIs",
     "ad_fill_type",
     "ad_fill_umap",
+    "ad_get_differential_expression_report",
     "ad_get_gene_expression_vector",
     "ad_get_genes_expression_matrix",
     "ad_get_genes_fold_matrix",
@@ -75,6 +77,7 @@ __all__ = [
     "ad_get_is_in_categories_vector",
     "ad_get_is_lateral_vector",
     "ad_get_is_marker_vector",
+    "ad_get_is_pertinent_marker_vector",
     "ad_get_marker_rank_vector",
     "ad_get_n_cells_vector",
     "ad_get_top_marker_gene_indices",
@@ -271,6 +274,56 @@ def ad_get_genes_fold_matrix(
     regularization = float(jl.Metacells.GENE_FRACTION_REGULARIZATION_FOR_METACELLS)
     log_matrix = np.log2(ad_get_genes_expression_matrix(adata, genes=genes, entries=entries) + regularization)
     return log_matrix - np.median(log_matrix, axis=1, keepdims=True)
+
+
+def ad_get_differential_expression_report(
+    adata: AnnData,
+    *,
+    x_entries: Entries,
+    y_entries: Entries,
+    genes: Entries | DefaultValue = DEFAULT,
+    gene_fraction_regularization: float | DefaultValue = DEFAULT,
+    min_significant_gene_UMIs: int | DefaultValue = DEFAULT,  # pylint: disable=invalid-name
+) -> pd.DataFrame:
+    """
+    Compare the expression of the ``genes`` (by default, the markers, the ``marker_gene`` of the ``var``) between two
+    groups of the metacells of the ``adata``: the ``x_entries`` and the ``y_entries``. Neither group may be empty, and
+    they may not share a metacell.
+
+    An ``AnnData`` has no UMIs per gene, so they are estimated. The UMIs of a gene in a metacell are its ``X`` times the
+    metacell's ``total_umis`` (of the ``obs``). The UMIs of a gene in a group are the sum of these estimates over the
+    group's metacells, and the total UMIs of a group are the sum of their ``total_umis``. In a metacells ``AnnData``,
+    ``X`` is typically a geometric mean, which is never above the linear fraction of the gene. So the estimated UMIs
+    are approximate, and so are the q values computed from them.
+
+    Otherwise, the report is computed by
+    :py:func:`~metacellsgraphspy.data_sources.get_differential_expression_report_of_UMIs`, the same way as for a
+    ``Daf``. The lateral genes are the ``lateral_gene`` of the ``var``. This is the ``AnnData`` counterpart of
+    :py:func:`~metacellsgraphspy.data_sources.get_differential_expression_report`.
+    """
+    x_indices = _entry_indices(adata.obs_names, x_entries)
+    y_indices = _entry_indices(adata.obs_names, y_entries)
+    for group, indices in (("X", x_indices), ("Y", y_indices)):
+        if len(indices) == 0:
+            raise ValueError(f"the {group} entries of the metacell are empty")
+    shared_indices = np.intersect1d(x_indices, y_indices)
+    if len(shared_indices) > 0:
+        raise ValueError(f"the X and Y entries share the metacell: {', '.join(adata.obs_names[shared_indices])}")
+
+    if isinstance(genes, DefaultValue):
+        genes = ad_get_is_marker_vector(adata)
+    total_umis = np.asarray(adata.obs["total_umis"], dtype="float64")
+    return get_differential_expression_report_of_UMIs(
+        gene_names=np.asarray(adata.var_names, dtype=str),
+        x_UMIs_per_gene=_group_UMIs_per_gene(adata, total_umis, x_indices),
+        y_UMIs_per_gene=_group_UMIs_per_gene(adata, total_umis, y_indices),
+        x_total_UMIs=float(total_umis[x_indices].sum()),
+        y_total_UMIs=float(total_umis[y_indices].sum()),
+        is_lateral_per_gene=_var_flag_vector(adata, column="lateral_gene", entries=None),
+        genes=genes,
+        gene_fraction_regularization=gene_fraction_regularization,
+        min_significant_gene_UMIs=min_significant_gene_UMIs,
+    )
 
 
 def ad_get_marker_rank_vector(adata: AnnData, *, entries: Entries | None | DefaultValue = DEFAULT) -> np.ndarray:
@@ -569,6 +622,27 @@ def ad_get_is_marker_vector(adata: AnnData, *, entries: Entries | None | Default
     This is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_is_marker_vector`.
     """
     return _var_flag_vector(adata, column="marker_gene", entries=entries)
+
+
+def ad_get_is_pertinent_marker_vector(
+    adata: AnnData, *, entries: Entries | None | DefaultValue = DEFAULT
+) -> np.ndarray:
+    """
+    Get whether each of the gene ``entries`` of the ``adata`` is a pertinent marker gene: a marker gene (the
+    ``marker_gene`` of the ``var``) which isn't lateral (the ``lateral_gene`` of the ``var``). This is the ``AnnData``
+    counterpart of :py:func:`~metacellsgraphspy.data_sources.get_is_pertinent_marker_vector`.
+    """
+    return _var_flag_vector(adata, column="marker_gene", entries=entries) & ~_var_flag_vector(
+        adata, column="lateral_gene", entries=entries
+    )
+
+
+# The estimated UMIs of each gene in a group of metacells: the sum, over the metacells of the ``indices``, of the
+# gene's ``X`` times the metacell's ``total_umis``. This works the same for a dense and a sparse ``X``.
+def _group_UMIs_per_gene(  # pylint: disable=invalid-name
+    adata: AnnData, total_umis: np.ndarray, indices: np.ndarray
+) -> np.ndarray:
+    return np.asarray(adata.X[indices, :].T @ total_umis[indices], dtype="float64").ravel()
 
 
 # Fill the sinks with a Boolean ``column`` of the ``var``, named after the gene ``entries``.

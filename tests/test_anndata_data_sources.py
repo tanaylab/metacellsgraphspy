@@ -344,3 +344,62 @@ def test_ad_marker_rank() -> None:
     adata.var["marker_gene"] = [False, True]
     assert _list(mg.ad_get_marker_rank_vector(adata, entries=["A"])) == [np.iinfo(np.uint32).max]
     assert _list(mg.ad_get_top_marker_gene_indices(adata, markers_count=100)) == [2]
+
+
+def _groups_adata() -> AnnData:
+    """
+    Two groups of metacells, where gene ``D`` falls from the X group to the Y one, ``U`` and the lateral ``L`` rise, and
+    ``S`` stays the same. ``F`` is not a marker, and has too few UMIs to be shown. ``X`` holds the linear fractions, so
+    the estimated UMIs are exact, up to the precision of ``X``.
+    """
+    x_fractions = [0.04, 0.004, 0.005, 0.0025, 0.0001]
+    y_fractions = [0.004, 0.04, 0.005, 0.02, 0.0001]
+    return AnnData(
+        X=np.array([x_fractions, x_fractions, y_fractions, y_fractions], dtype="float32"),
+        obs=pd.DataFrame({"total_umis": [10000.0, 10000.0, 10000.0, 10000.0]}, index=["M1", "M2", "M3", "M4"]),
+        var=pd.DataFrame(
+            {"lateral_gene": [False, False, False, True, False], "marker_gene": [True, True, True, True, False]},
+            index=["D", "U", "S", "L", "F"],
+        ),
+    )
+
+
+def test_ad_differential_expression_report() -> None:
+    """
+    The report of the estimated UMIs is that of the exact UMIs, with a dense or a sparse ``X``.
+    """
+    exact_report = mg.get_differential_expression_report_of_UMIs(
+        gene_names=np.array(["D", "U", "S", "L", "F"], dtype=str),
+        x_UMIs_per_gene=np.array([800, 80, 100, 50, 2], dtype="float64"),
+        y_UMIs_per_gene=np.array([80, 800, 100, 400, 2], dtype="float64"),
+        x_total_UMIs=20000.0,
+        y_total_UMIs=20000.0,
+        is_lateral_per_gene=np.array([False, False, False, True, False]),
+        genes=np.array([True, True, True, True, False]),
+    )
+    adata = _groups_adata()
+    for x_matrix in (adata.X, sp.csr_matrix(adata.X)):
+        adata.X = x_matrix
+        report = mg.ad_get_differential_expression_report(adata, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
+        assert list(report["gene"]) == ["D", "U", "S", "L"]
+        assert list(report["is_lateral"]) == [False, False, False, True]
+        for column in ("x_UMIs", "y_UMIs", "x_fraction", "y_fraction", "fold", "q_value"):
+            assert np.allclose(report[column], exact_report[column], rtol=1e-4)
+
+
+def test_ad_differential_expression_groups() -> None:
+    """
+    Neither group may be empty, and they may not share a metacell.
+    """
+    adata = _groups_adata()
+    with pytest.raises(ValueError, match="the X entries of the metacell are empty"):
+        mg.ad_get_differential_expression_report(adata, x_entries=np.array([], dtype=str), y_entries=["M3"])
+    with pytest.raises(ValueError, match="the X and Y entries share the metacell: M2"):
+        mg.ad_get_differential_expression_report(adata, x_entries=["M1", "M2"], y_entries=["M2", "M3"])
+
+
+def test_ad_is_pertinent_marker() -> None:
+    """
+    A pertinent marker is a marker which isn't lateral.
+    """
+    assert list(mg.ad_get_is_pertinent_marker_vector(_groups_adata())) == [True, True, True, False, False]

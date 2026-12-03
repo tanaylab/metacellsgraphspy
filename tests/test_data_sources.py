@@ -449,3 +449,44 @@ def test_entry_masks() -> None:
     is_in_environment = mg.get_is_in_environment_vector(daf, block="B2")
     assert list(is_in_environment) == [False, True, True]
     assert list(mg.get_axis_entries_vector(daf, axis="metacell", entries=is_t2 & is_in_environment)) == ["M2"]
+
+
+def test_differential_expression_report() -> None:
+    """
+    The report comes back as a ``pandas`` frame, with a row per gene which has enough UMIs. The same report is computed
+    from the UMIs in hand.
+    """
+    daf = _test_daf()
+    daf.set_matrix(
+        "gene", "metacell", "UMIs", np.array([[100, 200, 900], [300, 400, 100], [5, 5, 5]], dtype="uint32", order="F")
+    )
+    daf.set_vector("gene", "is_marker", np.array([True, True, True]))
+    daf.set_vector("gene", "is_lateral", np.array([False, True, False]))
+    assert list(mg.get_is_pertinent_marker_vector(daf)) == [True, False, True]
+
+    report = mg.get_differential_expression_report(daf, x_entries=["M1", "M2"], y_entries=["M3"])
+    assert isinstance(report, pd.DataFrame)
+    assert list(report.columns) == [
+        "gene",
+        "x_UMIs",
+        "y_UMIs",
+        "x_fraction",
+        "y_fraction",
+        "fold",
+        "q_value",
+        "is_lateral",
+    ]
+    assert list(report["gene"]) == ["A", "B"]
+    assert list(report["x_UMIs"]) == [300, 700]
+    assert list(report["y_UMIs"]) == [900, 100]
+    assert list(report["is_lateral"]) == [False, True]
+
+    in_hand_report = mg.get_differential_expression_report_of_UMIs(
+        gene_names=np.array(["A", "B", "C"], dtype=str),
+        x_UMIs_per_gene=np.array([300, 700, 10], dtype="uint64"),
+        y_UMIs_per_gene=np.array([900, 100, 5], dtype="uint64"),
+        x_total_UMIs=3000,
+        y_total_UMIs=3000,
+        is_lateral_per_gene=np.array([False, True, False]),
+    )
+    pd.testing.assert_frame_equal(in_hand_report, report)

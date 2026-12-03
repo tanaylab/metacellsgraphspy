@@ -198,3 +198,54 @@ def test_gene_fraction_regularization() -> None:
     graph = mg.gene_gene_graph(_test_daf(), x_gene="A", y_gene="B", gene_fraction_regularization=1e-3)
     assert graph.configuration.x_axis.scale.log_regularization == np.float32(1e-3)
     assert graph.configuration.y_axis.scale.log_regularization == np.float32(1e-3)
+
+
+def _groups_daf() -> dp.DafWriter:
+    """
+    Two groups of metacells, where gene ``D`` falls from the X group to the Y one, ``U`` and the lateral ``L`` rise, and
+    ``S`` stays the same.
+    """
+    daf = dp.memory_daf(name="groups!")
+    daf.add_axis("gene", ["D", "U", "S", "L"])
+    daf.add_axis("metacell", ["M1", "M2", "M3", "M4"])
+    daf.set_vector("gene", "is_marker", np.array([True, True, True, True]))
+    daf.set_vector("gene", "is_lateral", np.array([False, False, False, True]))
+    daf.set_vector("metacell", "total_UMIs", np.array([10000, 10000, 10000, 10000], dtype="uint32"))
+    daf.set_matrix(
+        "gene",
+        "metacell",
+        "UMIs",
+        np.array(
+            [[400, 400, 40, 40], [40, 40, 400, 400], [50, 50, 50, 50], [25, 25, 200, 200]], dtype="uint32", order="F"
+        ),
+    )
+    return daf
+
+
+def test_differential_expression_graph() -> None:
+    """
+    The differential expression graph is a points graph with a point per gene, whose axes are titled by the groups.
+    """
+    graph = mg.differential_expression_graph(
+        _groups_daf(), x_entries=["M1", "M2"], y_entries=["M3", "M4"], x_title="Up", y_title="Down"
+    )
+    assert isinstance(graph, PointsGraph)
+    assert _list(graph.data.points.entities.names) == ["D", "U", "S", "L"]
+    assert graph.configuration.points_title == "gene"
+    assert graph.configuration.x_axis.title == "Up percent"
+    assert graph.configuration.y_axis.title == "Down percent"
+    assert graph.fig is not None
+
+
+def test_put_differential_expression() -> None:
+    """
+    A report got in Python can be put into a graph of its own and configured, as the graph function does.
+    """
+    report = mg.get_differential_expression_report(_groups_daf(), x_entries=["M1", "M2"], y_entries=["M3", "M4"])
+    graph = sg.points_graph()
+    mg.put_differential_expression_values(graph, report, labels_count=1)
+    mg.put_differential_expression_configuration(graph.configuration, band_fold=None)
+    assert _list(graph.data.points.entities.names) == ["D", "U", "S", "L"]
+    assert graph.configuration.x_axis.title == "X percent"
+    assert graph.configuration.diagonal_bands.middle.offset is None
+    assert graph.fig is not None

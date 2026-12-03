@@ -8,12 +8,15 @@ from typing import List
 
 import numpy as np
 import pandas as pd
+import pytest
 import somegraphspy as sg
 from anndata import AnnData  # type: ignore
 from somegraphspy import HeatmapGraph
 from somegraphspy import PointsGraph
 
 import metacellsgraphspy as mg
+
+from .test_anndata_data_sources import _groups_adata
 
 
 def _list(values: Any) -> List[Any]:
@@ -186,3 +189,20 @@ def test_ad_default_annotations(tmp_path: Path) -> None:
     )
     assert _list(graph.data.rows.annotations[0].values.vector) == ["false", "true"]
     assert _list(graph.data.columns.annotations[0].values.vector) == ["T1", "", "T2"]
+
+
+def test_ad_differential_expression_graph() -> None:
+    """
+    The differential expression graph is a points graph with a point per gene, the same as the ``Daf`` graph. A graph
+    with no gene to show is an error.
+    """
+    adata = _groups_adata()
+    graph = mg.ad_differential_expression_graph(adata, x_entries=["M1", "M2"], y_entries=["M3", "M4"], y_title="Down")
+    assert isinstance(graph, PointsGraph)
+    assert _list(graph.data.points.entities.names) == ["D", "U", "S", "L"]
+    assert graph.configuration.x_axis.title == "X percent"
+    assert graph.configuration.y_axis.title == "Down percent"
+    assert graph.fig is not None
+
+    with pytest.raises(ValueError, match="none of the genes has 40 UMIs in the X and Y entries of the metacell"):
+        mg.ad_differential_expression_graph(adata, x_entries=["M1", "M2"], y_entries=["M3", "M4"], genes=["F"])

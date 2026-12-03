@@ -45,6 +45,7 @@ from somegraphspy.julia_import import _to_julia
 from .julia_import import DEFAULT
 from .julia_import import DefaultValue
 from .julia_import import _from_julia_array
+from .julia_import import _from_julia_frame
 from .julia_import import _given
 from .julia_import import _to_julia_array
 from .julia_import import _to_julia_frame
@@ -120,6 +121,8 @@ __all__ = [
     "get_correlation_between_cells_and_projected_punctuated_metacells_vector",
     "get_correlation_between_cells_and_punctuated_metacells_vector",
     "get_correlation_vector",
+    "get_differential_expression_report",
+    "get_differential_expression_report_of_UMIs",
     "get_focused_type_colors",
     "get_focused_type_vector",
     "get_gene_correlation_change_vector",
@@ -139,6 +142,7 @@ __all__ = [
     "get_is_lateral_vector",
     "get_is_marker_vector",
     "get_is_mitochondrial_vector",
+    "get_is_pertinent_marker_vector",
     "get_is_regulator_vector",
     "get_is_ribosomal_vector",
     "get_is_skeleton_vector",
@@ -754,6 +758,78 @@ def get_genes_fold_matrix(
     return _from_julia_array(
         jl.MetacellsGraphs.get_genes_fold_matrix(
             daf, **_given(genes=_to_julia_array(genes), axis=axis, entries=_to_julia_array(entries))
+        )
+    )
+
+
+# Differential expression.
+
+
+def get_differential_expression_report(
+    daf: DafReader,
+    *,
+    axis: str | DefaultValue = DEFAULT,
+    x_entries: Entries,
+    y_entries: Entries,
+    genes: Entries | DefaultValue = DEFAULT,
+    gene_fraction_regularization: float | DefaultValue = DEFAULT,
+    min_significant_gene_UMIs: int | DefaultValue = DEFAULT,  # pylint: disable=invalid-name
+) -> pd.DataFrame:
+    """
+    Compare the expression of the ``genes`` (by default, the markers) between two groups of entries of the ``daf``
+    ``axis`` (by default, the metacells): the ``x_entries`` and the ``y_entries``. The report has a row per gene, and
+    the columns ``gene``, ``x_UMIs``, ``y_UMIs``, ``x_fraction``, ``y_fraction``, ``fold``, ``q_value`` and
+    ``is_lateral``. See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_differential_expression_report>`__
+    for details.
+    """
+    return _from_julia_frame(
+        jl.MetacellsGraphs.get_differential_expression_report(
+            daf,
+            x_entries=_to_julia_array(x_entries),
+            y_entries=_to_julia_array(y_entries),
+            **_given(
+                axis=axis,
+                genes=_to_julia_array(genes),
+                gene_fraction_regularization=gene_fraction_regularization,
+                min_significant_gene_UMIs=min_significant_gene_UMIs,
+            ),
+        )
+    )
+
+
+def get_differential_expression_report_of_UMIs(  # pylint: disable=invalid-name
+    *,
+    gene_names: StringsVector,
+    x_UMIs_per_gene: NumbersVector,
+    y_UMIs_per_gene: NumbersVector,
+    x_total_UMIs: float,
+    y_total_UMIs: float,
+    is_lateral_per_gene: BoolsVector,
+    genes: Entries | None | DefaultValue = DEFAULT,
+    gene_fraction_regularization: float | DefaultValue = DEFAULT,
+    min_significant_gene_UMIs: int | DefaultValue = DEFAULT,
+) -> pd.DataFrame:
+    """
+    Compare the expression of the ``genes`` (by default, all of them) between two groups, given the UMIs of each of the
+    ``gene_names`` in each group, and the total UMIs of each group. The report is the same as that of
+    :py:func:`get_differential_expression_report`. See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_differential_expression_report_of_UMIs>`__
+    for details.
+    """
+    return _from_julia_frame(
+        jl.MetacellsGraphs.get_differential_expression_report_of_UMIs(
+            gene_names=_to_julia_array(gene_names),
+            x_UMIs_per_gene=_to_julia_array(x_UMIs_per_gene),
+            y_UMIs_per_gene=_to_julia_array(y_UMIs_per_gene),
+            x_total_UMIs=x_total_UMIs,
+            y_total_UMIs=y_total_UMIs,
+            is_lateral_per_gene=_to_julia_array(is_lateral_per_gene),
+            **_given(
+                genes=_to_julia_array(genes),
+                gene_fraction_regularization=gene_fraction_regularization,
+                min_significant_gene_UMIs=min_significant_gene_UMIs,
+            ),
         )
     )
 
@@ -2344,6 +2420,24 @@ def get_is_marker_vector(
     """
     return _from_julia_array(
         jl.MetacellsGraphs.get_is_marker_vector(daf, **_property_get_given(axis, entries, via, empty_value))
+    )
+
+
+def get_is_pertinent_marker_vector(
+    daf: DafReader,
+    *,
+    axis: str | DefaultValue = DEFAULT,
+    entries: Entries | None | DefaultValue = DEFAULT,
+    via: Via | None | DefaultValue = DEFAULT,
+    empty_value: bool | DefaultValue = DEFAULT,
+) -> np.ndarray:
+    """
+    Get whether each gene is a pertinent marker gene: a marker gene which isn't lateral. See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_is_pertinent_marker_vector>`__
+    for details.
+    """
+    return _from_julia_array(
+        jl.MetacellsGraphs.get_is_pertinent_marker_vector(daf, **_property_get_given(axis, entries, via, empty_value))
     )
 
 

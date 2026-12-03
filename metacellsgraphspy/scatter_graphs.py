@@ -3,6 +3,7 @@ Scatter graphs of a metacells repository. See the Julia
 `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html>`__ for details.
 """
 
+import pandas as pd
 from dafpy import DafReader
 from somegraphspy import LogBase
 from somegraphspy import PointsGraph
@@ -14,13 +15,17 @@ from .julia_import import DEFAULT
 from .julia_import import DefaultValue
 from .julia_import import _given
 from .julia_import import _to_julia_array
+from .julia_import import _to_julia_frame
 from .julia_import import jl
 
 __all__ = [
     "add_gene_gene_default_colors",
     "add_gene_gene_default_sizes",
+    "differential_expression_graph",
     "gene_base_delta_correlations_graph",
     "gene_gene_graph",
+    "put_differential_expression_configuration",
+    "put_differential_expression_values",
     "put_hidden_entries_configuration",
     "umap_graph",
 ]
@@ -85,6 +90,124 @@ def add_gene_gene_default_sizes(graph: PointsGraph, daf: DafReader, *, axis: str
     for details.
     """
     jl.MetacellsGraphs.add_gene_gene_default_sizes_b(_to_julia(graph), daf, **_given(axis=axis))
+
+
+def differential_expression_graph(
+    daf: DafReader,
+    *,
+    axis: str | DefaultValue = DEFAULT,
+    x_entries: Entries,
+    y_entries: Entries,
+    x_title: str | DefaultValue = DEFAULT,
+    y_title: str | DefaultValue = DEFAULT,
+    genes: Entries | DefaultValue = DEFAULT,
+    gene_fraction_regularization: float | DefaultValue = DEFAULT,
+    log_base: LogBase | DefaultValue = DEFAULT,
+    percent: bool | DefaultValue = DEFAULT,
+    same_scale: bool | DefaultValue = DEFAULT,
+    maximum_fraction: float | None | DefaultValue = DEFAULT,
+    band_fold: float | None | DefaultValue = DEFAULT,
+    min_significant_gene_UMIs: int | DefaultValue = DEFAULT,  # pylint: disable=invalid-name
+    max_q_value: float | DefaultValue = DEFAULT,
+    labels_count: int | DefaultValue = DEFAULT,
+) -> PointsGraph:
+    """
+    The expression of the ``genes`` (by default, the markers) in two groups of entries of the ``axis`` (by default, the
+    metacells), a point per gene: its fraction in the ``x_entries`` against its fraction in the ``y_entries``, on log
+    scale. The ``x_title`` and the ``y_title`` name the two groups. The color of a gene says whether it differs
+    significantly between the groups, and whether it is lateral. See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.differential_expression_graph>`__
+    for details.
+    """
+    return PointsGraph.wrap_jl_object(
+        jl.MetacellsGraphs.differential_expression_graph(
+            daf,
+            x_entries=_to_julia_array(x_entries),
+            y_entries=_to_julia_array(y_entries),
+            **_given(
+                axis=axis,
+                x_title=x_title,
+                y_title=y_title,
+                genes=_to_julia_array(genes),
+                gene_fraction_regularization=gene_fraction_regularization,
+                log_base=_to_julia(log_base),
+                percent=percent,
+                same_scale=same_scale,
+                maximum_fraction=maximum_fraction,
+                band_fold=band_fold,
+                min_significant_gene_UMIs=min_significant_gene_UMIs,
+                max_q_value=max_q_value,
+                labels_count=labels_count,
+            ),
+        )
+    )
+
+
+def put_differential_expression_values(
+    graph: PointsGraph,
+    report: pd.DataFrame,
+    *,
+    x_title: str | DefaultValue = DEFAULT,
+    y_title: str | DefaultValue = DEFAULT,
+    log_base: LogBase | DefaultValue = DEFAULT,
+    percent: bool | DefaultValue = DEFAULT,
+    max_q_value: float | DefaultValue = DEFAULT,
+    labels_count: int | DefaultValue = DEFAULT,
+) -> None:
+    """
+    Put a differential expression ``report`` (see
+    :py:func:`~metacellsgraphspy.data_sources.get_differential_expression_report`) into the ``graph``, a point per
+    gene, colored by its significance, with labels on the significant genes with the highest and the lowest folds. See
+    the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_differential_expression_values!>`__
+    for details.
+    """
+    jl.MetacellsGraphs.put_differential_expression_values_b(
+        _to_julia(graph),
+        _to_julia_frame(report),
+        **_given(
+            x_title=x_title,
+            y_title=y_title,
+            log_base=_to_julia(log_base),
+            percent=percent,
+            max_q_value=max_q_value,
+            labels_count=labels_count,
+        ),
+    )
+
+
+def put_differential_expression_configuration(
+    configuration: PointsGraphConfiguration,
+    *,
+    x_title: str | DefaultValue = DEFAULT,
+    y_title: str | DefaultValue = DEFAULT,
+    gene_fraction_regularization: float | DefaultValue = DEFAULT,
+    log_base: LogBase | DefaultValue = DEFAULT,
+    percent: bool | DefaultValue = DEFAULT,
+    same_scale: bool | DefaultValue = DEFAULT,
+    maximum_fraction: float | None | DefaultValue = DEFAULT,
+    band_fold: float | None | DefaultValue = DEFAULT,
+) -> None:
+    """
+    Show the genes put by :py:func:`put_differential_expression_values`: their fractions in the X group against their
+    fractions in the Y group, on log scales, with diagonal bands at ``2^band_fold`` and ``2^-band_fold`` around the
+    line where they are equal. See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_differential_expression_configuration!>`__
+    for details.
+    """
+    jl.MetacellsGraphs.put_differential_expression_configuration_b(
+        _to_julia(configuration),
+        **_given(
+            x_title=x_title,
+            y_title=y_title,
+            gene_fraction_regularization=gene_fraction_regularization,
+            log_base=_to_julia(log_base),
+            percent=percent,
+            same_scale=same_scale,
+            maximum_fraction=maximum_fraction,
+            band_fold=band_fold,
+        ),
+    )
 
 
 def umap_graph(

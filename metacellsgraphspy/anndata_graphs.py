@@ -18,19 +18,25 @@ from .anndata_data_sources import ad_fill_genes_fold_matrix
 from .anndata_data_sources import ad_fill_is_lateral
 from .anndata_data_sources import ad_fill_n_cells
 from .anndata_data_sources import ad_fill_type
+from .anndata_data_sources import ad_get_differential_expression_report
 from .anndata_data_sources import ad_get_top_marker_gene_indices
 from .data_sources import MAXIMUM_GENE_FRACTION_FOR_GRAPHS
 from .data_sources import TOP_MARKERS_COUNT_FOR_GRAPHS
 from .data_sources import Entries
+from .data_sources import function_default
+from .data_sources import get_differential_expression_report
 from .heatmap_graphs import put_genes_heatmap_configuration
 from .julia_import import DEFAULT
 from .julia_import import DefaultValue
+from .scatter_graphs import put_differential_expression_configuration
+from .scatter_graphs import put_differential_expression_values
 
 __all__ = [
     "ad_add_gene_gene_default_colors",
     "ad_add_gene_gene_default_sizes",
     "ad_add_genes_heatmap_default_columns_annotations",
     "ad_add_genes_heatmap_default_rows_annotations",
+    "ad_differential_expression_graph",
     "ad_gene_gene_graph",
     "ad_genes_heatmap_graph",
 ]
@@ -108,6 +114,74 @@ def ad_add_gene_gene_default_sizes(graph: PointsGraph, adata: AnnData) -> None:
     """
     if "grouped" in adata.obs:
         ad_fill_n_cells(graph.points_sizes_vector_fields(), adata)
+
+
+def ad_differential_expression_graph(
+    adata: AnnData,
+    *,
+    x_entries: Entries,
+    y_entries: Entries,
+    x_title: str | DefaultValue = DEFAULT,
+    y_title: str | DefaultValue = DEFAULT,
+    genes: Entries | DefaultValue = DEFAULT,
+    gene_fraction_regularization: float | DefaultValue = DEFAULT,
+    log_base: LogBase | DefaultValue = DEFAULT,
+    percent: bool | DefaultValue = DEFAULT,
+    same_scale: bool | DefaultValue = DEFAULT,
+    maximum_fraction: float | None | DefaultValue = DEFAULT,
+    band_fold: float | None | DefaultValue = DEFAULT,
+    min_significant_gene_UMIs: int | DefaultValue = DEFAULT,  # pylint: disable=invalid-name
+    max_q_value: float | DefaultValue = DEFAULT,
+    labels_count: int | DefaultValue = DEFAULT,
+) -> PointsGraph:
+    """
+    The expression of the ``genes`` (by default, the markers) in two groups of the metacells of the ``adata``, a point
+    per gene: its fraction in the ``x_entries`` against its fraction in the ``y_entries``, on log scale. The UMIs and
+    the q values are estimated (see
+    :py:func:`~metacellsgraphspy.anndata_data_sources.ad_get_differential_expression_report`). If none of the ``genes``
+    has enough UMIs to be shown, this is an error rather than an empty graph. This is the ``AnnData`` counterpart of
+    :py:func:`~metacellsgraphspy.scatter_graphs.differential_expression_graph`.
+    """
+    report = ad_get_differential_expression_report(
+        adata,
+        x_entries=x_entries,
+        y_entries=y_entries,
+        genes=genes,
+        gene_fraction_regularization=gene_fraction_regularization,
+        min_significant_gene_UMIs=min_significant_gene_UMIs,
+    )
+    if len(report) == 0:
+        if isinstance(min_significant_gene_UMIs, DefaultValue):
+            min_significant_gene_UMIs = function_default(
+                get_differential_expression_report, "min_significant_gene_UMIs"
+            )
+        raise ValueError(
+            f"none of the genes has {min_significant_gene_UMIs} UMIs in the X and Y entries of the metacell"
+        )
+
+    graph = points_graph()
+    put_differential_expression_values(
+        graph,
+        report,
+        x_title=x_title,
+        y_title=y_title,
+        log_base=log_base,
+        percent=percent,
+        max_q_value=max_q_value,
+        labels_count=labels_count,
+    )
+    put_differential_expression_configuration(
+        graph.configuration,
+        x_title=x_title,
+        y_title=y_title,
+        gene_fraction_regularization=gene_fraction_regularization,
+        log_base=log_base,
+        percent=percent,
+        same_scale=same_scale,
+        maximum_fraction=maximum_fraction,
+        band_fold=band_fold,
+    )
+    return graph
 
 
 def ad_genes_heatmap_graph(
