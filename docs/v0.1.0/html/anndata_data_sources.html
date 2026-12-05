@@ -223,6 +223,15 @@
 </li>
 
 <li class="toctree-l3">
+<a class="reference internal" href="#metacellsgraphspy.anndata_data_sources.ad_get_differential_expression_report">
+<code class="docutils literal notranslate">
+<span class="pre">ad_get_differential_expression_report()
+</span>
+</code>
+</a>
+</li>
+
+<li class="toctree-l3">
 <a class="reference internal" href="#metacellsgraphspy.anndata_data_sources.ad_get_gene_expression_vector">
 <code class="docutils literal notranslate">
 <span class="pre">ad_get_gene_expression_vector()
@@ -280,6 +289,15 @@
 <a class="reference internal" href="#metacellsgraphspy.anndata_data_sources.ad_get_is_marker_vector">
 <code class="docutils literal notranslate">
 <span class="pre">ad_get_is_marker_vector()
+</span>
+</code>
+</a>
+</li>
+
+<li class="toctree-l3">
+<a class="reference internal" href="#metacellsgraphspy.anndata_data_sources.ad_get_is_pertinent_marker_vector">
+<code class="docutils literal notranslate">
+<span class="pre">ad_get_is_pertinent_marker_vector()
 </span>
 </code>
 </a>
@@ -5112,6 +5130,388 @@ name the entities after the
 
 <dl class="py function">
 
+<dt class="sig sig-object py" id="metacellsgraphspy.anndata_data_sources.ad_get_differential_expression_report">
+
+<span class="sig-prename descclassname">
+<span class="pre">metacellsgraphspy.anndata_data_sources.
+</span>
+</span>
+<span class="sig-name descname">
+<span class="pre">ad_get_differential_expression_report
+</span>
+</span>
+<span class="sig-paren">(
+</span>
+<em class="sig-param">
+<span class="n">
+<span class="pre">adata
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="keyword-only-separator o">
+<abbr title="Keyword-only parameters separator (PEP 3102)">
+<span class="pre">*
+</span>
+</abbr>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">x_entries
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">y_entries
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">genes
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">gene_fraction_regularization
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">min_significant_gene_UMIs
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>
+<span class="sig-paren">)
+</span>
+<a class="reference internal" href="_modules/metacellsgraphspy/anndata_data_sources.html#ad_get_differential_expression_report">
+<span class="viewcode-link">
+<span class="pre">[source]
+</span>
+</span>
+</a>
+<a class="headerlink" href="#metacellsgraphspy.anndata_data_sources.ad_get_differential_expression_report" title="Link to this definition">
+</a>
+</dt>
+
+<dd>
+<p>Compare the expression of the 
+<code class="docutils literal notranslate">
+<span class="pre">genes
+</span>
+</code> (by default, the markers, the 
+<code class="docutils literal notranslate">
+<span class="pre">marker_gene
+</span>
+</code> of the 
+<code class="docutils literal notranslate">
+<span class="pre">var
+</span>
+</code>) between two
+groups of the metacells of the 
+<code class="docutils literal notranslate">
+<span class="pre">adata
+</span>
+</code>: the 
+<code class="docutils literal notranslate">
+<span class="pre">x_entries
+</span>
+</code> and the 
+<code class="docutils literal notranslate">
+<span class="pre">y_entries
+</span>
+</code>. Neither group may be empty, and
+they may not share a metacell.
+</p>
+
+<p>An 
+<code class="docutils literal notranslate">
+<span class="pre">AnnData
+</span>
+</code> has no UMIs per gene, so they are estimated. The UMIs of a gene in a metacell are its 
+<code class="docutils literal notranslate">
+<span class="pre">X
+</span>
+</code> times the
+metacell’s 
+<code class="docutils literal notranslate">
+<span class="pre">total_umis
+</span>
+</code> (of the 
+<code class="docutils literal notranslate">
+<span class="pre">obs
+</span>
+</code>). The UMIs of a gene in a group are the sum of these estimates over the
+group’s metacells, and the total UMIs of a group are the sum of their 
+<code class="docutils literal notranslate">
+<span class="pre">total_umis
+</span>
+</code>. In a metacells 
+<code class="docutils literal notranslate">
+<span class="pre">AnnData
+</span>
+</code>,
+
+<code class="docutils literal notranslate">
+<span class="pre">X
+</span>
+</code> is typically a geometric mean, which is never above the linear fraction of the gene. So the estimated UMIs
+are approximate, and so are the q values computed from them.
+</p>
+
+<p>Otherwise, the report is computed by
+
+<a class="reference internal" href="data_sources.html#metacellsgraphspy.data_sources.get_differential_expression_report_of_UMIs" title="metacellsgraphspy.data_sources.get_differential_expression_report_of_UMIs">
+<code class="xref py py-func docutils literal notranslate">
+<span class="pre">get_differential_expression_report_of_UMIs()
+</span>
+</code>
+</a>, the same way as for a
+
+<code class="docutils literal notranslate">
+<span class="pre">Daf
+</span>
+</code>. The lateral genes are the 
+<code class="docutils literal notranslate">
+<span class="pre">lateral_gene
+</span>
+</code> of the 
+<code class="docutils literal notranslate">
+<span class="pre">var
+</span>
+</code>. This is the 
+<code class="docutils literal notranslate">
+<span class="pre">AnnData
+</span>
+</code> counterpart of
+
+<a class="reference internal" href="data_sources.html#metacellsgraphspy.data_sources.get_differential_expression_report" title="metacellsgraphspy.data_sources.get_differential_expression_report">
+<code class="xref py py-func docutils literal notranslate">
+<span class="pre">get_differential_expression_report()
+</span>
+</code>
+</a>.
+</p>
+
+<dl class="field-list simple">
+
+<dt class="field-odd">Parameters
+<span class="colon">:
+</span>
+</dt>
+
+<dd class="field-odd">
+<ul class="simple">
+
+<li>
+<p>
+<strong>adata
+</strong> (
+<em>AnnData
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>x_entries
+</strong> (
+<em>ndarray
+</em>
+<em> | 
+</em>
+<em>Sequence
+</em>
+<em>[
+</em>
+<em>str
+</em>
+<em>] 
+</em>
+<em>| 
+</em>
+<em>Sequence
+</em>
+<em>[
+</em>
+<em>int
+</em>
+<em>] 
+</em>
+<em>| 
+</em>
+<em>Sequence
+</em>
+<em>[
+</em>
+<em>bool
+</em>
+<em>]
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>y_entries
+</strong> (
+<em>ndarray
+</em>
+<em> | 
+</em>
+<em>Sequence
+</em>
+<em>[
+</em>
+<em>str
+</em>
+<em>] 
+</em>
+<em>| 
+</em>
+<em>Sequence
+</em>
+<em>[
+</em>
+<em>int
+</em>
+<em>] 
+</em>
+<em>| 
+</em>
+<em>Sequence
+</em>
+<em>[
+</em>
+<em>bool
+</em>
+<em>]
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>genes
+</strong> (
+<em>ndarray
+</em>
+<em> | 
+</em>
+<em>Sequence
+</em>
+<em>[
+</em>
+<em>str
+</em>
+<em>] 
+</em>
+<em>| 
+</em>
+<em>Sequence
+</em>
+<em>[
+</em>
+<em>int
+</em>
+<em>] 
+</em>
+<em>| 
+</em>
+<em>Sequence
+</em>
+<em>[
+</em>
+<em>bool
+</em>
+<em>] 
+</em>
+<em>| 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>gene_fraction_regularization
+</strong> (
+<em>float
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>min_significant_gene_UMIs
+</strong> (
+<em>int
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+</ul>
+
+</dd>
+
+<dt class="field-even">Return type
+<span class="colon">:
+</span>
+</dt>
+
+<dd class="field-even">
+<p>
+<em>DataFrame
+</em>
+</p>
+
+</dd>
+
+</dl>
+
+</dd>
+</dl>
+
+
+<dl class="py function">
+
 <dt class="sig sig-object py" id="metacellsgraphspy.anndata_data_sources.ad_get_gene_expression_vector">
 
 <span class="sig-prename descclassname">
@@ -6381,6 +6781,189 @@ This is the
 <a class="reference internal" href="data_sources.html#metacellsgraphspy.data_sources.get_is_marker_vector" title="metacellsgraphspy.data_sources.get_is_marker_vector">
 <code class="xref py py-func docutils literal notranslate">
 <span class="pre">get_is_marker_vector()
+</span>
+</code>
+</a>.
+</p>
+
+<dl class="field-list simple">
+
+<dt class="field-odd">Parameters
+<span class="colon">:
+</span>
+</dt>
+
+<dd class="field-odd">
+<ul class="simple">
+
+<li>
+<p>
+<strong>adata
+</strong> (
+<em>AnnData
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>entries
+</strong> (
+<em>ndarray
+</em>
+<em> | 
+</em>
+<em>Sequence
+</em>
+<em>[
+</em>
+<em>str
+</em>
+<em>] 
+</em>
+<em>| 
+</em>
+<em>Sequence
+</em>
+<em>[
+</em>
+<em>int
+</em>
+<em>] 
+</em>
+<em>| 
+</em>
+<em>Sequence
+</em>
+<em>[
+</em>
+<em>bool
+</em>
+<em>] 
+</em>
+<em>| 
+</em>
+<em>None
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+</ul>
+
+</dd>
+
+<dt class="field-even">Return type
+<span class="colon">:
+</span>
+</dt>
+
+<dd class="field-even">
+<p>
+<em>ndarray
+</em>
+</p>
+
+</dd>
+
+</dl>
+
+</dd>
+</dl>
+
+
+<dl class="py function">
+
+<dt class="sig sig-object py" id="metacellsgraphspy.anndata_data_sources.ad_get_is_pertinent_marker_vector">
+
+<span class="sig-prename descclassname">
+<span class="pre">metacellsgraphspy.anndata_data_sources.
+</span>
+</span>
+<span class="sig-name descname">
+<span class="pre">ad_get_is_pertinent_marker_vector
+</span>
+</span>
+<span class="sig-paren">(
+</span>
+<em class="sig-param">
+<span class="n">
+<span class="pre">adata
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="keyword-only-separator o">
+<abbr title="Keyword-only parameters separator (PEP 3102)">
+<span class="pre">*
+</span>
+</abbr>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">entries
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>
+<span class="sig-paren">)
+</span>
+<a class="reference internal" href="_modules/metacellsgraphspy/anndata_data_sources.html#ad_get_is_pertinent_marker_vector">
+<span class="viewcode-link">
+<span class="pre">[source]
+</span>
+</span>
+</a>
+<a class="headerlink" href="#metacellsgraphspy.anndata_data_sources.ad_get_is_pertinent_marker_vector" title="Link to this definition">
+</a>
+</dt>
+
+<dd>
+<p>Get whether each of the gene 
+<code class="docutils literal notranslate">
+<span class="pre">entries
+</span>
+</code> of the 
+<code class="docutils literal notranslate">
+<span class="pre">adata
+</span>
+</code> is a pertinent marker gene: a marker gene (the
+
+<code class="docutils literal notranslate">
+<span class="pre">marker_gene
+</span>
+</code> of the 
+<code class="docutils literal notranslate">
+<span class="pre">var
+</span>
+</code>) which isn’t lateral (the 
+<code class="docutils literal notranslate">
+<span class="pre">lateral_gene
+</span>
+</code> of the 
+<code class="docutils literal notranslate">
+<span class="pre">var
+</span>
+</code>). This is the 
+<code class="docutils literal notranslate">
+<span class="pre">AnnData
+</span>
+</code>
+counterpart of 
+<a class="reference internal" href="data_sources.html#metacellsgraphspy.data_sources.get_is_pertinent_marker_vector" title="metacellsgraphspy.data_sources.get_is_pertinent_marker_vector">
+<code class="xref py py-func docutils literal notranslate">
+<span class="pre">get_is_pertinent_marker_vector()
 </span>
 </code>
 </a>.

@@ -43,6 +43,7 @@ from .data_sources import get_differential_expression_report
 from .data_sources import get_is_in_categories_vector
 from .data_sources import get_is_in_environment_vector
 from .data_sources import get_is_in_neighborhood_vector
+from .data_sources import get_is_marker_vector
 from .data_sources import get_is_pertinent_marker_vector
 from .data_sources import get_skeleton_gene_indices
 from .data_sources import get_top_marker_gene_indices
@@ -86,6 +87,7 @@ def _run_daf_workload(directory: str) -> None:
         _ = points.fig
 
         get_differential_expression_report(daf, axis=axis, x_entries=[1], y_entries=[2])
+        get_is_marker_vector(daf)
         points = differential_expression_graph(
             daf, axis=axis, x_entries=[1], y_entries=[2], genes=get_is_pertinent_marker_vector(daf)
         )

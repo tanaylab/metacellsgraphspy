@@ -118,6 +118,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">fill_gene_expression</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">fill_genes_expression_matrix</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">function_default</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_differential_expression_report_of_UMIs</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">put_boolean_values</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">put_category_configuration</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">put_coordinates_configuration</span>
@@ -141,6 +142,7 @@
     <span class="s2">"ad_fill_total_UMIs"</span><span class="p">,</span>
     <span class="s2">"ad_fill_type"</span><span class="p">,</span>
     <span class="s2">"ad_fill_umap"</span><span class="p">,</span>
+    <span class="s2">"ad_get_differential_expression_report"</span><span class="p">,</span>
     <span class="s2">"ad_get_gene_expression_vector"</span><span class="p">,</span>
     <span class="s2">"ad_get_genes_expression_matrix"</span><span class="p">,</span>
     <span class="s2">"ad_get_genes_fold_matrix"</span><span class="p">,</span>
@@ -148,6 +150,7 @@
     <span class="s2">"ad_get_is_in_categories_vector"</span><span class="p">,</span>
     <span class="s2">"ad_get_is_lateral_vector"</span><span class="p">,</span>
     <span class="s2">"ad_get_is_marker_vector"</span><span class="p">,</span>
+    <span class="s2">"ad_get_is_pertinent_marker_vector"</span><span class="p">,</span>
     <span class="s2">"ad_get_marker_rank_vector"</span><span class="p">,</span>
     <span class="s2">"ad_get_n_cells_vector"</span><span class="p">,</span>
     <span class="s2">"ad_get_top_marker_gene_indices"</span><span class="p">,</span>
@@ -361,6 +364,59 @@
     <span class="n">regularization</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">Metacells</span><span class="o">.</span><span class="n">GENE_FRACTION_REGULARIZATION_FOR_METACELLS</span><span class="p">)</span>
     <span class="n">log_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">ad_get_genes_expression_matrix</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">genes</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">)</span> <span class="o">+</span> <span class="n">regularization</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">log_matrix</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">log_matrix</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ad_get_differential_expression_report">
+<a class="viewcode-back" href="../../anndata_data_sources.html#metacellsgraphspy.anndata_data_sources.ad_get_differential_expression_report">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ad_get_differential_expression_report</span><span class="p">(</span>
+    <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">x_entries</span><span class="p">:</span> <span class="n">Entries</span><span class="p">,</span>
+    <span class="n">y_entries</span><span class="p">:</span> <span class="n">Entries</span><span class="p">,</span>
+    <span class="n">genes</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">gene_fraction_regularization</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">min_significant_gene_UMIs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>  <span class="c1"># pylint: disable=invalid-name</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Compare the expression of the ``genes`` (by default, the markers, the ``marker_gene`` of the ``var``) between two</span>
+<span class="sd">    groups of the metacells of the ``adata``: the ``x_entries`` and the ``y_entries``. Neither group may be empty, and</span>
+<span class="sd">    they may not share a metacell.</span>
+
+<span class="sd">    An ``AnnData`` has no UMIs per gene, so they are estimated. The UMIs of a gene in a metacell are its ``X`` times the</span>
+<span class="sd">    metacell's ``total_umis`` (of the ``obs``). The UMIs of a gene in a group are the sum of these estimates over the</span>
+<span class="sd">    group's metacells, and the total UMIs of a group are the sum of their ``total_umis``. In a metacells ``AnnData``,</span>
+<span class="sd">    ``X`` is typically a geometric mean, which is never above the linear fraction of the gene. So the estimated UMIs</span>
+<span class="sd">    are approximate, and so are the q values computed from them.</span>
+
+<span class="sd">    Otherwise, the report is computed by</span>
+<span class="sd">    :py:func:`~metacellsgraphspy.data_sources.get_differential_expression_report_of_UMIs`, the same way as for a</span>
+<span class="sd">    ``Daf``. The lateral genes are the ``lateral_gene`` of the ``var``. This is the ``AnnData`` counterpart of</span>
+<span class="sd">    :py:func:`~metacellsgraphspy.data_sources.get_differential_expression_report`.</span>
+<span class="sd">    """</span>
+    <span class="n">x_indices</span> <span class="o">=</span> <span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">x_entries</span><span class="p">)</span>
+    <span class="n">y_indices</span> <span class="o">=</span> <span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">y_entries</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">group</span><span class="p">,</span> <span class="n">indices</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"X"</span><span class="p">,</span> <span class="n">x_indices</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Y"</span><span class="p">,</span> <span class="n">y_indices</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the </span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2"> entries of the metacell are empty"</span><span class="p">)</span>
+    <span class="n">shared_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">intersect1d</span><span class="p">(</span><span class="n">x_indices</span><span class="p">,</span> <span class="n">y_indices</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">shared_indices</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the X and Y entries share the metacell: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">[</span><span class="n">shared_indices</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">genes</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
+        <span class="n">genes</span> <span class="o">=</span> <span class="n">ad_get_is_marker_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
+    <span class="n">total_umis</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_umis"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float64"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">get_differential_expression_report_of_UMIs</span><span class="p">(</span>
+        <span class="n">gene_names</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+        <span class="n">x_UMIs_per_gene</span><span class="o">=</span><span class="n">_group_UMIs_per_gene</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">total_umis</span><span class="p">,</span> <span class="n">x_indices</span><span class="p">),</span>
+        <span class="n">y_UMIs_per_gene</span><span class="o">=</span><span class="n">_group_UMIs_per_gene</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">total_umis</span><span class="p">,</span> <span class="n">y_indices</span><span class="p">),</span>
+        <span class="n">x_total_UMIs</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">total_umis</span><span class="p">[</span><span class="n">x_indices</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+        <span class="n">y_total_UMIs</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">total_umis</span><span class="p">[</span><span class="n">y_indices</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+        <span class="n">is_lateral_per_gene</span><span class="o">=</span><span class="n">_var_flag_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s2">"lateral_gene"</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="kc">None</span><span class="p">),</span>
+        <span class="n">genes</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span>
+        <span class="n">gene_fraction_regularization</span><span class="o">=</span><span class="n">gene_fraction_regularization</span><span class="p">,</span>
+        <span class="n">min_significant_gene_UMIs</span><span class="o">=</span><span class="n">min_significant_gene_UMIs</span><span class="p">,</span>
+    <span class="p">)</span></div>
 
 
 
@@ -714,6 +770,30 @@
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_var_flag_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s2">"marker_gene"</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">)</span></div>
 
+
+
+<div class="viewcode-block" id="ad_get_is_pertinent_marker_vector">
+<a class="viewcode-back" href="../../anndata_data_sources.html#metacellsgraphspy.anndata_data_sources.ad_get_is_pertinent_marker_vector">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ad_get_is_pertinent_marker_vector</span><span class="p">(</span>
+    <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Get whether each of the gene ``entries`` of the ``adata`` is a pertinent marker gene: a marker gene (the</span>
+<span class="sd">    ``marker_gene`` of the ``var``) which isn't lateral (the ``lateral_gene`` of the ``var``). This is the ``AnnData``</span>
+<span class="sd">    counterpart of :py:func:`~metacellsgraphspy.data_sources.get_is_pertinent_marker_vector`.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_var_flag_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s2">"marker_gene"</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">_var_flag_vector</span><span class="p">(</span>
+        <span class="n">adata</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s2">"lateral_gene"</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="c1"># The estimated UMIs of each gene in a group of metacells: the sum, over the metacells of the ``indices``, of the</span>
+<span class="c1"># gene's ``X`` times the metacell's ``total_umis``. This works the same for a dense and a sparse ``X``.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_group_UMIs_per_gene</span><span class="p">(</span>  <span class="c1"># pylint: disable=invalid-name</span>
+    <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span> <span class="n">total_umis</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">indices</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">X</span><span class="p">[</span><span class="n">indices</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">total_umis</span><span class="p">[</span><span class="n">indices</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float64"</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
 
 
 <span class="c1"># Fill the sinks with a Boolean ``column`` of the ``var``, named after the gene ``entries``.</span>
