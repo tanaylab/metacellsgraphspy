@@ -103,6 +103,8 @@ __all__ = [
     "fill_module_regulators_hovers",
     "fill_n_cells",
     "fill_n_metacells",
+    "fill_pooled_UMIs",
+    "fill_pooled_fraction",
     "fill_size",
     "fill_total_UMIs",
     "fill_type",
@@ -155,6 +157,8 @@ __all__ = [
     "get_most_correlated_gene_indices",
     "get_n_cells_vector",
     "get_n_metacells_vector",
+    "get_pooled_UMIs_vector",
+    "get_pooled_fraction_vector",
     "get_size_vector",
     "get_skeleton_gene_indices",
     "get_top_marker_gene_indices",
@@ -1803,6 +1807,131 @@ def get_mean_total_UMIs_per_cell_vector(  # pylint: disable=invalid-name
     return _from_julia_array(
         jl.MetacellsGraphs.get_mean_total_UMIs_per_cell_vector(
             daf, **_given(axis=axis, entries=_to_julia_array(entries), via=_to_julia_array(via))
+        )
+    )
+
+
+# Pooled UMIs.
+
+
+def fill_pooled_UMIs(  # pylint: disable=invalid-name
+    sinks: VectorDataSinks,
+    daf: DafReader,
+    *,
+    pooled_axis: str | DefaultValue = DEFAULT,
+    pooled_entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | None | DefaultValue = DEFAULT,
+    title: str | None | DefaultValue = DEFAULT,
+    show_legend: bool | DefaultValue = DEFAULT,
+    log_base: LogBase | None | DefaultValue = DEFAULT,
+    hover_format: HoverFormat | None | DefaultValue = DEFAULT,
+) -> None:
+    """
+    Fill the ``sinks`` with the UMIs of each of the ``entries`` of the ``daf`` genes, pooled over the
+    ``pooled_entries`` of the ``pooled_axis`` (by default, all the metacells), shown as a count, and name the entities
+    after the ``entries``. See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_pooled_UMIs!>`__
+    for details.
+    """
+    jl.MetacellsGraphs.fill_pooled_UMIs_b(
+        _to_julia(sinks),
+        daf,
+        **_given(
+            pooled_axis=pooled_axis,
+            pooled_entries=_to_julia_array(pooled_entries),
+            entries=_to_julia_array(entries),
+            title=title,
+            show_legend=show_legend,
+            log_base=_to_julia(log_base),
+            hover_format=hover_format,
+        ),
+    )
+
+
+def get_pooled_UMIs_vector(  # pylint: disable=invalid-name
+    daf: DafReader,
+    *,
+    pooled_axis: str | DefaultValue = DEFAULT,
+    pooled_entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | None | DefaultValue = DEFAULT,
+) -> np.ndarray:
+    """
+    Get the UMIs of each of the ``entries`` of the ``daf`` genes, pooled over the ``pooled_entries`` of the
+    ``pooled_axis`` (by default, all the metacells). See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_pooled_UMIs_vector>`__
+    for details.
+    """
+    return _from_julia_array(
+        jl.MetacellsGraphs.get_pooled_UMIs_vector(
+            daf,
+            **_given(
+                pooled_axis=pooled_axis,
+                pooled_entries=_to_julia_array(pooled_entries),
+                entries=_to_julia_array(entries),
+            ),
+        )
+    )
+
+
+def fill_pooled_fraction(
+    sinks: VectorDataSinks,
+    daf: DafReader,
+    *,
+    pooled_axis: str | DefaultValue = DEFAULT,
+    pooled_entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | None | DefaultValue = DEFAULT,
+    gene_fraction_regularization: float | DefaultValue = DEFAULT,
+    percent: bool | DefaultValue = DEFAULT,
+    title: str | None | DefaultValue = DEFAULT,
+    show_legend: bool | DefaultValue = DEFAULT,
+    log_base: LogBase | None | DefaultValue = DEFAULT,
+    hover_format: HoverFormat | None | DefaultValue = DEFAULT,
+) -> None:
+    """
+    Fill the ``sinks`` with the expression level of each of the ``entries`` of the ``daf`` genes, pooled over the
+    ``pooled_entries`` of the ``pooled_axis`` (by default, all the metacells), shown as an expression level, and name
+    the entities after the ``entries``. See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_pooled_fraction!>`__
+    for details.
+    """
+    jl.MetacellsGraphs.fill_pooled_fraction_b(
+        _to_julia(sinks),
+        daf,
+        **_given(
+            pooled_axis=pooled_axis,
+            pooled_entries=_to_julia_array(pooled_entries),
+            entries=_to_julia_array(entries),
+            gene_fraction_regularization=gene_fraction_regularization,
+            percent=percent,
+            title=title,
+            show_legend=show_legend,
+            log_base=_to_julia(log_base),
+            hover_format=hover_format,
+        ),
+    )
+
+
+def get_pooled_fraction_vector(
+    daf: DafReader,
+    *,
+    pooled_axis: str | DefaultValue = DEFAULT,
+    pooled_entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | None | DefaultValue = DEFAULT,
+) -> np.ndarray:
+    """
+    Get the expression level of each of the ``entries`` of the ``daf`` genes, pooled over the ``pooled_entries`` of the
+    ``pooled_axis`` (by default, all the metacells). See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_pooled_fraction_vector>`__
+    for details.
+    """
+    return _from_julia_array(
+        jl.MetacellsGraphs.get_pooled_fraction_vector(
+            daf,
+            **_given(
+                pooled_axis=pooled_axis,
+                pooled_entries=_to_julia_array(pooled_entries),
+                entries=_to_julia_array(entries),
+            ),
         )
     )
 

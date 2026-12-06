@@ -44,6 +44,7 @@ from .data_sources import FOLD_HOVER_FORMAT_FOR_GRAPHS
 from .data_sources import Entries
 from .data_sources import fill_gene_expression
 from .data_sources import fill_genes_expression_matrix
+from .data_sources import fill_pooled_fraction
 from .data_sources import function_default
 from .data_sources import get_differential_expression_report_of_UMIs
 from .data_sources import put_boolean_values
@@ -66,6 +67,8 @@ __all__ = [
     "ad_fill_is_lateral",
     "ad_fill_is_marker",
     "ad_fill_n_cells",
+    "ad_fill_pooled_UMIs",
+    "ad_fill_pooled_fraction",
     "ad_fill_total_UMIs",
     "ad_fill_type",
     "ad_fill_umap",
@@ -80,6 +83,8 @@ __all__ = [
     "ad_get_is_pertinent_marker_vector",
     "ad_get_marker_rank_vector",
     "ad_get_n_cells_vector",
+    "ad_get_pooled_UMIs_vector",
+    "ad_get_pooled_fraction_vector",
     "ad_get_top_marker_gene_indices",
     "ad_get_total_UMIs_vector",
     "ad_get_type_colors",
@@ -544,6 +549,122 @@ def ad_get_n_cells_vector(adata: AnnData, *, entries: Entries | None | DefaultVa
     ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_n_cells_vector`.
     """
     return np.asarray(adata.obs["grouped"])[_entry_indices(adata.obs_names, entries)]
+
+
+def ad_fill_pooled_UMIs(  # pylint: disable=invalid-name
+    sinks: VectorDataSinks,
+    adata: AnnData,
+    *,
+    pooled_entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | None | DefaultValue = DEFAULT,
+    title: str | None | DefaultValue = DEFAULT,
+    show_legend: bool | DefaultValue = DEFAULT,
+    log_base: LogBase | None | DefaultValue = DEFAULT,
+    hover_format: HoverFormat | None | DefaultValue = DEFAULT,
+) -> None:
+    """
+    Fill the ``sinks`` with the estimated UMIs of each of the gene ``entries`` of the ``adata``, pooled over the
+    ``pooled_entries`` of its metacells (by default, all of them), shown as a size, and name the entities after the
+    ``entries``. The default ``title`` is ``pooled UMIs``. This is the ``AnnData`` counterpart of
+    :py:func:`~metacellsgraphspy.data_sources.fill_pooled_UMIs`.
+    """
+    if isinstance(title, DefaultValue):
+        title = "pooled UMIs"
+    entries = _sinks_entries(sinks, entries)
+    put_size_values(
+        sinks,
+        ad_get_pooled_UMIs_vector(adata, pooled_entries=pooled_entries, entries=entries),
+        _entry_names(adata.var_names, entries),
+        title=title,
+        show_legend=show_legend,
+        log_base=log_base,
+        hover_format=hover_format,
+    )
+
+
+def ad_get_pooled_UMIs_vector(  # pylint: disable=invalid-name
+    adata: AnnData,
+    *,
+    pooled_entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | None | DefaultValue = DEFAULT,
+) -> np.ndarray:
+    """
+    Get the estimated UMIs of each of the gene ``entries`` of the ``adata``, pooled over the ``pooled_entries`` of its
+    metacells (by default, all of them). The UMIs of a gene in a metacell are estimated as its ``X`` times the
+    metacell's ``total_umis`` (of the ``obs``), as in :py:func:`ad_get_differential_expression_report`. This is the
+    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_pooled_UMIs_vector`.
+    """
+    total_umis = np.asarray(adata.obs["total_umis"], dtype="float64")
+    pooled_indices = _entry_indices(adata.obs_names, pooled_entries)
+    return _group_UMIs_per_gene(adata, total_umis, pooled_indices)[_entry_indices(adata.var_names, entries)]
+
+
+def ad_fill_pooled_fraction(
+    sinks: VectorDataSinks,
+    adata: AnnData,
+    *,
+    pooled_entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | None | DefaultValue = DEFAULT,
+    gene_fraction_regularization: float | DefaultValue = DEFAULT,
+    percent: bool | DefaultValue = DEFAULT,
+    title: str | None | DefaultValue = DEFAULT,
+    show_legend: bool | DefaultValue = DEFAULT,
+    log_base: LogBase | None | DefaultValue = DEFAULT,
+    hover_format: HoverFormat | None | DefaultValue = DEFAULT,
+) -> None:
+    """
+    Fill the ``sinks`` with the estimated expression level of each of the gene ``entries`` of the ``adata``, pooled
+    over the ``pooled_entries`` of its metacells (see :py:func:`ad_get_pooled_fraction_vector`), shown on a log scale of
+    the ``log_base`` (10 by default, or linear for ``None``), as percents if ``percent`` (by default), and name the
+    entities after the ``entries``. The default ``title`` is ``pooled percent`` (or ``pooled fraction``). This is the
+    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.fill_pooled_fraction`.
+    """
+    is_percent: bool = (
+        function_default(fill_pooled_fraction, "percent") if isinstance(percent, DefaultValue) else percent
+    )
+    shown_log_base: LogBase | None = (
+        function_default(fill_pooled_fraction, "log_base") if isinstance(log_base, DefaultValue) else log_base
+    )
+    if isinstance(title, DefaultValue):
+        title = "pooled percent" if is_percent else "pooled fraction"
+    if isinstance(hover_format, DefaultValue):
+        hover_format = (
+            EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS if is_percent else EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
+        )
+    entries = _sinks_entries(sinks, entries)
+    put_vector_data(
+        sinks,
+        ad_get_pooled_fraction_vector(adata, pooled_entries=pooled_entries, entries=entries),
+        title=title,
+        hover_format=_log_hover_format(hover_format, log_base=shown_log_base, percent=is_percent),
+    )
+    put_expression_level_configuration(
+        sinks,
+        gene_fraction_regularization=gene_fraction_regularization,
+        percent=is_percent,
+        title=title,
+        show_legend=show_legend,
+        log_base=shown_log_base,
+    )
+    put_vector_names_data(sinks, _entry_names(adata.var_names, entries))
+
+
+def ad_get_pooled_fraction_vector(
+    adata: AnnData,
+    *,
+    pooled_entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | None | DefaultValue = DEFAULT,
+) -> np.ndarray:
+    """
+    Get the estimated expression level of each of the gene ``entries`` of the ``adata``, pooled over the
+    ``pooled_entries`` of its metacells (by default, all of them): its estimated pooled UMIs (see
+    :py:func:`ad_get_pooled_UMIs_vector`) divided by the sum of the ``total_umis`` (of the ``obs``) of these metacells.
+    This is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_pooled_fraction_vector`.
+    """
+    total_umis = np.asarray(adata.obs["total_umis"], dtype="float64")
+    pooled_indices = _entry_indices(adata.obs_names, pooled_entries)
+    pooled_fractions = _group_UMIs_per_gene(adata, total_umis, pooled_indices) / total_umis[pooled_indices].sum()
+    return pooled_fractions.astype("float32")[_entry_indices(adata.var_names, entries)]
 
 
 def ad_fill_is_lateral(

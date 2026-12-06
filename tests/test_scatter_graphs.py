@@ -239,13 +239,30 @@ def test_differential_expression_graph() -> None:
 
 def test_put_differential_expression() -> None:
     """
-    A report got in Python can be put into a graph of its own and configured, as the graph function does.
+    A report got in Python can be put into a graph of its own, whose coordinates are filled, and configured, as the
+    graph function does.
     """
-    report = mg.get_differential_expression_report(_groups_daf(), x_entries=["M1", "M2"], y_entries=["M3", "M4"])
+    daf = _groups_daf()
+    report = mg.get_differential_expression_report(daf, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
     graph = sg.points_graph()
-    mg.put_differential_expression_values(graph, report, labels_count=1)
+    for sinks, entries in ((graph.x_axis_vector_fields(), ["M1", "M2"]), (graph.y_axis_vector_fields(), ["M3", "M4"])):
+        mg.fill_pooled_fraction(sinks, daf, pooled_entries=entries, entries=list(report["gene"]))
+    mg.put_differential_expression_values(graph, report, labels_count=1, band_fold=None)
     mg.put_differential_expression_configuration(graph.configuration, band_fold=None)
     assert _list(graph.data.points.entities.names) == ["D", "U", "S", "L"]
     assert graph.configuration.x_axis.title == "X percent"
+    assert graph.configuration.points.colors.title == "q < 0.05"
     assert graph.configuration.diagonal_bands.middle.offset is None
+    assert graph.fig is not None
+
+
+def test_differential_expression_default_sizes() -> None:
+    """
+    The default sizes of a differential expression graph are the UMIs of each gene, pooled over both groups.
+    """
+    daf = _groups_daf()
+    graph = mg.differential_expression_graph(daf, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
+    mg.add_differential_expression_default_sizes(graph, daf, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
+    assert _list(graph.data.points.sizes.vector) == [880, 880, 200, 450]
+    assert graph.configuration.points.sizes.title == "pooled UMIs"
     assert graph.fig is not None

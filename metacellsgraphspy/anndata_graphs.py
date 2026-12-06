@@ -6,6 +6,7 @@ These are the ``AnnData`` counterparts of some of the ``Daf`` graphs. They are i
 ``X`` holds the expression level of each gene in each metacell (typically a geometric mean, used as it is stored).
 """
 
+import numpy as np
 from anndata import AnnData  # type: ignore
 from somegraphspy import HeatmapGraph
 from somegraphspy import LogBase
@@ -13,10 +14,13 @@ from somegraphspy import PointsGraph
 from somegraphspy import heatmap_graph
 from somegraphspy import points_graph
 
+from .anndata_data_sources import _entry_indices
 from .anndata_data_sources import ad_fill_gene_expression
 from .anndata_data_sources import ad_fill_genes_fold_matrix
 from .anndata_data_sources import ad_fill_is_lateral
 from .anndata_data_sources import ad_fill_n_cells
+from .anndata_data_sources import ad_fill_pooled_fraction
+from .anndata_data_sources import ad_fill_pooled_UMIs
 from .anndata_data_sources import ad_fill_type
 from .anndata_data_sources import ad_get_differential_expression_report
 from .anndata_data_sources import ad_get_top_marker_gene_indices
@@ -28,10 +32,12 @@ from .data_sources import get_differential_expression_report
 from .heatmap_graphs import put_genes_heatmap_configuration
 from .julia_import import DEFAULT
 from .julia_import import DefaultValue
+from .scatter_graphs import differential_expression_graph
 from .scatter_graphs import put_differential_expression_configuration
 from .scatter_graphs import put_differential_expression_values
 
 __all__ = [
+    "ad_add_differential_expression_default_sizes",
     "ad_add_gene_gene_default_colors",
     "ad_add_gene_gene_default_sizes",
     "ad_add_genes_heatmap_default_columns_annotations",
@@ -116,6 +122,22 @@ def ad_add_gene_gene_default_sizes(graph: PointsGraph, adata: AnnData) -> None:
         ad_fill_n_cells(graph.points_sizes_vector_fields(), adata)
 
 
+def ad_add_differential_expression_default_sizes(
+    graph: PointsGraph, adata: AnnData, *, x_entries: Entries, y_entries: Entries
+) -> None:
+    """
+    Add the default sizes of the points (the genes) of an :py:func:`ad_differential_expression_graph` of the ``adata``:
+    the estimated UMIs of each gene, pooled over both groups of metacells (see
+    :py:func:`~metacellsgraphspy.anndata_data_sources.ad_fill_pooled_UMIs`). The ``x_entries`` and the ``y_entries``
+    must be the ones the graph was made for. This is the ``AnnData`` counterpart of
+    :py:func:`~metacellsgraphspy.scatter_graphs.add_differential_expression_default_sizes`.
+    """
+    pooled_entries = np.concatenate(
+        [_entry_indices(adata.obs_names, x_entries), _entry_indices(adata.obs_names, y_entries)]
+    )
+    ad_fill_pooled_UMIs(graph.points_sizes_vector_fields(), adata, pooled_entries=pooled_entries)
+
+
 def ad_differential_expression_graph(
     adata: AnnData,
     *,
@@ -160,16 +182,35 @@ def ad_differential_expression_graph(
         )
 
     graph = points_graph()
-    put_differential_expression_values(
-        graph,
-        report,
-        x_title=x_title,
-        y_title=y_title,
-        log_base=log_base,
-        percent=percent,
-        max_q_value=max_q_value,
-        labels_count=labels_count,
+    gene_names = list(report["gene"])
+    shown_titles = [
+        function_default(differential_expression_graph, name) if isinstance(title, DefaultValue) else title
+        for name, title in (("x_title", x_title), ("y_title", y_title))
+    ]
+    is_percent: bool = (
+        function_default(differential_expression_graph, "percent") if isinstance(percent, DefaultValue) else percent
     )
+    for title, entries in zip(shown_titles, (x_entries, y_entries)):
+        ad_fill_pooled_UMIs(
+            graph.points_entities(), adata, pooled_entries=entries, entries=gene_names, title=f"{title} UMIs"
+        )
+    for sinks, title, entries in zip(
+        (graph.x_axis_vector_fields(), graph.y_axis_vector_fields()), shown_titles, (x_entries, y_entries)
+    ):
+        ad_fill_pooled_fraction(
+            sinks,
+            adata,
+            pooled_entries=entries,
+            entries=gene_names,
+            gene_fraction_regularization=gene_fraction_regularization,
+            percent=is_percent,
+            log_base=log_base,
+            title=f"{title} percent" if is_percent else f"{title} fraction",
+        )
+    put_differential_expression_values(
+        graph, report, max_q_value=max_q_value, band_fold=band_fold, labels_count=labels_count
+    )
+    ad_fill_is_lateral(graph.points_entities(), adata)
     put_differential_expression_configuration(
         graph.configuration,
         x_title=x_title,

@@ -364,6 +364,18 @@ def _groups_adata() -> AnnData:
     )
 
 
+def test_ad_pooled_UMIs() -> None:  # pylint: disable=invalid-name
+    """
+    The estimated UMIs of each gene, pooled over some of the metacells (all of them by default).
+    """
+    adata = _groups_adata()
+    assert np.allclose(mg.ad_get_pooled_UMIs_vector(adata), [880, 880, 200, 450, 4], rtol=1e-5)
+    pooled = mg.ad_get_pooled_UMIs_vector(adata, pooled_entries=["M1"], entries=["L", "D"])
+    assert np.allclose(pooled, [25, 400], rtol=1e-5)
+    pooled_fractions = mg.ad_get_pooled_fraction_vector(adata, pooled_entries=["M1", "M2"])
+    assert np.allclose(pooled_fractions, [0.04, 0.004, 0.005, 0.0025, 0.0001], rtol=1e-5)
+
+
 def test_ad_differential_expression_report() -> None:
     """
     The report of the estimated UMIs is that of the exact UMIs, with a dense or a sparse ``X``.

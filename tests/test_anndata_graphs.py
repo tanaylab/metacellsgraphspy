@@ -206,3 +206,14 @@ def test_ad_differential_expression_graph() -> None:
 
     with pytest.raises(ValueError, match="none of the genes has 40 UMIs in the X and Y entries of the metacell"):
         mg.ad_differential_expression_graph(adata, x_entries=["M1", "M2"], y_entries=["M3", "M4"], genes=["F"])
+
+
+def test_ad_differential_expression_default_sizes() -> None:
+    """
+    The default sizes of the differential expression graph are the estimated UMIs of each gene, pooled over both groups.
+    """
+    adata = _groups_adata()
+    graph = mg.ad_differential_expression_graph(adata, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
+    mg.ad_add_differential_expression_default_sizes(graph, adata, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
+    assert np.allclose(_list(graph.data.points.sizes.vector), [880, 880, 200, 450], rtol=1e-5)
+    assert graph.configuration.points.sizes.title == "pooled UMIs"

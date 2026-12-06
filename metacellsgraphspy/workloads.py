@@ -20,6 +20,7 @@ from .anndata_data_sources import ad_fill_total_UMIs
 from .anndata_data_sources import ad_fill_umap
 from .anndata_data_sources import ad_get_is_pertinent_marker_vector
 from .anndata_data_sources import ad_get_top_marker_gene_indices
+from .anndata_graphs import ad_add_differential_expression_default_sizes
 from .anndata_graphs import ad_add_gene_gene_default_colors
 from .anndata_graphs import ad_add_gene_gene_default_sizes
 from .anndata_graphs import ad_add_genes_heatmap_default_columns_annotations
@@ -53,6 +54,7 @@ from .heatmap_graphs import add_genes_heatmap_default_columns_annotations
 from .heatmap_graphs import add_genes_heatmap_default_rows_annotations
 from .heatmap_graphs import genes_heatmap_graph
 from .julia_import import jl
+from .scatter_graphs import add_differential_expression_default_sizes
 from .scatter_graphs import add_gene_gene_default_colors
 from .scatter_graphs import add_gene_gene_default_sizes
 from .scatter_graphs import differential_expression_graph
@@ -91,6 +93,7 @@ def _run_daf_workload(directory: str) -> None:
         points = differential_expression_graph(
             daf, axis=axis, x_entries=[1], y_entries=[2], genes=get_is_pertinent_marker_vector(daf)
         )
+        add_differential_expression_default_sizes(points, daf, axis=axis, x_entries=[1], y_entries=[2])
         _ = points.fig
 
         for heatmap in (
@@ -171,6 +174,7 @@ def _run_anndata_workload(directory: str) -> None:
     points = ad_differential_expression_graph(
         adata, x_entries=["M1", "M2"], y_entries=["M3", "M4"], genes=ad_get_is_pertinent_marker_vector(adata)
     )
+    ad_add_differential_expression_default_sizes(points, adata, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
     _ = points.fig
 
     for heatmap in (

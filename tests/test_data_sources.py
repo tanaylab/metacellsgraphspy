@@ -451,6 +451,18 @@ def test_entry_masks() -> None:
     assert list(mg.get_axis_entries_vector(daf, axis="metacell", entries=is_t2 & is_in_environment)) == ["M2"]
 
 
+def test_pooled_UMIs() -> None:  # pylint: disable=invalid-name
+    """
+    The UMIs of each gene, pooled over some of the metacells (all of them by default).
+    """
+    daf = _test_daf()
+    daf.set_matrix(
+        "gene", "metacell", "UMIs", np.array([[100, 200, 900], [300, 400, 100], [5, 5, 5]], dtype="uint32", order="F")
+    )
+    assert list(mg.get_pooled_UMIs_vector(daf)) == [1200, 800, 15]
+    assert list(mg.get_pooled_UMIs_vector(daf, pooled_entries=["M1", "M3"], entries=["C", "A"])) == [10, 1000]
+
+
 def test_differential_expression_report() -> None:
     """
     The report comes back as a ``pandas`` frame, with a row per gene which has enough UMIs. The same report is computed
@@ -480,6 +492,8 @@ def test_differential_expression_report() -> None:
     assert list(report["x_UMIs"]) == [300, 700]
     assert list(report["y_UMIs"]) == [900, 100]
     assert list(report["is_lateral"]) == [False, True]
+    pooled_fractions = mg.get_pooled_fraction_vector(daf, pooled_entries=["M1", "M2"], entries=["A", "B"])
+    assert list(pooled_fractions) == list(report["x_fraction"])
 
     in_hand_report = mg.get_differential_expression_report_of_UMIs(
         gene_names=np.array(["A", "B", "C"], dtype=str),

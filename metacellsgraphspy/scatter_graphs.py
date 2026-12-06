@@ -19,6 +19,7 @@ from .julia_import import _to_julia_frame
 from .julia_import import jl
 
 __all__ = [
+    "add_differential_expression_default_sizes",
     "add_gene_gene_default_colors",
     "add_gene_gene_default_sizes",
     "differential_expression_graph",
@@ -92,6 +93,29 @@ def add_gene_gene_default_sizes(graph: PointsGraph, daf: DafReader, *, axis: str
     jl.MetacellsGraphs.add_gene_gene_default_sizes_b(_to_julia(graph), daf, **_given(axis=axis))
 
 
+def add_differential_expression_default_sizes(
+    graph: PointsGraph,
+    daf: DafReader,
+    *,
+    axis: str | DefaultValue = DEFAULT,
+    x_entries: Entries,
+    y_entries: Entries,
+) -> None:
+    """
+    Add the default sizes of the points (the genes) of a :py:func:`differential_expression_graph` of the ``daf``: the
+    UMIs of each gene, pooled over both groups of entries of the ``axis`` (by default, the metacells). See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_differential_expression_default_sizes!>`__
+    for details.
+    """
+    jl.MetacellsGraphs.add_differential_expression_default_sizes_b(
+        _to_julia(graph),
+        daf,
+        x_entries=_to_julia_array(x_entries),
+        y_entries=_to_julia_array(y_entries),
+        **_given(axis=axis),
+    )
+
+
 def differential_expression_graph(
     daf: DafReader,
     *,
@@ -147,32 +171,24 @@ def put_differential_expression_values(
     graph: PointsGraph,
     report: pd.DataFrame,
     *,
-    x_title: str | DefaultValue = DEFAULT,
-    y_title: str | DefaultValue = DEFAULT,
-    log_base: LogBase | DefaultValue = DEFAULT,
-    percent: bool | DefaultValue = DEFAULT,
     max_q_value: float | DefaultValue = DEFAULT,
+    band_fold: float | None | DefaultValue = DEFAULT,
     labels_count: int | DefaultValue = DEFAULT,
 ) -> None:
     """
-    Put a differential expression ``report`` (see
+    Put the comparison of the two groups of a differential expression ``report`` (see
     :py:func:`~metacellsgraphspy.data_sources.get_differential_expression_report`) into the ``graph``, a point per
-    gene, colored by its significance, with labels on the significant genes with the highest and the lowest folds. See
-    the Julia
+    gene: its color by its significance (its q value, and its fold against the ``band_fold``), labels on the
+    significant genes with the highest and the lowest folds, and the fold and q value of each gene in its hover. The
+    coordinates (see :py:func:`~metacellsgraphspy.data_sources.fill_pooled_fraction`) and the rest of the hovers come
+    from other data sources. See the Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_differential_expression_values!>`__
     for details.
     """
     jl.MetacellsGraphs.put_differential_expression_values_b(
         _to_julia(graph),
         _to_julia_frame(report),
-        **_given(
-            x_title=x_title,
-            y_title=y_title,
-            log_base=_to_julia(log_base),
-            percent=percent,
-            max_q_value=max_q_value,
-            labels_count=labels_count,
-        ),
+        **_given(max_q_value=max_q_value, band_fold=band_fold, labels_count=labels_count),
     )
 
 
