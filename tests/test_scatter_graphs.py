@@ -117,6 +117,7 @@ def test_gene_gene_graph_of_blocks() -> None:
 def test_gene_gene_defaults() -> None:
     """
     The default colors and sizes of the points are added when the repository has their data, on the given axis.
+    Without the numbers of cells, the points get the fixed size of their axis.
     """
     daf = _test_daf()
     graph = mg.gene_gene_graph(daf, x_gene="A", y_gene="B")
@@ -124,6 +125,7 @@ def test_gene_gene_defaults() -> None:
     mg.add_gene_gene_default_sizes(graph, daf)
     assert graph.data.points.colors.vector is None
     assert graph.data.points.sizes.vector is None
+    assert graph.configuration.points.sizes.fixed == mg.METACELL_POINT_SIZE_FOR_GRAPHS
 
     daf.add_axis("type", ["X", "Y"])
     daf.set_vector("metacell", "type", np.array(["X", "Y", "X"]))
@@ -148,6 +150,11 @@ def test_umap_graph() -> None:
 
     graph = mg.umap_graph(_test_daf(), axis="block", entries=[2])
     assert _list(graph.data.x.vector) == [1.5]
+
+    daf = _test_daf()
+    graph = mg.umap_graph(daf, axis="block")
+    mg.add_umap_default_sizes(graph, daf, axis="block")
+    assert graph.configuration.points.sizes.fixed == mg.BLOCK_POINT_SIZE_FOR_GRAPHS
 
 
 def test_gene_base_delta_correlations_graph() -> None:
@@ -256,13 +263,20 @@ def test_put_differential_expression() -> None:
     assert graph.fig is not None
 
 
-def test_differential_expression_default_sizes() -> None:
+def test_differential_expression_sizes() -> None:
     """
-    The default sizes of a differential expression graph are the UMIs of each gene, pooled over both groups.
+    The default sizes of a differential expression graph are the fixed size of genes. The genes may be sized by their
+    UMIs, pooled over both groups, instead.
     """
     daf = _groups_daf()
     graph = mg.differential_expression_graph(daf, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
-    mg.add_differential_expression_default_sizes(graph, daf, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
+    mg.add_differential_expression_default_sizes(graph)
+    assert graph.data.points.sizes.vector is None
+    assert graph.configuration.points.sizes.fixed == mg.GENE_POINT_SIZE_FOR_GRAPHS
+    assert graph.fig is not None
+
+    graph = mg.differential_expression_graph(daf, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
+    mg.fill_pooled_UMIs(graph.points_sizes_vector_fields(), daf, pooled_entries=["M1", "M2", "M3", "M4"])
     assert _list(graph.data.points.sizes.vector) == [880, 880, 200, 450]
     assert graph.configuration.points.sizes.title == "pooled UMIs"
     assert graph.fig is not None

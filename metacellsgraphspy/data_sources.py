@@ -52,6 +52,7 @@ from .julia_import import _to_julia_frame
 from .julia_import import jl
 
 __all__ = [
+    "BLOCK_POINT_SIZE_FOR_GRAPHS",
     "CORRELATION_HOVER_FORMAT_FOR_GRAPHS",
     "EMPTY_CATEGORY_COLOR",
     "EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS",
@@ -59,9 +60,11 @@ __all__ = [
     "Entries",
     "FOLD_HOVER_FORMAT_FOR_GRAPHS",
     "GENE_FRACTION_REGULARIZATION_FOR_GRAPHS",
+    "GENE_POINT_SIZE_FOR_GRAPHS",
     "MAXIMUM_GENE_FRACTION_FOR_GRAPHS",
     "MAX_FOLD_FOR_GRAPHS",
     "MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS",
+    "METACELL_POINT_SIZE_FOR_GRAPHS",
     "MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS",
     "SIZE_HOVER_FORMAT_FOR_GRAPHS",
     "TOP_MARKERS_COUNT_FOR_GRAPHS",
@@ -216,6 +219,24 @@ TOP_MARKERS_COUNT_FOR_GRAPHS: int = int(jl.MetacellsGraphs.TOP_MARKERS_COUNT_FOR
 #: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS>`__
 #: for details.
 MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS: int = int(jl.MetacellsGraphs.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS)
+
+#: The default size (in pixels) of the points of a graph with a point per gene, when it isn't sized by data. See the
+#: Julia
+#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.GENE_POINT_SIZE_FOR_GRAPHS>`__
+#: for details.
+GENE_POINT_SIZE_FOR_GRAPHS: int = int(jl.MetacellsGraphs.GENE_POINT_SIZE_FOR_GRAPHS)
+
+#: The default size (in pixels) of the points of a graph with a point per metacell, when it isn't sized by data. See
+#: the Julia
+#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.METACELL_POINT_SIZE_FOR_GRAPHS>`__
+#: for details.
+METACELL_POINT_SIZE_FOR_GRAPHS: int = int(jl.MetacellsGraphs.METACELL_POINT_SIZE_FOR_GRAPHS)
+
+#: The default size (in pixels) of the points of a graph with a point per block, when it isn't sized by data. See the
+#: Julia
+#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.BLOCK_POINT_SIZE_FOR_GRAPHS>`__
+#: for details.
+BLOCK_POINT_SIZE_FOR_GRAPHS: int = int(jl.MetacellsGraphs.BLOCK_POINT_SIZE_FOR_GRAPHS)
 
 #: The ``hover_format`` of a size (a count): a whole number. See the Julia
 #: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.SIZE_HOVER_FORMAT_FOR_GRAPHS>`__

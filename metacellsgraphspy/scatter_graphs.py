@@ -22,6 +22,7 @@ __all__ = [
     "add_differential_expression_default_sizes",
     "add_gene_gene_default_colors",
     "add_gene_gene_default_sizes",
+    "add_umap_default_sizes",
     "differential_expression_graph",
     "gene_base_delta_correlations_graph",
     "gene_gene_graph",
@@ -86,34 +87,33 @@ def add_gene_gene_default_colors(graph: PointsGraph, daf: DafReader, *, axis: st
 def add_gene_gene_default_sizes(graph: PointsGraph, daf: DafReader, *, axis: str | DefaultValue = DEFAULT) -> None:
     """
     Add the default sizes of the points (the entries of the ``axis``, by default the metacells) of a
-    :py:func:`gene_gene_graph` of the ``daf``, if the ``daf`` has their data. See the Julia
+    :py:func:`gene_gene_graph` of the ``daf``: their numbers of cells, or, without them, the fixed size of the entries
+    of the ``axis``. See the Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_gene_gene_default_sizes!>`__
     for details.
     """
     jl.MetacellsGraphs.add_gene_gene_default_sizes_b(_to_julia(graph), daf, **_given(axis=axis))
 
 
-def add_differential_expression_default_sizes(
-    graph: PointsGraph,
-    daf: DafReader,
-    *,
-    axis: str | DefaultValue = DEFAULT,
-    x_entries: Entries,
-    y_entries: Entries,
-) -> None:
+def add_umap_default_sizes(graph: PointsGraph, daf: DafReader, *, axis: str | DefaultValue = DEFAULT) -> None:
     """
-    Add the default sizes of the points (the genes) of a :py:func:`differential_expression_graph` of the ``daf``: the
-    UMIs of each gene, pooled over both groups of entries of the ``axis`` (by default, the metacells). See the Julia
+    Add the default sizes of the points (the entries of the ``axis``, by default the metacells) of a
+    :py:func:`umap_graph` of the ``daf``: their numbers of cells, or, without them, the fixed size of the entries of
+    the ``axis``. See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_umap_default_sizes!>`__
+    for details.
+    """
+    jl.MetacellsGraphs.add_umap_default_sizes_b(_to_julia(graph), daf, **_given(axis=axis))
+
+
+def add_differential_expression_default_sizes(graph: PointsGraph) -> None:
+    """
+    Add the default sizes of the points (the genes) of a :py:func:`differential_expression_graph`: the fixed size of
+    genes (:py:obj:`~metacellsgraphspy.data_sources.GENE_POINT_SIZE_FOR_GRAPHS`). See the Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_differential_expression_default_sizes!>`__
     for details.
     """
-    jl.MetacellsGraphs.add_differential_expression_default_sizes_b(
-        _to_julia(graph),
-        daf,
-        x_entries=_to_julia_array(x_entries),
-        y_entries=_to_julia_array(y_entries),
-        **_given(axis=axis),
-    )
+    jl.MetacellsGraphs.add_differential_expression_default_sizes_b(_to_julia(graph))
 
 
 def differential_expression_graph(

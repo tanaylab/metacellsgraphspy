@@ -117,7 +117,8 @@ def test_ad_gene_gene_graph_by_type(tmp_path: Path) -> None:
 
 def test_ad_gene_gene_defaults(tmp_path: Path) -> None:
     """
-    The default colors and sizes of the points are added when the ``AnnData`` has their columns.
+    The default colors and sizes of the points are added when the ``AnnData`` has their columns. Without the numbers of
+    cells, the points get the fixed size of metacells.
     """
     type_colors_csv = tmp_path / "type_colors.csv"
     type_colors_csv.write_text("type,color\nT1,#ff0000\nT2,#00ff00\n")
@@ -127,8 +128,10 @@ def test_ad_gene_gene_defaults(tmp_path: Path) -> None:
     mg.ad_add_gene_gene_default_sizes(graph, adata)
     assert graph.data.points.colors.vector is None
     assert graph.data.points.sizes.vector is None
+    assert graph.configuration.points.sizes.fixed == mg.METACELL_POINT_SIZE_FOR_GRAPHS
 
     adata.obs["grouped"] = [10, 20, 30]
+    graph = mg.ad_gene_gene_graph(adata, x_gene="A", y_gene="B")
     mg.ad_add_gene_gene_default_colors(graph, adata, type_property="cell_type", type_colors_csv=str(type_colors_csv))
     mg.ad_add_gene_gene_default_sizes(graph, adata)
     assert _list(graph.data.points.colors.vector) == ["T1", "", "T2"]
@@ -208,12 +211,12 @@ def test_ad_differential_expression_graph() -> None:
         mg.ad_differential_expression_graph(adata, x_entries=["M1", "M2"], y_entries=["M3", "M4"], genes=["F"])
 
 
-def test_ad_differential_expression_default_sizes() -> None:
+def test_ad_differential_expression_pooled_umis() -> None:
     """
-    The default sizes of the differential expression graph are the estimated UMIs of each gene, pooled over both groups.
+    The genes of the differential expression graph may be sized by their estimated UMIs, pooled over both groups.
     """
     adata = _groups_adata()
     graph = mg.ad_differential_expression_graph(adata, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
-    mg.ad_add_differential_expression_default_sizes(graph, adata, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
+    mg.ad_fill_pooled_UMIs(graph.points_sizes_vector_fields(), adata, pooled_entries=["M1", "M2", "M3", "M4"])
     assert np.allclose(_list(graph.data.points.sizes.vector), [880, 880, 200, 450], rtol=1e-5)
     assert graph.configuration.points.sizes.title == "pooled UMIs"

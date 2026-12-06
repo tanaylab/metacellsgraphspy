@@ -6,7 +6,6 @@ These are the ``AnnData`` counterparts of some of the ``Daf`` graphs. They are i
 ``X`` holds the expression level of each gene in each metacell (typically a geometric mean, used as it is stored).
 """
 
-import numpy as np
 from anndata import AnnData  # type: ignore
 from somegraphspy import HeatmapGraph
 from somegraphspy import LogBase
@@ -14,7 +13,6 @@ from somegraphspy import PointsGraph
 from somegraphspy import heatmap_graph
 from somegraphspy import points_graph
 
-from .anndata_data_sources import _entry_indices
 from .anndata_data_sources import ad_fill_gene_expression
 from .anndata_data_sources import ad_fill_genes_fold_matrix
 from .anndata_data_sources import ad_fill_is_lateral
@@ -25,10 +23,12 @@ from .anndata_data_sources import ad_fill_type
 from .anndata_data_sources import ad_get_differential_expression_report
 from .anndata_data_sources import ad_get_top_marker_gene_indices
 from .data_sources import MAXIMUM_GENE_FRACTION_FOR_GRAPHS
+from .data_sources import METACELL_POINT_SIZE_FOR_GRAPHS
 from .data_sources import TOP_MARKERS_COUNT_FOR_GRAPHS
 from .data_sources import Entries
 from .data_sources import function_default
 from .data_sources import get_differential_expression_report
+from .data_sources import put_fixed_size_configuration
 from .heatmap_graphs import put_genes_heatmap_configuration
 from .julia_import import DEFAULT
 from .julia_import import DefaultValue
@@ -37,7 +37,6 @@ from .scatter_graphs import put_differential_expression_configuration
 from .scatter_graphs import put_differential_expression_values
 
 __all__ = [
-    "ad_add_differential_expression_default_sizes",
     "ad_add_gene_gene_default_colors",
     "ad_add_gene_gene_default_sizes",
     "ad_add_genes_heatmap_default_columns_annotations",
@@ -115,27 +114,14 @@ def ad_add_gene_gene_default_colors(
 def ad_add_gene_gene_default_sizes(graph: PointsGraph, adata: AnnData) -> None:
     """
     Add the default sizes of the points (the metacells) of an :py:func:`ad_gene_gene_graph` of the ``adata``: the number
-    of cells of each metacell, if the ``obs`` has a ``grouped`` column. This is the ``AnnData`` counterpart of
+    of cells of each metacell, if the ``obs`` has a ``grouped`` column, and otherwise the fixed size of metacells
+    (:py:obj:`~metacellsgraphspy.data_sources.METACELL_POINT_SIZE_FOR_GRAPHS`). This is the ``AnnData`` counterpart of
     :py:func:`~metacellsgraphspy.scatter_graphs.add_gene_gene_default_sizes`.
     """
     if "grouped" in adata.obs:
         ad_fill_n_cells(graph.points_sizes_vector_fields(), adata)
-
-
-def ad_add_differential_expression_default_sizes(
-    graph: PointsGraph, adata: AnnData, *, x_entries: Entries, y_entries: Entries
-) -> None:
-    """
-    Add the default sizes of the points (the genes) of an :py:func:`ad_differential_expression_graph` of the ``adata``:
-    the estimated UMIs of each gene, pooled over both groups of metacells (see
-    :py:func:`~metacellsgraphspy.anndata_data_sources.ad_fill_pooled_UMIs`). The ``x_entries`` and the ``y_entries``
-    must be the ones the graph was made for. This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.scatter_graphs.add_differential_expression_default_sizes`.
-    """
-    pooled_entries = np.concatenate(
-        [_entry_indices(adata.obs_names, x_entries), _entry_indices(adata.obs_names, y_entries)]
-    )
-    ad_fill_pooled_UMIs(graph.points_sizes_vector_fields(), adata, pooled_entries=pooled_entries)
+    else:
+        put_fixed_size_configuration(graph.points_sizes_vector_fields(), size=METACELL_POINT_SIZE_FOR_GRAPHS)
 
 
 def ad_differential_expression_graph(

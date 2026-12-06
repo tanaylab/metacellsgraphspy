@@ -16,11 +16,11 @@ from anndata import AnnData  # type: ignore
 from .anndata_data_sources import ad_fill_gene_expression
 from .anndata_data_sources import ad_fill_is_excluded
 from .anndata_data_sources import ad_fill_is_marker
+from .anndata_data_sources import ad_fill_pooled_UMIs
 from .anndata_data_sources import ad_fill_total_UMIs
 from .anndata_data_sources import ad_fill_umap
 from .anndata_data_sources import ad_get_is_pertinent_marker_vector
 from .anndata_data_sources import ad_get_top_marker_gene_indices
-from .anndata_graphs import ad_add_differential_expression_default_sizes
 from .anndata_graphs import ad_add_gene_gene_default_colors
 from .anndata_graphs import ad_add_gene_gene_default_sizes
 from .anndata_graphs import ad_add_genes_heatmap_default_columns_annotations
@@ -38,6 +38,7 @@ from .data_sources import fill_mean_cells_per_metacell
 from .data_sources import fill_mean_total_UMIs_per_cell
 from .data_sources import fill_mean_total_UMIs_per_metacell
 from .data_sources import fill_n_metacells
+from .data_sources import fill_pooled_UMIs
 from .data_sources import fill_total_UMIs
 from .data_sources import fill_umap
 from .data_sources import get_differential_expression_report
@@ -93,7 +94,10 @@ def _run_daf_workload(directory: str) -> None:
         points = differential_expression_graph(
             daf, axis=axis, x_entries=[1], y_entries=[2], genes=get_is_pertinent_marker_vector(daf)
         )
-        add_differential_expression_default_sizes(points, daf, axis=axis, x_entries=[1], y_entries=[2])
+        add_differential_expression_default_sizes(points)
+        _ = points.fig
+        points = differential_expression_graph(daf, axis=axis, x_entries=[1], y_entries=[2])
+        fill_pooled_UMIs(points.points_sizes_vector_fields(), daf, pooled_axis=axis, pooled_entries=[1, 2])
         _ = points.fig
 
         for heatmap in (
@@ -174,7 +178,9 @@ def _run_anndata_workload(directory: str) -> None:
     points = ad_differential_expression_graph(
         adata, x_entries=["M1", "M2"], y_entries=["M3", "M4"], genes=ad_get_is_pertinent_marker_vector(adata)
     )
-    ad_add_differential_expression_default_sizes(points, adata, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
+    _ = points.fig
+    points = ad_differential_expression_graph(adata, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
+    ad_fill_pooled_UMIs(points.points_sizes_vector_fields(), adata, pooled_entries=["M1", "M2", "M3", "M4"])
     _ = points.fig
 
     for heatmap in (
