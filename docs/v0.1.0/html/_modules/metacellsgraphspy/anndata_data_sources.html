@@ -114,6 +114,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">FOLD_HOVER_FORMAT_FOR_GRAPHS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">MINIMAL_FOLD_FOR_GRAPHS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">SIGNIFICANT_FOLD_FOR_GRAPHS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">Entries</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">fill_gene_expression</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">fill_genes_expression_matrix</span>
@@ -130,6 +132,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.julia_import</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.julia_import</span><span class="w"> </span><span class="kn">import</span> <span class="n">DefaultValue</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.julia_import</span><span class="w"> </span><span class="kn">import</span> <span class="n">_from_julia_array</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.julia_import</span><span class="w"> </span><span class="kn">import</span> <span class="n">_to_julia_array</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.julia_import</span><span class="w"> </span><span class="kn">import</span> <span class="n">jl</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
@@ -323,15 +326,18 @@
     <span class="n">genes</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">max_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">significant_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">minimal_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">show_legend</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">hover_format</span><span class="p">:</span> <span class="n">HoverFormat</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Fill the ``sinks`` with the fold of the expression of each of the ``genes`` (the rows) from its median, in each of</span>
-<span class="sd">    the ``entries`` (the columns) of the ``adata``, shown as a fold, and name the rows and the columns. As there, the</span>
-<span class="sd">    values are the ratios the folds stand for (2 to the power of the fold), and the hovers add each fold. The default</span>
-<span class="sd">    ``title`` is ``fold from median``. The default ``hover_format`` is</span>
+<span class="sd">    the ``entries`` (the columns) of the ``adata``, pruned by the ``significant_fold`` and the ``minimal_fold`` (see</span>
+<span class="sd">    :py:func:`ad_get_genes_fold_matrix`), shown as a fold, and name the rows and the columns. As there, the values are</span>
+<span class="sd">    the ratios the folds stand for (2 to the power of the fold), and the hovers add each fold. The default ``title`` is</span>
+<span class="sd">    ``fold from median``. The default ``hover_format`` is</span>
 <span class="sd">    :py:obj:`~metacellsgraphspy.data_sources.FOLD_HOVER_FORMAT_FOR_GRAPHS`. This is the ``AnnData`` counterpart of</span>
 <span class="sd">    :py:func:`~metacellsgraphspy.data_sources.fill_genes_fold_matrix`.</span>
 <span class="sd">    """</span>
@@ -342,7 +348,15 @@
     <span class="n">genes</span><span class="p">,</span> <span class="n">entries</span> <span class="o">=</span> <span class="n">_sinks_matrix_entries</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">genes</span><span class="p">,</span> <span class="n">entries</span><span class="p">)</span>
     <span class="n">put_matrix_data</span><span class="p">(</span>
         <span class="n">sinks</span><span class="p">,</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">exp2</span><span class="p">(</span><span class="n">ad_get_genes_fold_matrix</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">genes</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">)),</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">exp2</span><span class="p">(</span>
+            <span class="n">ad_get_genes_fold_matrix</span><span class="p">(</span>
+                <span class="n">adata</span><span class="p">,</span>
+                <span class="n">genes</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span>
+                <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">,</span>
+                <span class="n">significant_fold</span><span class="o">=</span><span class="n">significant_fold</span><span class="p">,</span>
+                <span class="n">minimal_fold</span><span class="o">=</span><span class="n">minimal_fold</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">),</span>
         <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span>
         <span class="n">hover_format</span><span class="o">=</span><span class="n">_log_hover_format</span><span class="p">(</span><span class="n">hover_format</span><span class="p">,</span> <span class="n">log_base</span><span class="o">=</span><span class="n">LogBase</span><span class="o">.</span><span class="n">Log2Base</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
     <span class="p">)</span>
@@ -358,17 +372,36 @@
     <span class="o">*</span><span class="p">,</span>
     <span class="n">genes</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">significant_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">minimal_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Get the fold of the expression of each of the ``genes`` (the rows) from its median across the ``entries`` (the</span>
 <span class="sd">    columns) of the ``adata``. This is the log base 2 of the expression level (see</span>
 <span class="sd">    :py:func:`ad_get_genes_expression_matrix`), regularized as ``Metacells`` does</span>
-<span class="sd">    (``GENE_FRACTION_REGULARIZATION_FOR_METACELLS``), minus its median. This is the ``AnnData`` counterpart of</span>
+<span class="sd">    (``GENE_FRACTION_REGULARIZATION_FOR_METACELLS``), minus its median. Unless the ``significant_fold`` is ``None``, the</span>
+<span class="sd">    folds are pruned gene by gene, as there. This is the ``AnnData`` counterpart of</span>
 <span class="sd">    :py:func:`~metacellsgraphspy.data_sources.get_genes_fold_matrix`.</span>
 <span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">significant_fold</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
+        <span class="n">significant_fold</span> <span class="o">=</span> <span class="n">SIGNIFICANT_FOLD_FOR_GRAPHS</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">minimal_fold</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
+        <span class="n">minimal_fold</span> <span class="o">=</span> <span class="n">MINIMAL_FOLD_FOR_GRAPHS</span>
     <span class="n">regularization</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">Metacells</span><span class="o">.</span><span class="n">GENE_FRACTION_REGULARIZATION_FOR_METACELLS</span><span class="p">)</span>
     <span class="n">log_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">ad_get_genes_expression_matrix</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">genes</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">)</span> <span class="o">+</span> <span class="n">regularization</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">log_matrix</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">log_matrix</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+    <span class="n">fold_matrix</span> <span class="o">=</span> <span class="n">log_matrix</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">log_matrix</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">significant_fold</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">fold_matrix</span>
+
+    <span class="c1"># ``Significant`` prunes each column, so the genes are the columns of its input.</span>
+    <span class="n">significant_fold_per_entry_per_gene</span> <span class="o">=</span> <span class="n">jl</span><span class="o">.</span><span class="n">DataAxesFormats</span><span class="o">.</span><span class="n">Registry</span><span class="o">.</span><span class="n">compute_eltwise</span><span class="p">(</span>
+        <span class="n">jl</span><span class="o">.</span><span class="n">DataAxesFormats</span><span class="o">.</span><span class="n">Significant</span><span class="p">(</span><span class="n">high</span><span class="o">=</span><span class="n">significant_fold</span><span class="p">,</span> <span class="n">low</span><span class="o">=</span><span class="n">minimal_fold</span><span class="p">),</span>
+        <span class="n">_to_julia_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asfortranarray</span><span class="p">(</span><span class="n">fold_matrix</span><span class="o">.</span><span class="n">T</span><span class="p">)),</span>
+    <span class="p">)</span>
+    <span class="n">pruned_matrix</span> <span class="o">=</span> <span class="n">_from_julia_array</span><span class="p">(</span><span class="n">significant_fold_per_entry_per_gene</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pruned_matrix</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+        <span class="n">pruned_matrix</span> <span class="o">=</span> <span class="n">pruned_matrix</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">pruned_matrix</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span><span class="p">)</span><span class="o">.</span><span class="n">T</span></div>
 
 
 
@@ -434,13 +467,13 @@
 
 <span class="sd">    Most metacells ``AnnData`` don't have this column. If it is missing, this computes it the way ``Metacells`` does:</span>
 <span class="sd">    the markers (the ``marker_gene`` of the ``var``) are ranked by the absolute fold of their expression from its median</span>
-<span class="sd">    (see :py:func:`ad_get_genes_fold_matrix`), using ``Metacells``' ``rank_variables``. Unlike other gets, this then</span>
-<span class="sd">    stores the result in the ``var`` of the ``adata``, so it is computed only once.</span>
+<span class="sd">    (see :py:func:`ad_get_genes_fold_matrix`), not pruned, using ``Metacells``' ``rank_variables``. Unlike other gets,</span>
+<span class="sd">    this then stores the result in the ``var`` of the ``adata``, so it is computed only once.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="s2">"marker_rank"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">:</span>
         <span class="n">is_marker_per_gene</span> <span class="o">=</span> <span class="n">_var_flag_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s2">"marker_gene"</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
         <span class="n">abs_fold_per_marker_per_metacell</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asfortranarray</span><span class="p">(</span>
-            <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ad_get_genes_fold_matrix</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">genes</span><span class="o">=</span><span class="n">is_marker_per_gene</span><span class="p">)),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ad_get_genes_fold_matrix</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">genes</span><span class="o">=</span><span class="n">is_marker_per_gene</span><span class="p">,</span> <span class="n">significant_fold</span><span class="o">=</span><span class="kc">None</span><span class="p">)),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span>
         <span class="p">)</span>
         <span class="n">marker_rank_per_gene</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">n_vars</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">iinfo</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint32</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"uint32"</span><span class="p">)</span>
         <span class="n">marker_rank_per_gene</span><span class="p">[</span><span class="n">is_marker_per_gene</span><span class="p">]</span> <span class="o">=</span> <span class="n">_from_julia_array</span><span class="p">(</span>

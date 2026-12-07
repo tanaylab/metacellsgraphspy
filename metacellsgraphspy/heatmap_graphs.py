@@ -32,12 +32,16 @@ def genes_heatmap_graph(
     rows_axis_title: str | None | DefaultValue = DEFAULT,
     columns_axis_title: str | None | DefaultValue = DEFAULT,
     max_fold: float | DefaultValue = DEFAULT,
+    significant_fold: float | None | DefaultValue = DEFAULT,
+    minimal_fold: float | DefaultValue = DEFAULT,
 ) -> HeatmapGraph:
     """
     The expression of the ``genes`` (by default, the
     :py:obj:`~metacellsgraphspy.data_sources.TOP_MARKERS_COUNT_FOR_GRAPHS` strongest markers) in each of the
     ``entries`` of the ``axis`` (by default, the metacells), as the fold factor of the gene from its median across the
-    entries. See the Julia
+    entries. Unless the ``significant_fold`` is ``None``, the folds are pruned (see
+    :py:func:`~metacellsgraphspy.data_sources.get_genes_fold_matrix`), and the genes with no significant fold are
+    hidden. See the Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.genes_heatmap_graph>`__
     for details.
     """
@@ -51,6 +55,8 @@ def genes_heatmap_graph(
                 rows_axis_title=rows_axis_title,
                 columns_axis_title=columns_axis_title,
                 max_fold=max_fold,
+                significant_fold=significant_fold,
+                minimal_fold=minimal_fold,
             ),
         )
     )

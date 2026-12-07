@@ -230,9 +230,27 @@
 </li>
 
 <li class="toctree-l3">
+<a class="reference internal" href="#metacellsgraphspy.data_sources.MINIMAL_FOLD_FOR_GRAPHS">
+<code class="docutils literal notranslate">
+<span class="pre">MINIMAL_FOLD_FOR_GRAPHS
+</span>
+</code>
+</a>
+</li>
+
+<li class="toctree-l3">
 <a class="reference internal" href="#metacellsgraphspy.data_sources.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS">
 <code class="docutils literal notranslate">
 <span class="pre">MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS
+</span>
+</code>
+</a>
+</li>
+
+<li class="toctree-l3">
+<a class="reference internal" href="#metacellsgraphspy.data_sources.SIGNIFICANT_FOLD_FOR_GRAPHS">
+<code class="docutils literal notranslate">
+<span class="pre">SIGNIFICANT_FOLD_FOR_GRAPHS
 </span>
 </code>
 </a>
@@ -9392,6 +9410,57 @@ for details.
 
 <dl class="py data">
 
+<dt class="sig sig-object py" id="metacellsgraphspy.data_sources.MINIMAL_FOLD_FOR_GRAPHS">
+
+<span class="sig-prename descclassname">
+<span class="pre">metacellsgraphspy.data_sources.
+</span>
+</span>
+<span class="sig-name descname">
+<span class="pre">MINIMAL_FOLD_FOR_GRAPHS
+</span>
+</span>
+<span class="property">
+<span class="p">
+<span class="pre">:
+</span>
+</span>
+<span class="w"> 
+</span>
+<span class="pre">float
+</span>
+</span>
+<span class="property">
+<span class="w"> 
+</span>
+<span class="p">
+<span class="pre">=
+</span>
+</span>
+<span class="w"> 
+</span>
+<span class="pre">0.1
+</span>
+</span>
+<a class="headerlink" href="#metacellsgraphspy.data_sources.MINIMAL_FOLD_FOR_GRAPHS" title="Link to this definition">
+</a>
+</dt>
+
+<dd>
+<p>The log-base-2 fold factors of a gene with a significant fold whose absolute value is below this are shown as 0. See
+the Julia
+
+<a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MINIMAL_FOLD_FOR_GRAPHS">documentation
+</a>
+for details.
+</p>
+
+</dd>
+</dl>
+
+
+<dl class="py data">
+
 <dt class="sig sig-object py" id="metacellsgraphspy.data_sources.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS">
 
 <span class="sig-prename descclassname">
@@ -9432,6 +9501,57 @@ for details.
 <p>The number of the genes most correlated with a gene which are offered to pick from. See the Julia
 
 <a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS">documentation
+</a>
+for details.
+</p>
+
+</dd>
+</dl>
+
+
+<dl class="py data">
+
+<dt class="sig sig-object py" id="metacellsgraphspy.data_sources.SIGNIFICANT_FOLD_FOR_GRAPHS">
+
+<span class="sig-prename descclassname">
+<span class="pre">metacellsgraphspy.data_sources.
+</span>
+</span>
+<span class="sig-name descname">
+<span class="pre">SIGNIFICANT_FOLD_FOR_GRAPHS
+</span>
+</span>
+<span class="property">
+<span class="p">
+<span class="pre">:
+</span>
+</span>
+<span class="w"> 
+</span>
+<span class="pre">float
+</span>
+</span>
+<span class="property">
+<span class="w"> 
+</span>
+<span class="p">
+<span class="pre">=
+</span>
+</span>
+<span class="w"> 
+</span>
+<span class="pre">1.0
+</span>
+</span>
+<a class="headerlink" href="#metacellsgraphspy.data_sources.SIGNIFICANT_FOLD_FOR_GRAPHS" title="Link to this definition">
+</a>
+</dt>
+
+<dd>
+<p>A gene’s log-base-2 fold factor is significant if its absolute value is at least this. A gene with no significant
+fold is hidden from a genes heatmap. See the Julia
+
+<a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.SIGNIFICANT_FOLD_FOR_GRAPHS">documentation
 </a>
 for details.
 </p>
@@ -19871,6 +19991,34 @@ for details.
 </em>, 
 <em class="sig-param">
 <span class="n">
+<span class="pre">significant_fold
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">minimal_fold
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
 <span class="pre">title
 </span>
 </span>
@@ -19945,12 +20093,27 @@ for details.
 <code class="docutils literal notranslate">
 <span class="pre">axis
 </span>
-</code>, shown in the range -
+</code>, pruned by the 
+<code class="docutils literal notranslate">
+<span class="pre">significant_fold
+</span>
+</code> and the 
+<code class="docutils literal notranslate">
+<span class="pre">minimal_fold
+</span>
+</code> (see 
+<a class="reference internal" href="#metacellsgraphspy.data_sources.get_genes_fold_matrix" title="metacellsgraphspy.data_sources.get_genes_fold_matrix">
+<code class="xref py py-func docutils literal notranslate">
+<span class="pre">get_genes_fold_matrix()
+</span>
+</code>
+</a>), shown
+in the range -
 <code class="docutils literal notranslate">
 <span class="pre">max_fold
 </span>
-</code> (blue) to 0 (white) to +``max_fold`` (red), and name the rows and the
-columns. See the Julia
+</code> (blue) to 0 (white) to +``max_fold`` (red), and name the rows and the columns. See the
+Julia
 
 <a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_genes_fold_matrix!">documentation
 </a>
@@ -20221,6 +20384,36 @@ for details.
 <li>
 <p>
 <strong>max_fold
+</strong> (
+<em>float
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>significant_fold
+</strong> (
+<em>float
+</em>
+<em> | 
+</em>
+<em>None
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>minimal_fold
 </strong> (
 <em>float
 </em>
@@ -36773,6 +36966,34 @@ for details.
 <span class="pre">Ellipsis
 </span>
 </span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">significant_fold
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">minimal_fold
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
 </em>
 <span class="sig-paren">)
 </span>
@@ -36804,7 +37025,25 @@ for details.
 <code class="docutils literal notranslate">
 <span class="pre">axis
 </span>
-</code>. See the Julia
+</code>. Unless the 
+<code class="docutils literal notranslate">
+<span class="pre">significant_fold
+</span>
+</code> is 
+<code class="docutils literal notranslate">
+<span class="pre">None
+</span>
+</code>, the folds are pruned gene by gene: a gene with no fold
+reaching the 
+<code class="docutils literal notranslate">
+<span class="pre">significant_fold
+</span>
+</code> is all 0, and in any other gene the folds below the 
+<code class="docutils literal notranslate">
+<span class="pre">minimal_fold
+</span>
+</code> are 0. See the
+Julia
 
 <a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_genes_fold_matrix">documentation
 </a>
@@ -36929,6 +37168,36 @@ for details.
 <em>| 
 </em>
 <em>None
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>significant_fold
+</strong> (
+<em>float
+</em>
+<em> | 
+</em>
+<em>None
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>minimal_fold
+</strong> (
+<em>float
 </em>
 <em> | 
 </em>

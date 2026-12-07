@@ -79,12 +79,14 @@
 <span class="sd">``X`` holds the expression level of each gene in each metacell (typically a geometric mean, used as it is stored).</span>
 <span class="sd">"""</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">anndata</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnnData</span>  <span class="c1"># type: ignore</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">somegraphspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">HeatmapGraph</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">somegraphspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogBase</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">somegraphspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">PointsGraph</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">somegraphspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">heatmap_graph</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">somegraphspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">points_graph</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">somegraphspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">put_vector_mask_data</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.anndata_data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">ad_fill_gene_expression</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.anndata_data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">ad_fill_genes_fold_matrix</span>
@@ -97,6 +99,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.anndata_data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">ad_get_top_marker_gene_indices</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAXIMUM_GENE_FRACTION_FOR_GRAPHS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">METACELL_POINT_SIZE_FOR_GRAPHS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">SIGNIFICANT_FOLD_FOR_GRAPHS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">TOP_MARKERS_COUNT_FOR_GRAPHS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">Entries</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">function_default</span>
@@ -306,20 +309,41 @@
     <span class="n">rows_axis_title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">columns_axis_title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">max_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">significant_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">minimal_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HeatmapGraph</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The expression of the ``genes`` (by default, the</span>
 <span class="sd">    :py:obj:`~metacellsgraphspy.data_sources.TOP_MARKERS_COUNT_FOR_GRAPHS` strongest markers, see</span>
 <span class="sd">    :py:func:`~metacellsgraphspy.anndata_data_sources.ad_get_top_marker_gene_indices`) in each of the ``entries`` of the</span>
-<span class="sd">    ``adata`` (by default, all the metacells), as the fold factor of the gene from its median across the entries. This</span>
-<span class="sd">    is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.heatmap_graphs.genes_heatmap_graph`.</span>
+<span class="sd">    ``adata`` (by default, all the metacells), as the fold factor of the gene from its median across the entries.</span>
+<span class="sd">    Unless the ``significant_fold`` is ``None``, the folds are pruned (see</span>
+<span class="sd">    :py:func:`~metacellsgraphspy.anndata_data_sources.ad_get_genes_fold_matrix`), and the genes with no significant</span>
+<span class="sd">    fold are hidden. This is the ``AnnData`` counterpart of</span>
+<span class="sd">    :py:func:`~metacellsgraphspy.heatmap_graphs.genes_heatmap_graph`.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">genes</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">genes</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
         <span class="n">genes</span> <span class="o">=</span> <span class="n">ad_get_top_marker_gene_indices</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">markers_count</span><span class="o">=</span><span class="n">TOP_MARKERS_COUNT_FOR_GRAPHS</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">significant_fold</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
+        <span class="n">significant_fold</span> <span class="o">=</span> <span class="n">SIGNIFICANT_FOLD_FOR_GRAPHS</span>
     <span class="n">graph</span> <span class="o">=</span> <span class="n">heatmap_graph</span><span class="p">()</span>
-    <span class="n">ad_fill_genes_fold_matrix</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">entries_matrix_fields</span><span class="p">(),</span> <span class="n">adata</span><span class="p">,</span> <span class="n">genes</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">,</span> <span class="n">max_fold</span><span class="o">=</span><span class="n">max_fold</span><span class="p">)</span>
+    <span class="n">ad_fill_genes_fold_matrix</span><span class="p">(</span>
+        <span class="n">graph</span><span class="o">.</span><span class="n">entries_matrix_fields</span><span class="p">(),</span>
+        <span class="n">adata</span><span class="p">,</span>
+        <span class="n">genes</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span>
+        <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">,</span>
+        <span class="n">max_fold</span><span class="o">=</span><span class="n">max_fold</span><span class="p">,</span>
+        <span class="n">significant_fold</span><span class="o">=</span><span class="n">significant_fold</span><span class="p">,</span>
+        <span class="n">minimal_fold</span><span class="o">=</span><span class="n">minimal_fold</span><span class="p">,</span>
+    <span class="p">)</span>
     <span class="n">matrix</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">entries</span><span class="o">.</span><span class="n">matrix</span>
     <span class="k">assert</span> <span class="n">matrix</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">significant_fold</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># The pruning sets every fold of a gene with no significant fold to 0, so all its ratios are exactly 1.</span>
+        <span class="n">is_significant_per_gene</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">is_significant_per_gene</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no gene has a fold of at least the significant_fold: </span><span class="si">{</span><span class="n">significant_fold</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">put_vector_mask_data</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">rows_entities</span><span class="p">(),</span> <span class="n">is_significant_per_gene</span><span class="p">)</span>
     <span class="n">n_genes</span><span class="p">,</span> <span class="n">n_entries</span> <span class="o">=</span> <span class="n">matrix</span><span class="o">.</span><span class="n">shape</span>
     <span class="n">put_genes_heatmap_configuration</span><span class="p">(</span>
         <span class="n">graph</span><span class="o">.</span><span class="n">configuration</span><span class="p">,</span>

@@ -138,7 +138,9 @@
     <span class="s2">"MAX_FOLD_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"METACELL_POINT_SIZE_FOR_GRAPHS"</span><span class="p">,</span>
+    <span class="s2">"MINIMAL_FOLD_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS"</span><span class="p">,</span>
+    <span class="s2">"SIGNIFICANT_FOLD_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"SIZE_HOVER_FORMAT_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"TOP_MARKERS_COUNT_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"Via"</span><span class="p">,</span>
@@ -282,6 +284,18 @@
 <span class="c1">#: `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MAX_FOLD_FOR_GRAPHS&gt;`__</span>
 <span class="c1">#: for details.</span>
 <span class="n">MAX_FOLD_FOR_GRAPHS</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">MAX_FOLD_FOR_GRAPHS</span><span class="p">)</span>
+
+<span class="c1">#: A gene's log-base-2 fold factor is significant if its absolute value is at least this. A gene with no significant</span>
+<span class="c1">#: fold is hidden from a genes heatmap. See the Julia</span>
+<span class="c1">#: `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.SIGNIFICANT_FOLD_FOR_GRAPHS&gt;`__</span>
+<span class="c1">#: for details.</span>
+<span class="n">SIGNIFICANT_FOLD_FOR_GRAPHS</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">SIGNIFICANT_FOLD_FOR_GRAPHS</span><span class="p">)</span>
+
+<span class="c1">#: The log-base-2 fold factors of a gene with a significant fold whose absolute value is below this are shown as 0. See</span>
+<span class="c1">#: the Julia</span>
+<span class="c1">#: `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MINIMAL_FOLD_FOR_GRAPHS&gt;`__</span>
+<span class="c1">#: for details.</span>
+<span class="n">MINIMAL_FOLD_FOR_GRAPHS</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">MINIMAL_FOLD_FOR_GRAPHS</span><span class="p">)</span>
 
 <span class="c1">#: The number of the strongest marker genes a graph shows when it isn't told which genes to show. See the Julia</span>
 <span class="c1">#: `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.TOP_MARKERS_COUNT_FOR_GRAPHS&gt;`__</span>
@@ -855,14 +869,17 @@
     <span class="n">axis</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">max_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">significant_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">minimal_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">show_legend</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">hover_format</span><span class="p">:</span> <span class="n">HoverFormat</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Fill the ``sinks`` with the ``genes`` fold (log base-2 minus the median) per each of the ``entries`` of some ``daf``</span>
-<span class="sd">    ``axis``, shown in the range -``max_fold`` (blue) to 0 (white) to +``max_fold`` (red), and name the rows and the</span>
-<span class="sd">    columns. See the Julia</span>
+<span class="sd">    ``axis``, pruned by the ``significant_fold`` and the ``minimal_fold`` (see :py:func:`get_genes_fold_matrix`), shown</span>
+<span class="sd">    in the range -``max_fold`` (blue) to 0 (white) to +``max_fold`` (red), and name the rows and the columns. See the</span>
+<span class="sd">    Julia</span>
 <span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_genes_fold_matrix!&gt;`__</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
@@ -874,6 +891,8 @@
             <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span>
             <span class="n">entries</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">entries</span><span class="p">),</span>
             <span class="n">max_fold</span><span class="o">=</span><span class="n">max_fold</span><span class="p">,</span>
+            <span class="n">significant_fold</span><span class="o">=</span><span class="n">significant_fold</span><span class="p">,</span>
+            <span class="n">minimal_fold</span><span class="o">=</span><span class="n">minimal_fold</span><span class="p">,</span>
             <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span>
             <span class="n">show_legend</span><span class="o">=</span><span class="n">show_legend</span><span class="p">,</span>
             <span class="n">hover_format</span><span class="o">=</span><span class="n">hover_format</span><span class="p">,</span>
@@ -911,16 +930,27 @@
     <span class="n">genes</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">axis</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">significant_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">minimal_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Get the matrix of the ``genes`` fold (log base-2 minus the median) per each of the ``entries`` of some ``daf``</span>
-<span class="sd">    ``axis``. See the Julia</span>
+<span class="sd">    ``axis``. Unless the ``significant_fold`` is ``None``, the folds are pruned gene by gene: a gene with no fold</span>
+<span class="sd">    reaching the ``significant_fold`` is all 0, and in any other gene the folds below the ``minimal_fold`` are 0. See the</span>
+<span class="sd">    Julia</span>
 <span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_genes_fold_matrix&gt;`__</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_from_julia_array</span><span class="p">(</span>
         <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">get_genes_fold_matrix</span><span class="p">(</span>
-            <span class="n">daf</span><span class="p">,</span> <span class="o">**</span><span class="n">_given</span><span class="p">(</span><span class="n">genes</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">genes</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">entries</span><span class="p">))</span>
+            <span class="n">daf</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">_given</span><span class="p">(</span>
+                <span class="n">genes</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">genes</span><span class="p">),</span>
+                <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span>
+                <span class="n">entries</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">entries</span><span class="p">),</span>
+                <span class="n">significant_fold</span><span class="o">=</span><span class="n">significant_fold</span><span class="p">,</span>
+                <span class="n">minimal_fold</span><span class="o">=</span><span class="n">minimal_fold</span><span class="p">,</span>
+            <span class="p">),</span>
         <span class="p">)</span>
     <span class="p">)</span></div>
 

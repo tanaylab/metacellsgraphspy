@@ -1828,6 +1828,34 @@ counterpart of
 </em>, 
 <em class="sig-param">
 <span class="n">
+<span class="pre">significant_fold
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">minimal_fold
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
 <span class="pre">title
 </span>
 </span>
@@ -1898,13 +1926,28 @@ the
 <code class="docutils literal notranslate">
 <span class="pre">adata
 </span>
-</code>, shown as a fold, and name the rows and the columns. As there, the
-values are the ratios the folds stand for (2 to the power of the fold), and the hovers add each fold. The default
+</code>, pruned by the 
+<code class="docutils literal notranslate">
+<span class="pre">significant_fold
+</span>
+</code> and the 
+<code class="docutils literal notranslate">
+<span class="pre">minimal_fold
+</span>
+</code> (see
 
+<a class="reference internal" href="#metacellsgraphspy.anndata_data_sources.ad_get_genes_fold_matrix" title="metacellsgraphspy.anndata_data_sources.ad_get_genes_fold_matrix">
+<code class="xref py py-func docutils literal notranslate">
+<span class="pre">ad_get_genes_fold_matrix()
+</span>
+</code>
+</a>), shown as a fold, and name the rows and the columns. As there, the values are
+the ratios the folds stand for (2 to the power of the fold), and the hovers add each fold. The default 
 <code class="docutils literal notranslate">
 <span class="pre">title
 </span>
-</code> is 
+</code> is
+
 <code class="docutils literal notranslate">
 <span class="pre">fold
 </span> 
@@ -2188,6 +2231,36 @@ values are the ratios the folds stand for (2 to the power of the fold), and the 
 <li>
 <p>
 <strong>max_fold
+</strong> (
+<em>float
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>significant_fold
+</strong> (
+<em>float
+</em>
+<em> | 
+</em>
+<em>None
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>minimal_fold
 </strong> (
 <em>float
 </em>
@@ -7144,6 +7217,34 @@ fractions of the cells, rather than a linear fraction. This is the
 <span class="pre">Ellipsis
 </span>
 </span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">significant_fold
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">minimal_fold
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
 </em>
 <span class="sig-paren">)
 </span>
@@ -7187,7 +7288,16 @@ columns) of the
 <code class="docutils literal notranslate">
 <span class="pre">GENE_FRACTION_REGULARIZATION_FOR_METACELLS
 </span>
-</code>), minus its median. This is the 
+</code>), minus its median. Unless the 
+<code class="docutils literal notranslate">
+<span class="pre">significant_fold
+</span>
+</code> is 
+<code class="docutils literal notranslate">
+<span class="pre">None
+</span>
+</code>, the
+folds are pruned gene by gene, as there. This is the 
 <code class="docutils literal notranslate">
 <span class="pre">AnnData
 </span>
@@ -7306,6 +7416,36 @@ columns) of the
 <em>| 
 </em>
 <em>None
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>significant_fold
+</strong> (
+<em>float
+</em>
+<em> | 
+</em>
+<em>None
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>minimal_fold
+</strong> (
+<em>float
 </em>
 <em> | 
 </em>
@@ -8304,7 +8444,7 @@ the markers (the
 <span class="pre">ad_get_genes_fold_matrix()
 </span>
 </code>
-</a>), using 
+</a>), not pruned, using 
 <code class="docutils literal notranslate">
 <span class="pre">Metacells
 </span>
@@ -8312,8 +8452,8 @@ the markers (the
 <code class="docutils literal notranslate">
 <span class="pre">rank_variables
 </span>
-</code>. Unlike other gets, this then
-stores the result in the 
+</code>. Unlike other gets,
+this then stores the result in the 
 <code class="docutils literal notranslate">
 <span class="pre">var
 </span>

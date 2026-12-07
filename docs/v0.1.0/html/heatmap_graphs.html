@@ -627,6 +627,34 @@ for details.
 <span class="pre">Ellipsis
 </span>
 </span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">significant_fold
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">minimal_fold
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
 </em>
 <span class="sig-paren">)
 </span>
@@ -662,7 +690,23 @@ for details.
 <span class="pre">axis
 </span>
 </code> (by default, the metacells), as the fold factor of the gene from its median across the
-entries. See the Julia
+entries. Unless the 
+<code class="docutils literal notranslate">
+<span class="pre">significant_fold
+</span>
+</code> is 
+<code class="docutils literal notranslate">
+<span class="pre">None
+</span>
+</code>, the folds are pruned (see
+
+<a class="reference internal" href="data_sources.html#metacellsgraphspy.data_sources.get_genes_fold_matrix" title="metacellsgraphspy.data_sources.get_genes_fold_matrix">
+<code class="xref py py-func docutils literal notranslate">
+<span class="pre">get_genes_fold_matrix()
+</span>
+</code>
+</a>), and the genes with no significant fold are
+hidden. See the Julia
 
 <a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.genes_heatmap_graph">documentation
 </a>
@@ -832,6 +876,36 @@ for details.
 <li>
 <p>
 <strong>max_fold
+</strong> (
+<em>float
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>significant_fold
+</strong> (
+<em>float
+</em>
+<em> | 
+</em>
+<em>None
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>minimal_fold
 </strong> (
 <em>float
 </em>

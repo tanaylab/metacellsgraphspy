@@ -35,18 +35,19 @@ def _test_daf() -> dp.DafWriter:
     daf.set_vector("metacell", "block", np.array(["B1", "B2"], dtype=str))
     daf.set_vector("gene", "marker_rank", np.array([1, 2, np.iinfo(np.uint32).max], dtype="uint32"))
     daf.set_vector("gene", "is_skeleton", np.array([True, False, False]))
-    # Column-major, which is what ``Daf`` stores: the layout is not a detail it papers over.
+    # Column-major, which is what ``Daf`` stores: the layout is not a detail it papers over. The folds of ``A`` and ``B``
+    # are significant (-2 and 2), and those of ``C`` are not (0).
     daf.set_matrix(
         "gene",
         "metacell",
         "log_linear_fraction",
-        np.array([[1.0, 3.0], [3.0, 1.0], [0.0, 0.0]], dtype="float32", order="F"),
+        np.array([[0.0, 4.0], [4.0, 0.0], [0.0, 0.0]], dtype="float32", order="F"),
     )
     daf.set_matrix(
         "gene",
         "block",
         "log_linear_fraction",
-        np.array([[1.0, 3.0], [3.0, 1.0], [0.0, 0.0]], dtype="float32", order="F"),
+        np.array([[0.0, 4.0], [4.0, 0.0], [0.0, 0.0]], dtype="float32", order="F"),
     )
     return daf
 
@@ -62,7 +63,7 @@ def test_genes_heatmap_graph() -> None:
     assert _list(graph.data.columns.entities.names) == ["M1", "M2"]
     matrix = graph.data.entries.matrix
     assert matrix is not None
-    assert list(matrix[0, :]) == [0.5, 2.0]
+    assert list(matrix[0, :]) == [0.25, 4.0]
     assert graph.fig is not None
 
 
@@ -79,6 +80,18 @@ def test_genes_selection() -> None:
 
     graph = mg.genes_heatmap_graph(daf, genes=["B", "C"])
     assert _list(graph.data.rows.entities.names) == ["B", "C"]
+
+
+def test_significant_genes() -> None:
+    """
+    A gene with no significant fold (``C``) is hidden, unless the ``significant_fold`` is ``None``.
+    """
+    daf = _test_daf()
+    graph = mg.genes_heatmap_graph(daf, genes=["B", "C"])
+    assert _list(graph.data.rows.entities.mask) == [True, False]
+
+    graph = mg.genes_heatmap_graph(daf, genes=["B", "C"], significant_fold=None)
+    assert graph.data.rows.entities.mask is None
 
 
 def test_genes_heatmap_graph_of_blocks() -> None:

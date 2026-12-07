@@ -145,7 +145,7 @@ def test_ad_genes_heatmap_graph() -> None:
     """
     adata = _test_adata()
     adata.var["marker_gene"] = [True, True]
-    graph = mg.ad_genes_heatmap_graph(adata)
+    graph = mg.ad_genes_heatmap_graph(adata, significant_fold=None)
     assert isinstance(graph, HeatmapGraph)
     assert _list(graph.data.rows.entities.names) == ["A", "B"]
     assert _list(graph.data.columns.entities.names) == ["M1", "M2", "M3"]
@@ -162,12 +162,32 @@ def test_ad_markers_heatmap_graph() -> None:
     adata = _test_adata()
     adata.var["marker_gene"] = [True, True]
     graph = mg.ad_genes_heatmap_graph(
-        adata, genes=mg.ad_get_top_marker_gene_indices(adata, markers_count=1), rows_axis_title="Markers"
+        adata,
+        genes=mg.ad_get_top_marker_gene_indices(adata, markers_count=1),
+        rows_axis_title="Markers",
+        significant_fold=None,
     )
     assert _list(graph.data.rows.entities.names) == ["B"]
     assert graph.configuration.rows.title == "Markers"
     assert graph.configuration.rows.tree_source is None
     assert graph.configuration.columns.tree_source == sg.TreeSource.ClusteredTree
+
+
+def test_ad_significant_genes() -> None:
+    """
+    A gene with no significant fold (``B``) is hidden, unless the ``significant_fold`` is ``None``. When no gene has a
+    significant fold, this is an error.
+    """
+    adata = _test_adata()
+    with pytest.raises(ValueError, match="no gene has a fold of at least the significant_fold: 1.5"):
+        mg.ad_genes_heatmap_graph(adata, genes=["A", "B"], significant_fold=1.5)
+
+    adata.X = np.array([[0.02, 0.2], [0.1, 0.2], [0.5, 0.2]], dtype="float32")
+    graph = mg.ad_genes_heatmap_graph(adata, genes=["A", "B"])
+    assert _list(graph.data.rows.entities.mask) == [True, False]
+
+    graph = mg.ad_genes_heatmap_graph(adata, genes=["A", "B"], significant_fold=None)
+    assert graph.data.rows.entities.mask is None
 
 
 def test_ad_default_annotations(tmp_path: Path) -> None:
@@ -177,7 +197,7 @@ def test_ad_default_annotations(tmp_path: Path) -> None:
     type_colors_csv = tmp_path / "type_colors.csv"
     type_colors_csv.write_text("type,color\nT1,#ff0000\nT2,#00ff00\n")
     adata = _test_adata()
-    graph = mg.ad_genes_heatmap_graph(adata, genes=["A", "B"])
+    graph = mg.ad_genes_heatmap_graph(adata, genes=["A", "B"], significant_fold=None)
     mg.ad_add_genes_heatmap_default_rows_annotations(graph, adata)
     mg.ad_add_genes_heatmap_default_columns_annotations(
         graph, adata, type_property="missing", type_colors_csv=str(type_colors_csv)

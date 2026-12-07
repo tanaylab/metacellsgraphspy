@@ -65,7 +65,9 @@ __all__ = [
     "MAX_FOLD_FOR_GRAPHS",
     "MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS",
     "METACELL_POINT_SIZE_FOR_GRAPHS",
+    "MINIMAL_FOLD_FOR_GRAPHS",
     "MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS",
+    "SIGNIFICANT_FOLD_FOR_GRAPHS",
     "SIZE_HOVER_FORMAT_FOR_GRAPHS",
     "TOP_MARKERS_COUNT_FOR_GRAPHS",
     "Via",
@@ -209,6 +211,18 @@ MAXIMUM_GENE_FRACTION_FOR_GRAPHS: float = float(jl.MetacellsGraphs.MAXIMUM_GENE_
 #: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MAX_FOLD_FOR_GRAPHS>`__
 #: for details.
 MAX_FOLD_FOR_GRAPHS: float = float(jl.MetacellsGraphs.MAX_FOLD_FOR_GRAPHS)
+
+#: A gene's log-base-2 fold factor is significant if its absolute value is at least this. A gene with no significant
+#: fold is hidden from a genes heatmap. See the Julia
+#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.SIGNIFICANT_FOLD_FOR_GRAPHS>`__
+#: for details.
+SIGNIFICANT_FOLD_FOR_GRAPHS: float = float(jl.MetacellsGraphs.SIGNIFICANT_FOLD_FOR_GRAPHS)
+
+#: The log-base-2 fold factors of a gene with a significant fold whose absolute value is below this are shown as 0. See
+#: the Julia
+#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MINIMAL_FOLD_FOR_GRAPHS>`__
+#: for details.
+MINIMAL_FOLD_FOR_GRAPHS: float = float(jl.MetacellsGraphs.MINIMAL_FOLD_FOR_GRAPHS)
 
 #: The number of the strongest marker genes a graph shows when it isn't told which genes to show. See the Julia
 #: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.TOP_MARKERS_COUNT_FOR_GRAPHS>`__
@@ -723,14 +737,17 @@ def fill_genes_fold_matrix(
     axis: str | DefaultValue = DEFAULT,
     entries: Entries | None | DefaultValue = DEFAULT,
     max_fold: float | DefaultValue = DEFAULT,
+    significant_fold: float | None | DefaultValue = DEFAULT,
+    minimal_fold: float | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     show_legend: bool | DefaultValue = DEFAULT,
     hover_format: HoverFormat | None | DefaultValue = DEFAULT,
 ) -> None:
     """
     Fill the ``sinks`` with the ``genes`` fold (log base-2 minus the median) per each of the ``entries`` of some ``daf``
-    ``axis``, shown in the range -``max_fold`` (blue) to 0 (white) to +``max_fold`` (red), and name the rows and the
-    columns. See the Julia
+    ``axis``, pruned by the ``significant_fold`` and the ``minimal_fold`` (see :py:func:`get_genes_fold_matrix`), shown
+    in the range -``max_fold`` (blue) to 0 (white) to +``max_fold`` (red), and name the rows and the columns. See the
+    Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_genes_fold_matrix!>`__
     for details.
     """
@@ -742,6 +759,8 @@ def fill_genes_fold_matrix(
             axis=axis,
             entries=_to_julia_array(entries),
             max_fold=max_fold,
+            significant_fold=significant_fold,
+            minimal_fold=minimal_fold,
             title=title,
             show_legend=show_legend,
             hover_format=hover_format,
@@ -773,16 +792,27 @@ def get_genes_fold_matrix(
     genes: Entries | None | DefaultValue = DEFAULT,
     axis: str | DefaultValue = DEFAULT,
     entries: Entries | None | DefaultValue = DEFAULT,
+    significant_fold: float | None | DefaultValue = DEFAULT,
+    minimal_fold: float | DefaultValue = DEFAULT,
 ) -> np.ndarray:
     """
     Get the matrix of the ``genes`` fold (log base-2 minus the median) per each of the ``entries`` of some ``daf``
-    ``axis``. See the Julia
+    ``axis``. Unless the ``significant_fold`` is ``None``, the folds are pruned gene by gene: a gene with no fold
+    reaching the ``significant_fold`` is all 0, and in any other gene the folds below the ``minimal_fold`` are 0. See the
+    Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_genes_fold_matrix>`__
     for details.
     """
     return _from_julia_array(
         jl.MetacellsGraphs.get_genes_fold_matrix(
-            daf, **_given(genes=_to_julia_array(genes), axis=axis, entries=_to_julia_array(entries))
+            daf,
+            **_given(
+                genes=_to_julia_array(genes),
+                axis=axis,
+                entries=_to_julia_array(entries),
+                significant_fold=significant_fold,
+                minimal_fold=minimal_fold,
+            ),
         )
     )
 

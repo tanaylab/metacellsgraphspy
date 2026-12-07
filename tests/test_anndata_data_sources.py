@@ -300,14 +300,19 @@ def test_ad_genes_expression_matrix() -> None:
 def test_ad_genes_fold_matrix() -> None:
     """
     The fold is the log of the expression level, regularized as ``Metacells`` does, minus each gene's median. The fill
-    shows the ratio each fold stands for.
+    shows the ratio each fold stands for. Without a ``significant_fold``, no fold is pruned.
     """
     adata = _test_adata()
-    folds = mg.ad_get_genes_fold_matrix(adata)
+    folds = mg.ad_get_genes_fold_matrix(adata, significant_fold=None)
     assert [round(float(fold), 3) for fold in folds[0, :]] == [-1.0, 0.0, 0.585]
 
+    # The regularization makes the largest fold just under 1, so by default every fold is pruned.
+    assert not mg.ad_get_genes_fold_matrix(adata).any()
+
     heatmap = sg.heatmap_graph()
-    mg.ad_fill_genes_fold_matrix(heatmap.entries_matrix_fields(), adata, genes=["B"], entries=["M3", "M1"])
+    mg.ad_fill_genes_fold_matrix(
+        heatmap.entries_matrix_fields(), adata, genes=["B"], entries=["M3", "M1"], significant_fold=None
+    )
     matrix = heatmap.data.entries.matrix
     assert matrix is not None
     assert [round(float(ratio), 3) for ratio in matrix[0, :]] == [0.577, 1.732]

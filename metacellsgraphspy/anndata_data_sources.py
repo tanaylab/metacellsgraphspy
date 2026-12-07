@@ -41,6 +41,8 @@ from .data_sources import EMPTY_CATEGORY_COLOR
 from .data_sources import EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
 from .data_sources import EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS
 from .data_sources import FOLD_HOVER_FORMAT_FOR_GRAPHS
+from .data_sources import MINIMAL_FOLD_FOR_GRAPHS
+from .data_sources import SIGNIFICANT_FOLD_FOR_GRAPHS
 from .data_sources import Entries
 from .data_sources import fill_gene_expression
 from .data_sources import fill_genes_expression_matrix
@@ -57,6 +59,7 @@ from .data_sources import put_umap_data
 from .julia_import import DEFAULT
 from .julia_import import DefaultValue
 from .julia_import import _from_julia_array
+from .julia_import import _to_julia_array
 from .julia_import import jl
 
 __all__ = [
@@ -236,15 +239,18 @@ def ad_fill_genes_fold_matrix(
     genes: Entries | None | DefaultValue = DEFAULT,
     entries: Entries | None | DefaultValue = DEFAULT,
     max_fold: float | DefaultValue = DEFAULT,
+    significant_fold: float | None | DefaultValue = DEFAULT,
+    minimal_fold: float | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     show_legend: bool | DefaultValue = DEFAULT,
     hover_format: HoverFormat | None | DefaultValue = DEFAULT,
 ) -> None:
     """
     Fill the ``sinks`` with the fold of the expression of each of the ``genes`` (the rows) from its median, in each of
-    the ``entries`` (the columns) of the ``adata``, shown as a fold, and name the rows and the columns. As there, the
-    values are the ratios the folds stand for (2 to the power of the fold), and the hovers add each fold. The default
-    ``title`` is ``fold from median``. The default ``hover_format`` is
+    the ``entries`` (the columns) of the ``adata``, pruned by the ``significant_fold`` and the ``minimal_fold`` (see
+    :py:func:`ad_get_genes_fold_matrix`), shown as a fold, and name the rows and the columns. As there, the values are
+    the ratios the folds stand for (2 to the power of the fold), and the hovers add each fold. The default ``title`` is
+    ``fold from median``. The default ``hover_format`` is
     :py:obj:`~metacellsgraphspy.data_sources.FOLD_HOVER_FORMAT_FOR_GRAPHS`. This is the ``AnnData`` counterpart of
     :py:func:`~metacellsgraphspy.data_sources.fill_genes_fold_matrix`.
     """
@@ -255,7 +261,15 @@ def ad_fill_genes_fold_matrix(
     genes, entries = _sinks_matrix_entries(sinks, genes, entries)
     put_matrix_data(
         sinks,
-        np.exp2(ad_get_genes_fold_matrix(adata, genes=genes, entries=entries)),
+        np.exp2(
+            ad_get_genes_fold_matrix(
+                adata,
+                genes=genes,
+                entries=entries,
+                significant_fold=significant_fold,
+                minimal_fold=minimal_fold,
+            )
+        ),
         title=title,
         hover_format=_log_hover_format(hover_format, log_base=LogBase.Log2Base, percent=False),
     )
@@ -268,17 +282,36 @@ def ad_get_genes_fold_matrix(
     *,
     genes: Entries | None | DefaultValue = DEFAULT,
     entries: Entries | None | DefaultValue = DEFAULT,
+    significant_fold: float | None | DefaultValue = DEFAULT,
+    minimal_fold: float | DefaultValue = DEFAULT,
 ) -> np.ndarray:
     """
     Get the fold of the expression of each of the ``genes`` (the rows) from its median across the ``entries`` (the
     columns) of the ``adata``. This is the log base 2 of the expression level (see
     :py:func:`ad_get_genes_expression_matrix`), regularized as ``Metacells`` does
-    (``GENE_FRACTION_REGULARIZATION_FOR_METACELLS``), minus its median. This is the ``AnnData`` counterpart of
+    (``GENE_FRACTION_REGULARIZATION_FOR_METACELLS``), minus its median. Unless the ``significant_fold`` is ``None``, the
+    folds are pruned gene by gene, as there. This is the ``AnnData`` counterpart of
     :py:func:`~metacellsgraphspy.data_sources.get_genes_fold_matrix`.
     """
+    if isinstance(significant_fold, DefaultValue):
+        significant_fold = SIGNIFICANT_FOLD_FOR_GRAPHS
+    if isinstance(minimal_fold, DefaultValue):
+        minimal_fold = MINIMAL_FOLD_FOR_GRAPHS
     regularization = float(jl.Metacells.GENE_FRACTION_REGULARIZATION_FOR_METACELLS)
     log_matrix = np.log2(ad_get_genes_expression_matrix(adata, genes=genes, entries=entries) + regularization)
-    return log_matrix - np.median(log_matrix, axis=1, keepdims=True)
+    fold_matrix = log_matrix - np.median(log_matrix, axis=1, keepdims=True)
+    if significant_fold is None:
+        return fold_matrix
+
+    # ``Significant`` prunes each column, so the genes are the columns of its input.
+    significant_fold_per_entry_per_gene = jl.DataAxesFormats.Registry.compute_eltwise(
+        jl.DataAxesFormats.Significant(high=significant_fold, low=minimal_fold),
+        _to_julia_array(np.asfortranarray(fold_matrix.T)),
+    )
+    pruned_matrix = _from_julia_array(significant_fold_per_entry_per_gene)
+    if not isinstance(pruned_matrix, np.ndarray):
+        pruned_matrix = pruned_matrix.toarray()
+    return np.asarray(pruned_matrix, dtype="float32").T
 
 
 def ad_get_differential_expression_report(
@@ -338,13 +371,13 @@ def ad_get_marker_rank_vector(adata: AnnData, *, entries: Entries | None | Defau
 
     Most metacells ``AnnData`` don't have this column. If it is missing, this computes it the way ``Metacells`` does:
     the markers (the ``marker_gene`` of the ``var``) are ranked by the absolute fold of their expression from its median
-    (see :py:func:`ad_get_genes_fold_matrix`), using ``Metacells``' ``rank_variables``. Unlike other gets, this then
-    stores the result in the ``var`` of the ``adata``, so it is computed only once.
+    (see :py:func:`ad_get_genes_fold_matrix`), not pruned, using ``Metacells``' ``rank_variables``. Unlike other gets,
+    this then stores the result in the ``var`` of the ``adata``, so it is computed only once.
     """
     if "marker_rank" not in adata.var:
         is_marker_per_gene = _var_flag_vector(adata, column="marker_gene", entries=None)
         abs_fold_per_marker_per_metacell = np.asfortranarray(
-            np.abs(ad_get_genes_fold_matrix(adata, genes=is_marker_per_gene)), dtype="float32"
+            np.abs(ad_get_genes_fold_matrix(adata, genes=is_marker_per_gene, significant_fold=None)), dtype="float32"
         )
         marker_rank_per_gene = np.full(adata.n_vars, np.iinfo(np.uint32).max, dtype="uint32")
         marker_rank_per_gene[is_marker_per_gene] = _from_julia_array(

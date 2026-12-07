@@ -107,12 +107,16 @@
     <span class="n">rows_axis_title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">columns_axis_title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">max_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">significant_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">minimal_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HeatmapGraph</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The expression of the ``genes`` (by default, the</span>
 <span class="sd">    :py:obj:`~metacellsgraphspy.data_sources.TOP_MARKERS_COUNT_FOR_GRAPHS` strongest markers) in each of the</span>
 <span class="sd">    ``entries`` of the ``axis`` (by default, the metacells), as the fold factor of the gene from its median across the</span>
-<span class="sd">    entries. See the Julia</span>
+<span class="sd">    entries. Unless the ``significant_fold`` is ``None``, the folds are pruned (see</span>
+<span class="sd">    :py:func:`~metacellsgraphspy.data_sources.get_genes_fold_matrix`), and the genes with no significant fold are</span>
+<span class="sd">    hidden. See the Julia</span>
 <span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.genes_heatmap_graph&gt;`__</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
@@ -126,6 +130,8 @@
                 <span class="n">rows_axis_title</span><span class="o">=</span><span class="n">rows_axis_title</span><span class="p">,</span>
                 <span class="n">columns_axis_title</span><span class="o">=</span><span class="n">columns_axis_title</span><span class="p">,</span>
                 <span class="n">max_fold</span><span class="o">=</span><span class="n">max_fold</span><span class="p">,</span>
+                <span class="n">significant_fold</span><span class="o">=</span><span class="n">significant_fold</span><span class="p">,</span>
+                <span class="n">minimal_fold</span><span class="o">=</span><span class="n">minimal_fold</span><span class="p">,</span>
             <span class="p">),</span>
         <span class="p">)</span>
     <span class="p">)</span></div>

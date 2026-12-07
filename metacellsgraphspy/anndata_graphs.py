@@ -6,12 +6,14 @@ These are the ``AnnData`` counterparts of some of the ``Daf`` graphs. They are i
 ``X`` holds the expression level of each gene in each metacell (typically a geometric mean, used as it is stored).
 """
 
+import numpy as np
 from anndata import AnnData  # type: ignore
 from somegraphspy import HeatmapGraph
 from somegraphspy import LogBase
 from somegraphspy import PointsGraph
 from somegraphspy import heatmap_graph
 from somegraphspy import points_graph
+from somegraphspy import put_vector_mask_data
 
 from .anndata_data_sources import ad_fill_gene_expression
 from .anndata_data_sources import ad_fill_genes_fold_matrix
@@ -24,6 +26,7 @@ from .anndata_data_sources import ad_get_differential_expression_report
 from .anndata_data_sources import ad_get_top_marker_gene_indices
 from .data_sources import MAXIMUM_GENE_FRACTION_FOR_GRAPHS
 from .data_sources import METACELL_POINT_SIZE_FOR_GRAPHS
+from .data_sources import SIGNIFICANT_FOLD_FOR_GRAPHS
 from .data_sources import TOP_MARKERS_COUNT_FOR_GRAPHS
 from .data_sources import Entries
 from .data_sources import function_default
@@ -219,20 +222,41 @@ def ad_genes_heatmap_graph(
     rows_axis_title: str | None | DefaultValue = DEFAULT,
     columns_axis_title: str | None | DefaultValue = DEFAULT,
     max_fold: float | DefaultValue = DEFAULT,
+    significant_fold: float | None | DefaultValue = DEFAULT,
+    minimal_fold: float | DefaultValue = DEFAULT,
 ) -> HeatmapGraph:
     """
     The expression of the ``genes`` (by default, the
     :py:obj:`~metacellsgraphspy.data_sources.TOP_MARKERS_COUNT_FOR_GRAPHS` strongest markers, see
     :py:func:`~metacellsgraphspy.anndata_data_sources.ad_get_top_marker_gene_indices`) in each of the ``entries`` of the
-    ``adata`` (by default, all the metacells), as the fold factor of the gene from its median across the entries. This
-    is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.heatmap_graphs.genes_heatmap_graph`.
+    ``adata`` (by default, all the metacells), as the fold factor of the gene from its median across the entries.
+    Unless the ``significant_fold`` is ``None``, the folds are pruned (see
+    :py:func:`~metacellsgraphspy.anndata_data_sources.ad_get_genes_fold_matrix`), and the genes with no significant
+    fold are hidden. This is the ``AnnData`` counterpart of
+    :py:func:`~metacellsgraphspy.heatmap_graphs.genes_heatmap_graph`.
     """
     if genes is None or isinstance(genes, DefaultValue):
         genes = ad_get_top_marker_gene_indices(adata, markers_count=TOP_MARKERS_COUNT_FOR_GRAPHS)
+    if isinstance(significant_fold, DefaultValue):
+        significant_fold = SIGNIFICANT_FOLD_FOR_GRAPHS
     graph = heatmap_graph()
-    ad_fill_genes_fold_matrix(graph.entries_matrix_fields(), adata, genes=genes, entries=entries, max_fold=max_fold)
+    ad_fill_genes_fold_matrix(
+        graph.entries_matrix_fields(),
+        adata,
+        genes=genes,
+        entries=entries,
+        max_fold=max_fold,
+        significant_fold=significant_fold,
+        minimal_fold=minimal_fold,
+    )
     matrix = graph.data.entries.matrix
     assert matrix is not None
+    if significant_fold is not None:
+        # The pruning sets every fold of a gene with no significant fold to 0, so all its ratios are exactly 1.
+        is_significant_per_gene = np.any(np.asarray(matrix) != 1, axis=1)
+        if not is_significant_per_gene.any():
+            raise ValueError(f"no gene has a fold of at least the significant_fold: {significant_fold}")
+        put_vector_mask_data(graph.rows_entities(), is_significant_per_gene)
     n_genes, n_entries = matrix.shape
     put_genes_heatmap_configuration(
         graph.configuration,
