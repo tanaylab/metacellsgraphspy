@@ -936,8 +936,8 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Get the matrix of the ``genes`` fold (log base-2 minus the median) per each of the ``entries`` of some ``daf``</span>
 <span class="sd">    ``axis``. Unless the ``significant_fold`` is ``None``, the folds are pruned gene by gene: a gene with no fold</span>
-<span class="sd">    reaching the ``significant_fold`` is all 0, and in any other gene the folds below the ``minimal_fold`` are 0. See the</span>
-<span class="sd">    Julia</span>
+<span class="sd">    reaching the ``significant_fold`` is all 0, and in any other gene the folds below the ``minimal_fold`` are 0. A</span>
+<span class="sd">    ``minimal_fold`` above the ``significant_fold`` is an error. See the Julia</span>
 <span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_genes_fold_matrix&gt;`__</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
