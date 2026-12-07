@@ -290,13 +290,15 @@ def ad_get_genes_fold_matrix(
     columns) of the ``adata``. This is the log base 2 of the expression level (see
     :py:func:`ad_get_genes_expression_matrix`), regularized as ``Metacells`` does
     (``GENE_FRACTION_REGULARIZATION_FOR_METACELLS``), minus its median. Unless the ``significant_fold`` is ``None``, the
-    folds are pruned gene by gene, as there. This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.data_sources.get_genes_fold_matrix`.
+    folds are pruned gene by gene, as there. A ``minimal_fold`` above the ``significant_fold`` is an error. This is the
+    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_genes_fold_matrix`.
     """
     if isinstance(significant_fold, DefaultValue):
         significant_fold = SIGNIFICANT_FOLD_FOR_GRAPHS
     if isinstance(minimal_fold, DefaultValue):
         minimal_fold = MINIMAL_FOLD_FOR_GRAPHS
+    if significant_fold is not None and minimal_fold > significant_fold:
+        raise ValueError(f"minimal_fold: {minimal_fold} is above the significant_fold: {significant_fold}")
     regularization = float(jl.Metacells.GENE_FRACTION_REGULARIZATION_FOR_METACELLS)
     log_matrix = np.log2(ad_get_genes_expression_matrix(adata, genes=genes, entries=entries) + regularization)
     fold_matrix = log_matrix - np.median(log_matrix, axis=1, keepdims=True)

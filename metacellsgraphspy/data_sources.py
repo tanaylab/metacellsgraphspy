@@ -798,8 +798,8 @@ def get_genes_fold_matrix(
     """
     Get the matrix of the ``genes`` fold (log base-2 minus the median) per each of the ``entries`` of some ``daf``
     ``axis``. Unless the ``significant_fold`` is ``None``, the folds are pruned gene by gene: a gene with no fold
-    reaching the ``significant_fold`` is all 0, and in any other gene the folds below the ``minimal_fold`` are 0. See the
-    Julia
+    reaching the ``significant_fold`` is all 0, and in any other gene the folds below the ``minimal_fold`` are 0. A
+    ``minimal_fold`` above the ``significant_fold`` is an error. See the Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_genes_fold_matrix>`__
     for details.
     """

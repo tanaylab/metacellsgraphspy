@@ -300,7 +300,8 @@ def test_ad_genes_expression_matrix() -> None:
 def test_ad_genes_fold_matrix() -> None:
     """
     The fold is the log of the expression level, regularized as ``Metacells`` does, minus each gene's median. The fill
-    shows the ratio each fold stands for. Without a ``significant_fold``, no fold is pruned.
+    shows the ratio each fold stands for. Without a ``significant_fold``, no fold is pruned. A ``minimal_fold`` above the
+    ``significant_fold`` is an error.
     """
     adata = _test_adata()
     folds = mg.ad_get_genes_fold_matrix(adata, significant_fold=None)
@@ -308,6 +309,9 @@ def test_ad_genes_fold_matrix() -> None:
 
     # The regularization makes the largest fold just under 1, so by default every fold is pruned.
     assert not mg.ad_get_genes_fold_matrix(adata).any()
+
+    with pytest.raises(ValueError, match="minimal_fold: 2.0 is above the significant_fold: 1.5"):
+        mg.ad_get_genes_fold_matrix(adata, significant_fold=1.5, minimal_fold=2.0)
 
     heatmap = sg.heatmap_graph()
     mg.ad_fill_genes_fold_matrix(
