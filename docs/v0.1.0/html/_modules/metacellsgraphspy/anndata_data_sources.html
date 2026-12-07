@@ -117,6 +117,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">Entries</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">fill_gene_expression</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">fill_genes_expression_matrix</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">fill_pooled_fraction</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">function_default</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_differential_expression_report_of_UMIs</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">put_boolean_values</span>
@@ -139,6 +140,8 @@
     <span class="s2">"ad_fill_is_lateral"</span><span class="p">,</span>
     <span class="s2">"ad_fill_is_marker"</span><span class="p">,</span>
     <span class="s2">"ad_fill_n_cells"</span><span class="p">,</span>
+    <span class="s2">"ad_fill_pooled_UMIs"</span><span class="p">,</span>
+    <span class="s2">"ad_fill_pooled_fraction"</span><span class="p">,</span>
     <span class="s2">"ad_fill_total_UMIs"</span><span class="p">,</span>
     <span class="s2">"ad_fill_type"</span><span class="p">,</span>
     <span class="s2">"ad_fill_umap"</span><span class="p">,</span>
@@ -153,6 +156,8 @@
     <span class="s2">"ad_get_is_pertinent_marker_vector"</span><span class="p">,</span>
     <span class="s2">"ad_get_marker_rank_vector"</span><span class="p">,</span>
     <span class="s2">"ad_get_n_cells_vector"</span><span class="p">,</span>
+    <span class="s2">"ad_get_pooled_UMIs_vector"</span><span class="p">,</span>
+    <span class="s2">"ad_get_pooled_fraction_vector"</span><span class="p">,</span>
     <span class="s2">"ad_get_top_marker_gene_indices"</span><span class="p">,</span>
     <span class="s2">"ad_get_total_UMIs_vector"</span><span class="p">,</span>
     <span class="s2">"ad_get_type_colors"</span><span class="p">,</span>
@@ -673,6 +678,134 @@
 <span class="sd">    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_n_cells_vector`.</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"grouped"</span><span class="p">])[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span></div>
+
+
+
+<div class="viewcode-block" id="ad_fill_pooled_UMIs">
+<a class="viewcode-back" href="../../anndata_data_sources.html#metacellsgraphspy.anndata_data_sources.ad_fill_pooled_UMIs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ad_fill_pooled_UMIs</span><span class="p">(</span>  <span class="c1"># pylint: disable=invalid-name</span>
+    <span class="n">sinks</span><span class="p">:</span> <span class="n">VectorDataSinks</span><span class="p">,</span>
+    <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">pooled_entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">show_legend</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">log_base</span><span class="p">:</span> <span class="n">LogBase</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">hover_format</span><span class="p">:</span> <span class="n">HoverFormat</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Fill the ``sinks`` with the estimated UMIs of each of the gene ``entries`` of the ``adata``, pooled over the</span>
+<span class="sd">    ``pooled_entries`` of its metacells (by default, all of them), shown as a size, and name the entities after the</span>
+<span class="sd">    ``entries``. The default ``title`` is ``pooled UMIs``. This is the ``AnnData`` counterpart of</span>
+<span class="sd">    :py:func:`~metacellsgraphspy.data_sources.fill_pooled_UMIs`.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="s2">"pooled UMIs"</span>
+    <span class="n">entries</span> <span class="o">=</span> <span class="n">_sinks_entries</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">entries</span><span class="p">)</span>
+    <span class="n">put_size_values</span><span class="p">(</span>
+        <span class="n">sinks</span><span class="p">,</span>
+        <span class="n">ad_get_pooled_UMIs_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">pooled_entries</span><span class="o">=</span><span class="n">pooled_entries</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">),</span>
+        <span class="n">_entry_names</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">),</span>
+        <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span>
+        <span class="n">show_legend</span><span class="o">=</span><span class="n">show_legend</span><span class="p">,</span>
+        <span class="n">log_base</span><span class="o">=</span><span class="n">log_base</span><span class="p">,</span>
+        <span class="n">hover_format</span><span class="o">=</span><span class="n">hover_format</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ad_get_pooled_UMIs_vector">
+<a class="viewcode-back" href="../../anndata_data_sources.html#metacellsgraphspy.anndata_data_sources.ad_get_pooled_UMIs_vector">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ad_get_pooled_UMIs_vector</span><span class="p">(</span>  <span class="c1"># pylint: disable=invalid-name</span>
+    <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">pooled_entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Get the estimated UMIs of each of the gene ``entries`` of the ``adata``, pooled over the ``pooled_entries`` of its</span>
+<span class="sd">    metacells (by default, all of them). The UMIs of a gene in a metacell are estimated as its ``X`` times the</span>
+<span class="sd">    metacell's ``total_umis`` (of the ``obs``), as in :py:func:`ad_get_differential_expression_report`. This is the</span>
+<span class="sd">    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_pooled_UMIs_vector`.</span>
+<span class="sd">    """</span>
+    <span class="n">total_umis</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_umis"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float64"</span><span class="p">)</span>
+    <span class="n">pooled_indices</span> <span class="o">=</span> <span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">pooled_entries</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_group_UMIs_per_gene</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">total_umis</span><span class="p">,</span> <span class="n">pooled_indices</span><span class="p">)[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span></div>
+
+
+
+<div class="viewcode-block" id="ad_fill_pooled_fraction">
+<a class="viewcode-back" href="../../anndata_data_sources.html#metacellsgraphspy.anndata_data_sources.ad_fill_pooled_fraction">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ad_fill_pooled_fraction</span><span class="p">(</span>
+    <span class="n">sinks</span><span class="p">:</span> <span class="n">VectorDataSinks</span><span class="p">,</span>
+    <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">pooled_entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">gene_fraction_regularization</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">percent</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">show_legend</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">log_base</span><span class="p">:</span> <span class="n">LogBase</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">hover_format</span><span class="p">:</span> <span class="n">HoverFormat</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Fill the ``sinks`` with the estimated expression level of each of the gene ``entries`` of the ``adata``, pooled</span>
+<span class="sd">    over the ``pooled_entries`` of its metacells (see :py:func:`ad_get_pooled_fraction_vector`), shown on a log scale of</span>
+<span class="sd">    the ``log_base`` (10 by default, or linear for ``None``), as percents if ``percent`` (by default), and name the</span>
+<span class="sd">    entities after the ``entries``. The default ``title`` is ``pooled percent`` (or ``pooled fraction``). This is the</span>
+<span class="sd">    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.fill_pooled_fraction`.</span>
+<span class="sd">    """</span>
+    <span class="n">is_percent</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">function_default</span><span class="p">(</span><span class="n">fill_pooled_fraction</span><span class="p">,</span> <span class="s2">"percent"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">percent</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">)</span> <span class="k">else</span> <span class="n">percent</span>
+    <span class="p">)</span>
+    <span class="n">shown_log_base</span><span class="p">:</span> <span class="n">LogBase</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">function_default</span><span class="p">(</span><span class="n">fill_pooled_fraction</span><span class="p">,</span> <span class="s2">"log_base"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">log_base</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">)</span> <span class="k">else</span> <span class="n">log_base</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="s2">"pooled percent"</span> <span class="k">if</span> <span class="n">is_percent</span> <span class="k">else</span> <span class="s2">"pooled fraction"</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">hover_format</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
+        <span class="n">hover_format</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS</span> <span class="k">if</span> <span class="n">is_percent</span> <span class="k">else</span> <span class="n">EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS</span>
+        <span class="p">)</span>
+    <span class="n">entries</span> <span class="o">=</span> <span class="n">_sinks_entries</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">entries</span><span class="p">)</span>
+    <span class="n">put_vector_data</span><span class="p">(</span>
+        <span class="n">sinks</span><span class="p">,</span>
+        <span class="n">ad_get_pooled_fraction_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">pooled_entries</span><span class="o">=</span><span class="n">pooled_entries</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">),</span>
+        <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span>
+        <span class="n">hover_format</span><span class="o">=</span><span class="n">_log_hover_format</span><span class="p">(</span><span class="n">hover_format</span><span class="p">,</span> <span class="n">log_base</span><span class="o">=</span><span class="n">shown_log_base</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="n">is_percent</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">put_expression_level_configuration</span><span class="p">(</span>
+        <span class="n">sinks</span><span class="p">,</span>
+        <span class="n">gene_fraction_regularization</span><span class="o">=</span><span class="n">gene_fraction_regularization</span><span class="p">,</span>
+        <span class="n">percent</span><span class="o">=</span><span class="n">is_percent</span><span class="p">,</span>
+        <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span>
+        <span class="n">show_legend</span><span class="o">=</span><span class="n">show_legend</span><span class="p">,</span>
+        <span class="n">log_base</span><span class="o">=</span><span class="n">shown_log_base</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">put_vector_names_data</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">_entry_names</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="ad_get_pooled_fraction_vector">
+<a class="viewcode-back" href="../../anndata_data_sources.html#metacellsgraphspy.anndata_data_sources.ad_get_pooled_fraction_vector">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ad_get_pooled_fraction_vector</span><span class="p">(</span>
+    <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">pooled_entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Get the estimated expression level of each of the gene ``entries`` of the ``adata``, pooled over the</span>
+<span class="sd">    ``pooled_entries`` of its metacells (by default, all of them): its estimated pooled UMIs (see</span>
+<span class="sd">    :py:func:`ad_get_pooled_UMIs_vector`) divided by the sum of the ``total_umis`` (of the ``obs``) of these metacells.</span>
+<span class="sd">    This is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_pooled_fraction_vector`.</span>
+<span class="sd">    """</span>
+    <span class="n">total_umis</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_umis"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float64"</span><span class="p">)</span>
+    <span class="n">pooled_indices</span> <span class="o">=</span> <span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">pooled_entries</span><span class="p">)</span>
+    <span class="n">pooled_fractions</span> <span class="o">=</span> <span class="n">_group_UMIs_per_gene</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">total_umis</span><span class="p">,</span> <span class="n">pooled_indices</span><span class="p">)</span> <span class="o">/</span> <span class="n">total_umis</span><span class="p">[</span><span class="n">pooled_indices</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">pooled_fractions</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"float32"</span><span class="p">)[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span></div>
 
 
 

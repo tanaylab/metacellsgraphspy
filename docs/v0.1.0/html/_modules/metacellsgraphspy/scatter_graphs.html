@@ -92,8 +92,10 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.julia_import</span><span class="w"> </span><span class="kn">import</span> <span class="n">jl</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"add_differential_expression_default_sizes"</span><span class="p">,</span>
     <span class="s2">"add_gene_gene_default_colors"</span><span class="p">,</span>
     <span class="s2">"add_gene_gene_default_sizes"</span><span class="p">,</span>
+    <span class="s2">"add_umap_default_sizes"</span><span class="p">,</span>
     <span class="s2">"differential_expression_graph"</span><span class="p">,</span>
     <span class="s2">"gene_base_delta_correlations_graph"</span><span class="p">,</span>
     <span class="s2">"gene_gene_graph"</span><span class="p">,</span>
@@ -166,11 +168,39 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">add_gene_gene_default_sizes</span><span class="p">(</span><span class="n">graph</span><span class="p">:</span> <span class="n">PointsGraph</span><span class="p">,</span> <span class="n">daf</span><span class="p">:</span> <span class="n">DafReader</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Add the default sizes of the points (the entries of the ``axis``, by default the metacells) of a</span>
-<span class="sd">    :py:func:`gene_gene_graph` of the ``daf``, if the ``daf`` has their data. See the Julia</span>
+<span class="sd">    :py:func:`gene_gene_graph` of the ``daf``: their numbers of cells, or, without them, the fixed size of the entries</span>
+<span class="sd">    of the ``axis``. See the Julia</span>
 <span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_gene_gene_default_sizes!&gt;`__</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">add_gene_gene_default_sizes_b</span><span class="p">(</span><span class="n">_to_julia</span><span class="p">(</span><span class="n">graph</span><span class="p">),</span> <span class="n">daf</span><span class="p">,</span> <span class="o">**</span><span class="n">_given</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="add_umap_default_sizes">
+<a class="viewcode-back" href="../../scatter_graphs.html#metacellsgraphspy.scatter_graphs.add_umap_default_sizes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_umap_default_sizes</span><span class="p">(</span><span class="n">graph</span><span class="p">:</span> <span class="n">PointsGraph</span><span class="p">,</span> <span class="n">daf</span><span class="p">:</span> <span class="n">DafReader</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Add the default sizes of the points (the entries of the ``axis``, by default the metacells) of a</span>
+<span class="sd">    :py:func:`umap_graph` of the ``daf``: their numbers of cells, or, without them, the fixed size of the entries of</span>
+<span class="sd">    the ``axis``. See the Julia</span>
+<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_umap_default_sizes!&gt;`__</span>
+<span class="sd">    for details.</span>
+<span class="sd">    """</span>
+    <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">add_umap_default_sizes_b</span><span class="p">(</span><span class="n">_to_julia</span><span class="p">(</span><span class="n">graph</span><span class="p">),</span> <span class="n">daf</span><span class="p">,</span> <span class="o">**</span><span class="n">_given</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="add_differential_expression_default_sizes">
+<a class="viewcode-back" href="../../scatter_graphs.html#metacellsgraphspy.scatter_graphs.add_differential_expression_default_sizes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_differential_expression_default_sizes</span><span class="p">(</span><span class="n">graph</span><span class="p">:</span> <span class="n">PointsGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Add the default sizes of the points (the genes) of a :py:func:`differential_expression_graph`: the fixed size of</span>
+<span class="sd">    genes (:py:obj:`~metacellsgraphspy.data_sources.GENE_POINT_SIZE_FOR_GRAPHS`). See the Julia</span>
+<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_differential_expression_default_sizes!&gt;`__</span>
+<span class="sd">    for details.</span>
+<span class="sd">    """</span>
+    <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">add_differential_expression_default_sizes_b</span><span class="p">(</span><span class="n">_to_julia</span><span class="p">(</span><span class="n">graph</span><span class="p">))</span></div>
 
 
 
@@ -234,32 +264,24 @@
     <span class="n">graph</span><span class="p">:</span> <span class="n">PointsGraph</span><span class="p">,</span>
     <span class="n">report</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
-    <span class="n">x_title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
-    <span class="n">y_title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
-    <span class="n">log_base</span><span class="p">:</span> <span class="n">LogBase</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
-    <span class="n">percent</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">max_q_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">band_fold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">labels_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Put a differential expression ``report`` (see</span>
+<span class="sd">    Put the comparison of the two groups of a differential expression ``report`` (see</span>
 <span class="sd">    :py:func:`~metacellsgraphspy.data_sources.get_differential_expression_report`) into the ``graph``, a point per</span>
-<span class="sd">    gene, colored by its significance, with labels on the significant genes with the highest and the lowest folds. See</span>
-<span class="sd">    the Julia</span>
+<span class="sd">    gene: its color by its significance (its q value, and its fold against the ``band_fold``), labels on the</span>
+<span class="sd">    significant genes with the highest and the lowest folds, and the fold and q value of each gene in its hover. The</span>
+<span class="sd">    coordinates (see :py:func:`~metacellsgraphspy.data_sources.fill_pooled_fraction`) and the rest of the hovers come</span>
+<span class="sd">    from other data sources. See the Julia</span>
 <span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_differential_expression_values!&gt;`__</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">put_differential_expression_values_b</span><span class="p">(</span>
         <span class="n">_to_julia</span><span class="p">(</span><span class="n">graph</span><span class="p">),</span>
         <span class="n">_to_julia_frame</span><span class="p">(</span><span class="n">report</span><span class="p">),</span>
-        <span class="o">**</span><span class="n">_given</span><span class="p">(</span>
-            <span class="n">x_title</span><span class="o">=</span><span class="n">x_title</span><span class="p">,</span>
-            <span class="n">y_title</span><span class="o">=</span><span class="n">y_title</span><span class="p">,</span>
-            <span class="n">log_base</span><span class="o">=</span><span class="n">_to_julia</span><span class="p">(</span><span class="n">log_base</span><span class="p">),</span>
-            <span class="n">percent</span><span class="o">=</span><span class="n">percent</span><span class="p">,</span>
-            <span class="n">max_q_value</span><span class="o">=</span><span class="n">max_q_value</span><span class="p">,</span>
-            <span class="n">labels_count</span><span class="o">=</span><span class="n">labels_count</span><span class="p">,</span>
-        <span class="p">),</span>
+        <span class="o">**</span><span class="n">_given</span><span class="p">(</span><span class="n">max_q_value</span><span class="o">=</span><span class="n">max_q_value</span><span class="p">,</span> <span class="n">band_fold</span><span class="o">=</span><span class="n">band_fold</span><span class="p">,</span> <span class="n">labels_count</span><span class="o">=</span><span class="n">labels_count</span><span class="p">),</span>
     <span class="p">)</span></div>
 
 

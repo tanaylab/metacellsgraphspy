@@ -125,6 +125,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.julia_import</span><span class="w"> </span><span class="kn">import</span> <span class="n">jl</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"BLOCK_POINT_SIZE_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"CORRELATION_HOVER_FORMAT_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"EMPTY_CATEGORY_COLOR"</span><span class="p">,</span>
     <span class="s2">"EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS"</span><span class="p">,</span>
@@ -132,9 +133,11 @@
     <span class="s2">"Entries"</span><span class="p">,</span>
     <span class="s2">"FOLD_HOVER_FORMAT_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"GENE_FRACTION_REGULARIZATION_FOR_GRAPHS"</span><span class="p">,</span>
+    <span class="s2">"GENE_POINT_SIZE_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"MAXIMUM_GENE_FRACTION_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"MAX_FOLD_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS"</span><span class="p">,</span>
+    <span class="s2">"METACELL_POINT_SIZE_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"SIZE_HOVER_FORMAT_FOR_GRAPHS"</span><span class="p">,</span>
     <span class="s2">"TOP_MARKERS_COUNT_FOR_GRAPHS"</span><span class="p">,</span>
@@ -176,6 +179,8 @@
     <span class="s2">"fill_module_regulators_hovers"</span><span class="p">,</span>
     <span class="s2">"fill_n_cells"</span><span class="p">,</span>
     <span class="s2">"fill_n_metacells"</span><span class="p">,</span>
+    <span class="s2">"fill_pooled_UMIs"</span><span class="p">,</span>
+    <span class="s2">"fill_pooled_fraction"</span><span class="p">,</span>
     <span class="s2">"fill_size"</span><span class="p">,</span>
     <span class="s2">"fill_total_UMIs"</span><span class="p">,</span>
     <span class="s2">"fill_type"</span><span class="p">,</span>
@@ -228,6 +233,8 @@
     <span class="s2">"get_most_correlated_gene_indices"</span><span class="p">,</span>
     <span class="s2">"get_n_cells_vector"</span><span class="p">,</span>
     <span class="s2">"get_n_metacells_vector"</span><span class="p">,</span>
+    <span class="s2">"get_pooled_UMIs_vector"</span><span class="p">,</span>
+    <span class="s2">"get_pooled_fraction_vector"</span><span class="p">,</span>
     <span class="s2">"get_size_vector"</span><span class="p">,</span>
     <span class="s2">"get_skeleton_gene_indices"</span><span class="p">,</span>
     <span class="s2">"get_top_marker_gene_indices"</span><span class="p">,</span>
@@ -285,6 +292,24 @@
 <span class="c1">#: `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS&gt;`__</span>
 <span class="c1">#: for details.</span>
 <span class="n">MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS</span><span class="p">)</span>
+
+<span class="c1">#: The default size (in pixels) of the points of a graph with a point per gene, when it isn't sized by data. See the</span>
+<span class="c1">#: Julia</span>
+<span class="c1">#: `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.GENE_POINT_SIZE_FOR_GRAPHS&gt;`__</span>
+<span class="c1">#: for details.</span>
+<span class="n">GENE_POINT_SIZE_FOR_GRAPHS</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">GENE_POINT_SIZE_FOR_GRAPHS</span><span class="p">)</span>
+
+<span class="c1">#: The default size (in pixels) of the points of a graph with a point per metacell, when it isn't sized by data. See</span>
+<span class="c1">#: the Julia</span>
+<span class="c1">#: `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.METACELL_POINT_SIZE_FOR_GRAPHS&gt;`__</span>
+<span class="c1">#: for details.</span>
+<span class="n">METACELL_POINT_SIZE_FOR_GRAPHS</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">METACELL_POINT_SIZE_FOR_GRAPHS</span><span class="p">)</span>
+
+<span class="c1">#: The default size (in pixels) of the points of a graph with a point per block, when it isn't sized by data. See the</span>
+<span class="c1">#: Julia</span>
+<span class="c1">#: `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.BLOCK_POINT_SIZE_FOR_GRAPHS&gt;`__</span>
+<span class="c1">#: for details.</span>
+<span class="n">BLOCK_POINT_SIZE_FOR_GRAPHS</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">BLOCK_POINT_SIZE_FOR_GRAPHS</span><span class="p">)</span>
 
 <span class="c1">#: The ``hover_format`` of a size (a count): a whole number. See the Julia</span>
 <span class="c1">#: `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.SIZE_HOVER_FORMAT_FOR_GRAPHS&gt;`__</span>
@@ -2076,6 +2101,143 @@
     <span class="k">return</span> <span class="n">_from_julia_array</span><span class="p">(</span>
         <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">get_mean_total_UMIs_per_cell_vector</span><span class="p">(</span>
             <span class="n">daf</span><span class="p">,</span> <span class="o">**</span><span class="n">_given</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">entries</span><span class="p">),</span> <span class="n">via</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">via</span><span class="p">))</span>
+        <span class="p">)</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="c1"># Pooled UMIs.</span>
+
+
+<div class="viewcode-block" id="fill_pooled_UMIs">
+<a class="viewcode-back" href="../../data_sources.html#metacellsgraphspy.data_sources.fill_pooled_UMIs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fill_pooled_UMIs</span><span class="p">(</span>  <span class="c1"># pylint: disable=invalid-name</span>
+    <span class="n">sinks</span><span class="p">:</span> <span class="n">VectorDataSinks</span><span class="p">,</span>
+    <span class="n">daf</span><span class="p">:</span> <span class="n">DafReader</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">pooled_axis</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">pooled_entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">show_legend</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">log_base</span><span class="p">:</span> <span class="n">LogBase</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">hover_format</span><span class="p">:</span> <span class="n">HoverFormat</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Fill the ``sinks`` with the UMIs of each of the ``entries`` of the ``daf`` genes, pooled over the</span>
+<span class="sd">    ``pooled_entries`` of the ``pooled_axis`` (by default, all the metacells), shown as a count, and name the entities</span>
+<span class="sd">    after the ``entries``. See the Julia</span>
+<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_pooled_UMIs!&gt;`__</span>
+<span class="sd">    for details.</span>
+<span class="sd">    """</span>
+    <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">fill_pooled_UMIs_b</span><span class="p">(</span>
+        <span class="n">_to_julia</span><span class="p">(</span><span class="n">sinks</span><span class="p">),</span>
+        <span class="n">daf</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">_given</span><span class="p">(</span>
+            <span class="n">pooled_axis</span><span class="o">=</span><span class="n">pooled_axis</span><span class="p">,</span>
+            <span class="n">pooled_entries</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">pooled_entries</span><span class="p">),</span>
+            <span class="n">entries</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">entries</span><span class="p">),</span>
+            <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span>
+            <span class="n">show_legend</span><span class="o">=</span><span class="n">show_legend</span><span class="p">,</span>
+            <span class="n">log_base</span><span class="o">=</span><span class="n">_to_julia</span><span class="p">(</span><span class="n">log_base</span><span class="p">),</span>
+            <span class="n">hover_format</span><span class="o">=</span><span class="n">hover_format</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="get_pooled_UMIs_vector">
+<a class="viewcode-back" href="../../data_sources.html#metacellsgraphspy.data_sources.get_pooled_UMIs_vector">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_pooled_UMIs_vector</span><span class="p">(</span>  <span class="c1"># pylint: disable=invalid-name</span>
+    <span class="n">daf</span><span class="p">:</span> <span class="n">DafReader</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">pooled_axis</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">pooled_entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Get the UMIs of each of the ``entries`` of the ``daf`` genes, pooled over the ``pooled_entries`` of the</span>
+<span class="sd">    ``pooled_axis`` (by default, all the metacells). See the Julia</span>
+<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_pooled_UMIs_vector&gt;`__</span>
+<span class="sd">    for details.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_from_julia_array</span><span class="p">(</span>
+        <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">get_pooled_UMIs_vector</span><span class="p">(</span>
+            <span class="n">daf</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">_given</span><span class="p">(</span>
+                <span class="n">pooled_axis</span><span class="o">=</span><span class="n">pooled_axis</span><span class="p">,</span>
+                <span class="n">pooled_entries</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">pooled_entries</span><span class="p">),</span>
+                <span class="n">entries</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">entries</span><span class="p">),</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="fill_pooled_fraction">
+<a class="viewcode-back" href="../../data_sources.html#metacellsgraphspy.data_sources.fill_pooled_fraction">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fill_pooled_fraction</span><span class="p">(</span>
+    <span class="n">sinks</span><span class="p">:</span> <span class="n">VectorDataSinks</span><span class="p">,</span>
+    <span class="n">daf</span><span class="p">:</span> <span class="n">DafReader</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">pooled_axis</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">pooled_entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">gene_fraction_regularization</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">percent</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">show_legend</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">log_base</span><span class="p">:</span> <span class="n">LogBase</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">hover_format</span><span class="p">:</span> <span class="n">HoverFormat</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Fill the ``sinks`` with the expression level of each of the ``entries`` of the ``daf`` genes, pooled over the</span>
+<span class="sd">    ``pooled_entries`` of the ``pooled_axis`` (by default, all the metacells), shown as an expression level, and name</span>
+<span class="sd">    the entities after the ``entries``. See the Julia</span>
+<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_pooled_fraction!&gt;`__</span>
+<span class="sd">    for details.</span>
+<span class="sd">    """</span>
+    <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">fill_pooled_fraction_b</span><span class="p">(</span>
+        <span class="n">_to_julia</span><span class="p">(</span><span class="n">sinks</span><span class="p">),</span>
+        <span class="n">daf</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">_given</span><span class="p">(</span>
+            <span class="n">pooled_axis</span><span class="o">=</span><span class="n">pooled_axis</span><span class="p">,</span>
+            <span class="n">pooled_entries</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">pooled_entries</span><span class="p">),</span>
+            <span class="n">entries</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">entries</span><span class="p">),</span>
+            <span class="n">gene_fraction_regularization</span><span class="o">=</span><span class="n">gene_fraction_regularization</span><span class="p">,</span>
+            <span class="n">percent</span><span class="o">=</span><span class="n">percent</span><span class="p">,</span>
+            <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span>
+            <span class="n">show_legend</span><span class="o">=</span><span class="n">show_legend</span><span class="p">,</span>
+            <span class="n">log_base</span><span class="o">=</span><span class="n">_to_julia</span><span class="p">(</span><span class="n">log_base</span><span class="p">),</span>
+            <span class="n">hover_format</span><span class="o">=</span><span class="n">hover_format</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="get_pooled_fraction_vector">
+<a class="viewcode-back" href="../../data_sources.html#metacellsgraphspy.data_sources.get_pooled_fraction_vector">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_pooled_fraction_vector</span><span class="p">(</span>
+    <span class="n">daf</span><span class="p">:</span> <span class="n">DafReader</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">pooled_axis</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">pooled_entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+    <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Get the expression level of each of the ``entries`` of the ``daf`` genes, pooled over the ``pooled_entries`` of the</span>
+<span class="sd">    ``pooled_axis`` (by default, all the metacells). See the Julia</span>
+<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_pooled_fraction_vector&gt;`__</span>
+<span class="sd">    for details.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_from_julia_array</span><span class="p">(</span>
+        <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">get_pooled_fraction_vector</span><span class="p">(</span>
+            <span class="n">daf</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">_given</span><span class="p">(</span>
+                <span class="n">pooled_axis</span><span class="o">=</span><span class="n">pooled_axis</span><span class="p">,</span>
+                <span class="n">pooled_entries</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">pooled_entries</span><span class="p">),</span>
+                <span class="n">entries</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">entries</span><span class="p">),</span>
+            <span class="p">),</span>
         <span class="p">)</span>
     <span class="p">)</span></div>
 

@@ -118,6 +118,15 @@
 <ul>
 
 <li class="toctree-l3">
+<a class="reference internal" href="#metacellsgraphspy.scatter_graphs.add_differential_expression_default_sizes">
+<code class="docutils literal notranslate">
+<span class="pre">add_differential_expression_default_sizes()
+</span>
+</code>
+</a>
+</li>
+
+<li class="toctree-l3">
 <a class="reference internal" href="#metacellsgraphspy.scatter_graphs.add_gene_gene_default_colors">
 <code class="docutils literal notranslate">
 <span class="pre">add_gene_gene_default_colors()
@@ -130,6 +139,15 @@
 <a class="reference internal" href="#metacellsgraphspy.scatter_graphs.add_gene_gene_default_sizes">
 <code class="docutils literal notranslate">
 <span class="pre">add_gene_gene_default_sizes()
+</span>
+</code>
+</a>
+</li>
+
+<li class="toctree-l3">
+<a class="reference internal" href="#metacellsgraphspy.scatter_graphs.add_umap_default_sizes">
+<code class="docutils literal notranslate">
+<span class="pre">add_umap_default_sizes()
 </span>
 </code>
 </a>
@@ -301,6 +319,93 @@
 <a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html">documentation
 </a> for details.
 </p>
+
+<dl class="py function">
+
+<dt class="sig sig-object py" id="metacellsgraphspy.scatter_graphs.add_differential_expression_default_sizes">
+
+<span class="sig-prename descclassname">
+<span class="pre">metacellsgraphspy.scatter_graphs.
+</span>
+</span>
+<span class="sig-name descname">
+<span class="pre">add_differential_expression_default_sizes
+</span>
+</span>
+<span class="sig-paren">(
+</span>
+<em class="sig-param">
+<span class="n">
+<span class="pre">graph
+</span>
+</span>
+</em>
+<span class="sig-paren">)
+</span>
+<a class="reference internal" href="_modules/metacellsgraphspy/scatter_graphs.html#add_differential_expression_default_sizes">
+<span class="viewcode-link">
+<span class="pre">[source]
+</span>
+</span>
+</a>
+<a class="headerlink" href="#metacellsgraphspy.scatter_graphs.add_differential_expression_default_sizes" title="Link to this definition">
+</a>
+</dt>
+
+<dd>
+<p>Add the default sizes of the points (the genes) of a 
+<a class="reference internal" href="#metacellsgraphspy.scatter_graphs.differential_expression_graph" title="metacellsgraphspy.scatter_graphs.differential_expression_graph">
+<code class="xref py py-func docutils literal notranslate">
+<span class="pre">differential_expression_graph()
+</span>
+</code>
+</a>: the fixed size of
+genes (
+<a class="reference internal" href="data_sources.html#metacellsgraphspy.data_sources.GENE_POINT_SIZE_FOR_GRAPHS" title="metacellsgraphspy.data_sources.GENE_POINT_SIZE_FOR_GRAPHS">
+<code class="xref py py-obj docutils literal notranslate">
+<span class="pre">GENE_POINT_SIZE_FOR_GRAPHS
+</span>
+</code>
+</a>). See the Julia
+
+<a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_differential_expression_default_sizes!">documentation
+</a>
+for details.
+</p>
+
+<dl class="field-list simple">
+
+<dt class="field-odd">Parameters
+<span class="colon">:
+</span>
+</dt>
+
+<dd class="field-odd">
+<p>
+<strong>graph
+</strong> (
+<em>PointsGraph
+</em>)
+</p>
+
+</dd>
+
+<dt class="field-even">Return type
+<span class="colon">:
+</span>
+</dt>
+
+<dd class="field-even">
+<p>None
+</p>
+
+</dd>
+
+</dl>
+
+</dd>
+</dl>
+
 
 <dl class="py function">
 
@@ -527,13 +632,164 @@ for details.
 <code class="docutils literal notranslate">
 <span class="pre">daf
 </span>
-</code>, if the 
+</code>: their numbers of cells, or, without them, the fixed size of the entries
+of the 
+<code class="docutils literal notranslate">
+<span class="pre">axis
+</span>
+</code>. See the Julia
+
+<a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_gene_gene_default_sizes!">documentation
+</a>
+for details.
+</p>
+
+<dl class="field-list simple">
+
+<dt class="field-odd">Parameters
+<span class="colon">:
+</span>
+</dt>
+
+<dd class="field-odd">
+<ul class="simple">
+
+<li>
+<p>
+<strong>graph
+</strong> (
+<em>PointsGraph
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>daf
+</strong> (
+<em>DafReader
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>axis
+</strong> (
+<em>str
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+</ul>
+
+</dd>
+
+<dt class="field-even">Return type
+<span class="colon">:
+</span>
+</dt>
+
+<dd class="field-even">
+<p>None
+</p>
+
+</dd>
+
+</dl>
+
+</dd>
+</dl>
+
+
+<dl class="py function">
+
+<dt class="sig sig-object py" id="metacellsgraphspy.scatter_graphs.add_umap_default_sizes">
+
+<span class="sig-prename descclassname">
+<span class="pre">metacellsgraphspy.scatter_graphs.
+</span>
+</span>
+<span class="sig-name descname">
+<span class="pre">add_umap_default_sizes
+</span>
+</span>
+<span class="sig-paren">(
+</span>
+<em class="sig-param">
+<span class="n">
+<span class="pre">graph
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">daf
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="keyword-only-separator o">
+<abbr title="Keyword-only parameters separator (PEP 3102)">
+<span class="pre">*
+</span>
+</abbr>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">axis
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>
+<span class="sig-paren">)
+</span>
+<a class="reference internal" href="_modules/metacellsgraphspy/scatter_graphs.html#add_umap_default_sizes">
+<span class="viewcode-link">
+<span class="pre">[source]
+</span>
+</span>
+</a>
+<a class="headerlink" href="#metacellsgraphspy.scatter_graphs.add_umap_default_sizes" title="Link to this definition">
+</a>
+</dt>
+
+<dd>
+<p>Add the default sizes of the points (the entries of the 
+<code class="docutils literal notranslate">
+<span class="pre">axis
+</span>
+</code>, by default the metacells) of a
+
+<a class="reference internal" href="#metacellsgraphspy.scatter_graphs.umap_graph" title="metacellsgraphspy.scatter_graphs.umap_graph">
+<code class="xref py py-func docutils literal notranslate">
+<span class="pre">umap_graph()
+</span>
+</code>
+</a> of the 
 <code class="docutils literal notranslate">
 <span class="pre">daf
 </span>
-</code> has their data. See the Julia
+</code>: their numbers of cells, or, without them, the fixed size of the entries of
+the 
+<code class="docutils literal notranslate">
+<span class="pre">axis
+</span>
+</code>. See the Julia
 
-<a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_gene_gene_default_sizes!">documentation
+<a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_umap_default_sizes!">documentation
 </a>
 for details.
 </p>
@@ -2234,63 +2490,21 @@ for details.
 </em>, 
 <em class="sig-param">
 <span class="n">
-<span class="pre">x_title
-</span>
-</span>
-<span class="o">
-<span class="pre">=
-</span>
-</span>
-<span class="default_value">
-<span class="pre">Ellipsis
-</span>
-</span>
-</em>, 
-<em class="sig-param">
-<span class="n">
-<span class="pre">y_title
-</span>
-</span>
-<span class="o">
-<span class="pre">=
-</span>
-</span>
-<span class="default_value">
-<span class="pre">Ellipsis
-</span>
-</span>
-</em>, 
-<em class="sig-param">
-<span class="n">
-<span class="pre">log_base
-</span>
-</span>
-<span class="o">
-<span class="pre">=
-</span>
-</span>
-<span class="default_value">
-<span class="pre">Ellipsis
-</span>
-</span>
-</em>, 
-<em class="sig-param">
-<span class="n">
-<span class="pre">percent
-</span>
-</span>
-<span class="o">
-<span class="pre">=
-</span>
-</span>
-<span class="default_value">
-<span class="pre">Ellipsis
-</span>
-</span>
-</em>, 
-<em class="sig-param">
-<span class="n">
 <span class="pre">max_q_value
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">band_fold
 </span>
 </span>
 <span class="o">
@@ -2329,7 +2543,7 @@ for details.
 </dt>
 
 <dd>
-<p>Put a differential expression 
+<p>Put the comparison of the two groups of a differential expression 
 <code class="docutils literal notranslate">
 <span class="pre">report
 </span>
@@ -2345,8 +2559,20 @@ for details.
 <span class="pre">graph
 </span>
 </code>, a point per
-gene, colored by its significance, with labels on the significant genes with the highest and the lowest folds. See
-the Julia
+gene: its color by its significance (its q value, and its fold against the 
+<code class="docutils literal notranslate">
+<span class="pre">band_fold
+</span>
+</code>), labels on the
+significant genes with the highest and the lowest folds, and the fold and q value of each gene in its hover. The
+coordinates (see 
+<a class="reference internal" href="data_sources.html#metacellsgraphspy.data_sources.fill_pooled_fraction" title="metacellsgraphspy.data_sources.fill_pooled_fraction">
+<code class="xref py py-func docutils literal notranslate">
+<span class="pre">fill_pooled_fraction()
+</span>
+</code>
+</a>) and the rest of the hovers come
+from other data sources. See the Julia
 
 <a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_differential_expression_values!">documentation
 </a>
@@ -2383,61 +2609,26 @@ for details.
 
 <li>
 <p>
-<strong>x_title
-</strong> (
-<em>str
-</em>
-<em> | 
-</em>
-<em>EllipsisType
-</em>)
-</p>
-</li>
-
-<li>
-<p>
-<strong>y_title
-</strong> (
-<em>str
-</em>
-<em> | 
-</em>
-<em>EllipsisType
-</em>)
-</p>
-</li>
-
-<li>
-<p>
-<strong>log_base
-</strong> (
-<em>LogBase
-</em>
-<em> | 
-</em>
-<em>EllipsisType
-</em>)
-</p>
-</li>
-
-<li>
-<p>
-<strong>percent
-</strong> (
-<em>bool
-</em>
-<em> | 
-</em>
-<em>EllipsisType
-</em>)
-</p>
-</li>
-
-<li>
-<p>
 <strong>max_q_value
 </strong> (
 <em>float
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>band_fold
+</strong> (
+<em>float
+</em>
+<em> | 
+</em>
+<em>None
 </em>
 <em> | 
 </em>

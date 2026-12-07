@@ -90,17 +90,22 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.anndata_data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">ad_fill_genes_fold_matrix</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.anndata_data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">ad_fill_is_lateral</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.anndata_data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">ad_fill_n_cells</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.anndata_data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">ad_fill_pooled_fraction</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.anndata_data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">ad_fill_pooled_UMIs</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.anndata_data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">ad_fill_type</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.anndata_data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">ad_get_differential_expression_report</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.anndata_data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">ad_get_top_marker_gene_indices</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAXIMUM_GENE_FRACTION_FOR_GRAPHS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">METACELL_POINT_SIZE_FOR_GRAPHS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">TOP_MARKERS_COUNT_FOR_GRAPHS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">Entries</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">function_default</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_differential_expression_report</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.data_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">put_fixed_size_configuration</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.heatmap_graphs</span><span class="w"> </span><span class="kn">import</span> <span class="n">put_genes_heatmap_configuration</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.julia_import</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.julia_import</span><span class="w"> </span><span class="kn">import</span> <span class="n">DefaultValue</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.scatter_graphs</span><span class="w"> </span><span class="kn">import</span> <span class="n">differential_expression_graph</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.scatter_graphs</span><span class="w"> </span><span class="kn">import</span> <span class="n">put_differential_expression_configuration</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.scatter_graphs</span><span class="w"> </span><span class="kn">import</span> <span class="n">put_differential_expression_values</span>
 
@@ -190,11 +195,14 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">ad_add_gene_gene_default_sizes</span><span class="p">(</span><span class="n">graph</span><span class="p">:</span> <span class="n">PointsGraph</span><span class="p">,</span> <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Add the default sizes of the points (the metacells) of an :py:func:`ad_gene_gene_graph` of the ``adata``: the number</span>
-<span class="sd">    of cells of each metacell, if the ``obs`` has a ``grouped`` column. This is the ``AnnData`` counterpart of</span>
+<span class="sd">    of cells of each metacell, if the ``obs`` has a ``grouped`` column, and otherwise the fixed size of metacells</span>
+<span class="sd">    (:py:obj:`~metacellsgraphspy.data_sources.METACELL_POINT_SIZE_FOR_GRAPHS`). This is the ``AnnData`` counterpart of</span>
 <span class="sd">    :py:func:`~metacellsgraphspy.scatter_graphs.add_gene_gene_default_sizes`.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="s2">"grouped"</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">:</span>
-        <span class="n">ad_fill_n_cells</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">points_sizes_vector_fields</span><span class="p">(),</span> <span class="n">adata</span><span class="p">)</span></div>
+        <span class="n">ad_fill_n_cells</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">points_sizes_vector_fields</span><span class="p">(),</span> <span class="n">adata</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">put_fixed_size_configuration</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">points_sizes_vector_fields</span><span class="p">(),</span> <span class="n">size</span><span class="o">=</span><span class="n">METACELL_POINT_SIZE_FOR_GRAPHS</span><span class="p">)</span></div>
 
 
 
@@ -244,16 +252,35 @@
         <span class="p">)</span>
 
     <span class="n">graph</span> <span class="o">=</span> <span class="n">points_graph</span><span class="p">()</span>
-    <span class="n">put_differential_expression_values</span><span class="p">(</span>
-        <span class="n">graph</span><span class="p">,</span>
-        <span class="n">report</span><span class="p">,</span>
-        <span class="n">x_title</span><span class="o">=</span><span class="n">x_title</span><span class="p">,</span>
-        <span class="n">y_title</span><span class="o">=</span><span class="n">y_title</span><span class="p">,</span>
-        <span class="n">log_base</span><span class="o">=</span><span class="n">log_base</span><span class="p">,</span>
-        <span class="n">percent</span><span class="o">=</span><span class="n">percent</span><span class="p">,</span>
-        <span class="n">max_q_value</span><span class="o">=</span><span class="n">max_q_value</span><span class="p">,</span>
-        <span class="n">labels_count</span><span class="o">=</span><span class="n">labels_count</span><span class="p">,</span>
+    <span class="n">gene_names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">report</span><span class="p">[</span><span class="s2">"gene"</span><span class="p">])</span>
+    <span class="n">shown_titles</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">function_default</span><span class="p">(</span><span class="n">differential_expression_graph</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">)</span> <span class="k">else</span> <span class="n">title</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">title</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"x_title"</span><span class="p">,</span> <span class="n">x_title</span><span class="p">),</span> <span class="p">(</span><span class="s2">"y_title"</span><span class="p">,</span> <span class="n">y_title</span><span class="p">))</span>
+    <span class="p">]</span>
+    <span class="n">is_percent</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">function_default</span><span class="p">(</span><span class="n">differential_expression_graph</span><span class="p">,</span> <span class="s2">"percent"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">percent</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">)</span> <span class="k">else</span> <span class="n">percent</span>
     <span class="p">)</span>
+    <span class="k">for</span> <span class="n">title</span><span class="p">,</span> <span class="n">entries</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">shown_titles</span><span class="p">,</span> <span class="p">(</span><span class="n">x_entries</span><span class="p">,</span> <span class="n">y_entries</span><span class="p">)):</span>
+        <span class="n">ad_fill_pooled_UMIs</span><span class="p">(</span>
+            <span class="n">graph</span><span class="o">.</span><span class="n">points_entities</span><span class="p">(),</span> <span class="n">adata</span><span class="p">,</span> <span class="n">pooled_entries</span><span class="o">=</span><span class="n">entries</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">gene_names</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s2"> UMIs"</span>
+        <span class="p">)</span>
+    <span class="k">for</span> <span class="n">sinks</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">entries</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">x_axis_vector_fields</span><span class="p">(),</span> <span class="n">graph</span><span class="o">.</span><span class="n">y_axis_vector_fields</span><span class="p">()),</span> <span class="n">shown_titles</span><span class="p">,</span> <span class="p">(</span><span class="n">x_entries</span><span class="p">,</span> <span class="n">y_entries</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="n">ad_fill_pooled_fraction</span><span class="p">(</span>
+            <span class="n">sinks</span><span class="p">,</span>
+            <span class="n">adata</span><span class="p">,</span>
+            <span class="n">pooled_entries</span><span class="o">=</span><span class="n">entries</span><span class="p">,</span>
+            <span class="n">entries</span><span class="o">=</span><span class="n">gene_names</span><span class="p">,</span>
+            <span class="n">gene_fraction_regularization</span><span class="o">=</span><span class="n">gene_fraction_regularization</span><span class="p">,</span>
+            <span class="n">percent</span><span class="o">=</span><span class="n">is_percent</span><span class="p">,</span>
+            <span class="n">log_base</span><span class="o">=</span><span class="n">log_base</span><span class="p">,</span>
+            <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s2"> percent"</span> <span class="k">if</span> <span class="n">is_percent</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s2"> fraction"</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="n">put_differential_expression_values</span><span class="p">(</span>
+        <span class="n">graph</span><span class="p">,</span> <span class="n">report</span><span class="p">,</span> <span class="n">max_q_value</span><span class="o">=</span><span class="n">max_q_value</span><span class="p">,</span> <span class="n">band_fold</span><span class="o">=</span><span class="n">band_fold</span><span class="p">,</span> <span class="n">labels_count</span><span class="o">=</span><span class="n">labels_count</span>
+    <span class="p">)</span>
+    <span class="n">ad_fill_is_lateral</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">points_entities</span><span class="p">(),</span> <span class="n">adata</span><span class="p">)</span>
     <span class="n">put_differential_expression_configuration</span><span class="p">(</span>
         <span class="n">graph</span><span class="o">.</span><span class="n">configuration</span><span class="p">,</span>
         <span class="n">x_title</span><span class="o">=</span><span class="n">x_title</span><span class="p">,</span>
