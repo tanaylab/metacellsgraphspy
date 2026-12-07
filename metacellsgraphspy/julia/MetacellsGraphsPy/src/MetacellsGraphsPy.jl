@@ -9,6 +9,7 @@ using PythonCall
 using PrecompileTools
 
 import DafPy
+import DataAxesFormats
 import Metacells
 import MetacellsGraphs
 import MetacellsPy

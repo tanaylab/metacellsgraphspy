@@ -5,6 +5,7 @@ authors = ["Oren Ben-Kiki <oren@ben-kiki.org>"]
 
 [deps]
 DafPy = "bce8d41a-ca8b-4b7d-9a87-596a50b60218"
+DataAxesFormats = "1375bf9c-a47d-45a1-aad5-626dd8629d98"
 Metacells = "2c3fbd22-7937-42a8-a46e-a575a65e83f1"
 MetacellsGraphs = "b78c44d1-95b4-453a-bb1d-4e115706a256"
 MetacellsPy = "edb2c08b-4fb6-4156-829c-ebd69ab6a04f"
@@ -14,6 +15,7 @@ SomeGraphsPy = "1b9d24fc-7519-4524-8b65-2a7a0e1ba715"
 
 [compat]
 DafPy = "0.3.0"
+DataAxesFormats = "0.3.0"
 Metacells = "0.1.0"
 MetacellsGraphs = "0.1.0"
 MetacellsPy = "0.1.0"

@@ -8,6 +8,7 @@ package computes.
 
 import json
 import os
+import re
 import tomllib
 from typing import Any
 from typing import Collection
@@ -38,6 +39,23 @@ def test_glue_version_is_the_package_version() -> None:
     ``MetacellsGraphsPy`` ships inside this package, so their versions are the same.
     """
     assert _glue_project()["version"] == mg.__version__
+
+
+def test_julia_names_are_bound_in_the_glue() -> None:
+    """
+    While ``MetacellsGraphsPy`` is precompiled, ``jl`` is that module rather than ``Main``. So each Julia name this
+    package uses through ``jl`` is bound in it too. For example, each Julia package it uses is a dependency of it.
+    """
+    package_directory = os.path.dirname(mg.__file__)
+    names: set[str] = set()
+    for file_name in os.listdir(package_directory):
+        if file_name.endswith(".py"):
+            with open(os.path.join(package_directory, file_name), encoding="utf8") as file:
+                names.update(re.findall(r"\bjl\.([A-Z]\w*)", file.read()))
+    assert "MetacellsGraphs" in names
+    glue = jl.MetacellsGraphsPy
+    unbound = sorted(name for name in names if not jl.isdefined(glue, jl.Symbol(name)))
+    assert not unbound, f"not bound in MetacellsGraphsPy: {unbound}"
 
 
 def _dependencies_of(package: str) -> Collection[str]:
