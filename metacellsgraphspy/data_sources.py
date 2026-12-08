@@ -54,7 +54,6 @@ from .julia_import import jl
 __all__ = [
     "BLOCK_POINT_SIZE_FOR_GRAPHS",
     "CORRELATION_HOVER_FORMAT_FOR_GRAPHS",
-    "EMPTY_CATEGORY_COLOR",
     "EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS",
     "EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS",
     "Entries",
@@ -287,11 +286,6 @@ FOLD_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(jl.MetacellsGraphs.FOLD_
 #: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.CORRELATION_HOVER_FORMAT_FOR_GRAPHS>`__
 #: for details.
 CORRELATION_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(jl.MetacellsGraphs.CORRELATION_HOVER_FORMAT_FOR_GRAPHS)
-
-#: The color to give to entities without any value of a category (e.g. with no type or no block). See the Julia
-#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.EMPTY_CATEGORY_COLOR>`__
-#: for details.
-EMPTY_CATEGORY_COLOR: str = str(jl.MetacellsGraphs.EMPTY_CATEGORY_COLOR)
 
 
 def function_default(function: Callable[..., Any], parameter: str) -> Any:

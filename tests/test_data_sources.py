@@ -67,7 +67,6 @@ def test_constants() -> None:
     """
     assert mg.GENE_FRACTION_REGULARIZATION_FOR_GRAPHS == 1e-5
     assert mg.MAX_FOLD_FOR_GRAPHS == 3.0
-    assert mg.EMPTY_CATEGORY_COLOR == "grey"
 
 
 def test_function_default() -> None:

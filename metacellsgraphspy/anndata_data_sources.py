@@ -25,6 +25,7 @@ import pandas as pd
 import scipy.sparse as sp  # type: ignore
 from anndata import AnnData  # type: ignore
 from somegraphspy import DEFAULT_HOVER_FORMAT
+from somegraphspy import EMPTY_CATEGORY_COLOR
 from somegraphspy import HoverFormat
 from somegraphspy import LogBase
 from somegraphspy import MatrixDataSinks
@@ -37,7 +38,6 @@ from somegraphspy import put_matrix_names_data
 from somegraphspy import put_vector_data
 from somegraphspy import put_vector_names_data
 
-from .data_sources import EMPTY_CATEGORY_COLOR
 from .data_sources import EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
 from .data_sources import EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS
 from .data_sources import FOLD_HOVER_FORMAT_FOR_GRAPHS
@@ -445,7 +445,7 @@ def ad_get_type_colors(
 ) -> Mapping[str, str]:
     """
     Get the palette mapping each type to its color from the ``type_colors_csv`` file, with an additional
-    ``empty_type_color`` (by default, :py:obj:`~metacellsgraphspy.data_sources.EMPTY_CATEGORY_COLOR`) for entries with no
+    ``empty_type_color`` (by default, :py:obj:`~somegraphspy.EMPTY_CATEGORY_COLOR`) for entries with no
     type (the empty string), unless it is ``None``. The file has a header line. Its first column is the type and its
     second column is the color. The names of the columns don't matter. This is the ``AnnData`` counterpart of
     :py:func:`~metacellsgraphspy.data_sources.get_type_colors`.
