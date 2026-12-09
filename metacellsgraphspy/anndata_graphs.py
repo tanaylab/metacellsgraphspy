@@ -61,16 +61,17 @@ def ad_gene_gene_graph(
     percent: bool | DefaultValue = DEFAULT,
     same_scale: bool | DefaultValue = DEFAULT,
     maximum_fraction: float | None | DefaultValue = DEFAULT,
+    figure_title: str | None | DefaultValue = DEFAULT,
 ) -> PointsGraph:
     """
     The expression of ``x_gene`` against ``y_gene``, a point per each of the ``entries`` of the ``adata``, on log scale.
     Both axes use the same ``log_base`` (10 by default, or linear for ``None``), and show the fractions as percents if
     ``percent`` (by default). By default, both axes have the ``same_scale``, from a fraction of 0 to the
     ``maximum_fraction`` (by default, :py:obj:`~metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS`, or the
-    data's range for ``None``). This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.scatter_graphs.gene_gene_graph`.
+    data's range for ``None``). The ``figure_title`` (if any) is the title of the whole graph. This is the ``AnnData``
+    counterpart of :py:func:`~metacellsgraphspy.scatter_graphs.gene_gene_graph`.
     """
-    graph = points_graph()
+    graph = points_graph(figure_title=figure_title)
     graph.configuration.points_title = "metacell"
     graph.configuration.same_scale = True if isinstance(same_scale, DefaultValue) else same_scale
     if isinstance(maximum_fraction, DefaultValue):
@@ -144,13 +145,15 @@ def ad_differential_expression_graph(
     min_significant_gene_UMIs: int | DefaultValue = DEFAULT,  # pylint: disable=invalid-name
     max_q_value: float | DefaultValue = DEFAULT,
     labels_count: int | DefaultValue = DEFAULT,
+    figure_title: str | None | DefaultValue = DEFAULT,
 ) -> PointsGraph:
     """
     The expression of the ``genes`` (by default, the markers) in two groups of the metacells of the ``adata``, a point
     per gene: its fraction in the ``x_entries`` against its fraction in the ``y_entries``, on log scale. The UMIs and
     the q values are estimated (see
     :py:func:`~metacellsgraphspy.anndata_data_sources.ad_get_differential_expression_report`). If none of the ``genes``
-    has enough UMIs to be shown, this is an error rather than an empty graph. This is the ``AnnData`` counterpart of
+    has enough UMIs to be shown, this is an error rather than an empty graph. The ``figure_title`` (if any) is the title
+    of the whole graph. This is the ``AnnData`` counterpart of
     :py:func:`~metacellsgraphspy.scatter_graphs.differential_expression_graph`.
     """
     report = ad_get_differential_expression_report(
@@ -170,7 +173,7 @@ def ad_differential_expression_graph(
             f"none of the genes has {min_significant_gene_UMIs} UMIs in the X and Y entries of the metacell"
         )
 
-    graph = points_graph()
+    graph = points_graph(figure_title=figure_title)
     gene_names = list(report["gene"])
     shown_titles = [
         function_default(differential_expression_graph, name) if isinstance(title, DefaultValue) else title
@@ -224,6 +227,7 @@ def ad_genes_heatmap_graph(
     max_fold: float | DefaultValue = DEFAULT,
     significant_fold: float | None | DefaultValue = DEFAULT,
     minimal_fold: float | DefaultValue = DEFAULT,
+    figure_title: str | None | DefaultValue = DEFAULT,
 ) -> HeatmapGraph:
     """
     The expression of the ``genes`` (by default, the
@@ -232,14 +236,14 @@ def ad_genes_heatmap_graph(
     ``adata`` (by default, all the metacells), as the fold factor of the gene from its median across the entries.
     Unless the ``significant_fold`` is ``None``, the folds are pruned (see
     :py:func:`~metacellsgraphspy.anndata_data_sources.ad_get_genes_fold_matrix`), and the genes with no significant
-    fold are hidden. This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.heatmap_graphs.genes_heatmap_graph`.
+    fold are hidden. The ``figure_title`` (if any) is the title of the whole graph. This is the ``AnnData`` counterpart
+    of :py:func:`~metacellsgraphspy.heatmap_graphs.genes_heatmap_graph`.
     """
     if genes is None or isinstance(genes, DefaultValue):
         genes = ad_get_top_marker_gene_indices(adata, markers_count=TOP_MARKERS_COUNT_FOR_GRAPHS)
     if isinstance(significant_fold, DefaultValue):
         significant_fold = SIGNIFICANT_FOLD_FOR_GRAPHS
-    graph = heatmap_graph()
+    graph = heatmap_graph(figure_title=figure_title)
     ad_fill_genes_fold_matrix(
         graph.entries_matrix_fields(),
         adata,

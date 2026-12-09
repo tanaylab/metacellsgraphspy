@@ -180,8 +180,9 @@ def test_gene_base_delta_correlations_graph() -> None:
     daf.add_axis("base_block", ["B1", "B2"])
     daf.set_matrix("gene", "base_block", correlation, np.array([[0.4, 0.6], [0.0, 0.0]], dtype="float32", order="F"))
 
-    graph = mg.gene_base_delta_correlations_graph(daf=daf, base_daf=base_daf, gene="A")
+    graph = mg.gene_base_delta_correlations_graph(daf=daf, base_daf=base_daf, gene="A", figure_title="gene A")
     assert isinstance(graph, PointsGraph)
+    assert graph.data.figure_title == "gene A"
     assert [round(float(x), 3) for x in _list(graph.data.x.vector)] == [0.1, -0.1]
     assert [round(float(y), 3) for y in _list(graph.data.y.vector)] == [0.1, 0.2]
     assert graph.fig is not None
@@ -280,3 +281,17 @@ def test_differential_expression_sizes() -> None:
     assert _list(graph.data.points.sizes.vector) == [880, 880, 200, 450]
     assert graph.configuration.points.sizes.title == "pooled UMIs"
     assert graph.fig is not None
+
+
+def test_figure_title() -> None:
+    """
+    Each graph has no title by default, and takes the given ``figure_title``.
+    """
+    assert mg.gene_gene_graph(_test_daf(), x_gene="A", y_gene="B").data.figure_title is None
+    graph = mg.gene_gene_graph(_test_daf(), x_gene="A", y_gene="B", figure_title="all metacells")
+    assert graph.data.figure_title == "all metacells"
+    assert mg.umap_graph(_test_daf(), figure_title="all metacells").data.figure_title == "all metacells"
+    graph = mg.differential_expression_graph(
+        _groups_daf(), x_entries=["M1", "M2"], y_entries=["M3", "M4"], figure_title="markers"
+    )
+    assert graph.data.figure_title == "markers"

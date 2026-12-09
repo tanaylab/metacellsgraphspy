@@ -101,6 +101,15 @@ def test_genes_count() -> None:
     assert list(bars_names) == ["A"]
 
 
+def test_figure_title() -> None:
+    """
+    Both graphs take the given ``figure_title``.
+    """
+    daf, base_daf = _test_dafs()
+    assert mg.improved_genes_graph(daf=daf, base_daf=base_daf, figure_title="up").data.figure_title == "up"
+    assert mg.degraded_genes_graph(daf=daf, base_daf=base_daf, figure_title="down").data.figure_title == "down"
+
+
 def test_default_annotations() -> None:
     """
     The default annotations are a second call, reading the flags of the base.

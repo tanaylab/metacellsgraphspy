@@ -240,3 +240,18 @@ def test_ad_differential_expression_pooled_umis() -> None:
     mg.ad_fill_pooled_UMIs(graph.points_sizes_vector_fields(), adata, pooled_entries=["M1", "M2", "M3", "M4"])
     assert np.allclose(_list(graph.data.points.sizes.vector), [880, 880, 200, 450], rtol=1e-5)
     assert graph.configuration.points.sizes.title == "pooled UMIs"
+
+
+def test_ad_figure_title() -> None:
+    """
+    Each graph has no title by default, and takes the given ``figure_title``.
+    """
+    assert mg.ad_gene_gene_graph(_test_adata(), x_gene="A", y_gene="B").data.figure_title is None
+    graph = mg.ad_gene_gene_graph(_test_adata(), x_gene="A", y_gene="B", figure_title="all metacells")
+    assert graph.data.figure_title == "all metacells"
+    heatmap = mg.ad_genes_heatmap_graph(_test_adata(), genes=["A", "B"], significant_fold=None, figure_title="A, B")
+    assert heatmap.data.figure_title == "A, B"
+    graph = mg.ad_differential_expression_graph(
+        _groups_adata(), x_entries=["M1", "M2"], y_entries=["M3", "M4"], figure_title="markers"
+    )
+    assert graph.data.figure_title == "markers"

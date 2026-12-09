@@ -45,14 +45,15 @@ def gene_gene_graph(
     percent: bool | DefaultValue = DEFAULT,
     same_scale: bool | DefaultValue = DEFAULT,
     maximum_fraction: float | None | DefaultValue = DEFAULT,
+    figure_title: str | None | DefaultValue = DEFAULT,
 ) -> PointsGraph:
     """
     The expression of ``x_gene`` against ``y_gene``, a point per each of the ``entries`` of the ``axis`` (by default,
     the metacells), on log scale. Both axes use the same ``log_base`` (10 by default, or linear for ``None``), and show
     the fractions as percents if ``percent`` (by default). By default, both axes have the ``same_scale``, from a
     fraction of 0 to the ``maximum_fraction`` (by default,
-    :py:obj:`~metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS`, or the data's range for ``None``). See
-    the Julia
+    :py:obj:`~metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS`, or the data's range for ``None``). The
+    ``figure_title`` (if any) is the title of the whole graph. See the Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.gene_gene_graph>`__
     for details.
     """
@@ -69,6 +70,7 @@ def gene_gene_graph(
                 percent=percent,
                 same_scale=same_scale,
                 maximum_fraction=maximum_fraction,
+                figure_title=figure_title,
             ),
         )
     )
@@ -134,12 +136,14 @@ def differential_expression_graph(
     min_significant_gene_UMIs: int | DefaultValue = DEFAULT,  # pylint: disable=invalid-name
     max_q_value: float | DefaultValue = DEFAULT,
     labels_count: int | DefaultValue = DEFAULT,
+    figure_title: str | None | DefaultValue = DEFAULT,
 ) -> PointsGraph:
     """
     The expression of the ``genes`` (by default, the markers) in two groups of entries of the ``axis`` (by default, the
     metacells), a point per gene: its fraction in the ``x_entries`` against its fraction in the ``y_entries``, on log
     scale. The ``x_title`` and the ``y_title`` name the two groups. The color of a gene says whether it differs
-    significantly between the groups, and whether it is lateral. See the Julia
+    significantly between the groups, and whether it is lateral. The ``figure_title`` (if any) is the title of the whole
+    graph. See the Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.differential_expression_graph>`__
     for details.
     """
@@ -162,6 +166,7 @@ def differential_expression_graph(
                 min_significant_gene_UMIs=min_significant_gene_UMIs,
                 max_q_value=max_q_value,
                 labels_count=labels_count,
+                figure_title=figure_title,
             ),
         )
     )
@@ -227,16 +232,22 @@ def put_differential_expression_configuration(
 
 
 def umap_graph(
-    daf: DafReader, *, axis: str | DefaultValue = DEFAULT, entries: Entries | None | DefaultValue = DEFAULT
+    daf: DafReader,
+    *,
+    axis: str | DefaultValue = DEFAULT,
+    entries: Entries | None | DefaultValue = DEFAULT,
+    figure_title: str | None | DefaultValue = DEFAULT,
 ) -> PointsGraph:
     """
-    The 2D UMAP embedding, a point per each of the ``entries`` of the ``axis`` (by default, the metacells). See the
-    Julia
+    The 2D UMAP embedding, a point per each of the ``entries`` of the ``axis`` (by default, the metacells). The
+    ``figure_title`` (if any) is the title of the whole graph. See the Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.umap_graph>`__
     for details.
     """
     return PointsGraph.wrap_jl_object(
-        jl.MetacellsGraphs.umap_graph(daf, **_given(axis=axis, entries=_to_julia_array(entries)))
+        jl.MetacellsGraphs.umap_graph(
+            daf, **_given(axis=axis, entries=_to_julia_array(entries), figure_title=figure_title)
+        )
     )
 
 
@@ -249,11 +260,12 @@ def gene_base_delta_correlations_graph(
     base_axis: str | DefaultValue = DEFAULT,
     entries: Entries | None | DefaultValue = DEFAULT,
     gene_fraction_regularization: float | DefaultValue = DEFAULT,
+    figure_title: str | None | DefaultValue = DEFAULT,
 ) -> PointsGraph:
     """
     What the metacells did to one gene, a point per each of the ``entries`` of the ``axis`` (by default, the base
-    blocks): how much its correlation with the cells changed, against how much of the gene there is in the entry. See
-    the Julia
+    blocks): how much its correlation with the cells changed, against how much of the gene there is in the entry. The
+    ``figure_title`` (if any) is the title of the whole graph. See the Julia
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.gene_base_delta_correlations_graph>`__
     for details.
     """
@@ -267,6 +279,7 @@ def gene_base_delta_correlations_graph(
                 base_axis=base_axis,
                 entries=_to_julia_array(entries),
                 gene_fraction_regularization=gene_fraction_regularization,
+                figure_title=figure_title,
             ),
         )
     )

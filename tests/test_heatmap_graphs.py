@@ -75,8 +75,10 @@ def test_genes_selection() -> None:
     graph = mg.genes_heatmap_graph(daf, genes=mg.get_top_marker_gene_indices(daf, markers_count=1))
     assert _list(graph.data.rows.entities.names) == ["A"]
 
-    graph = mg.genes_heatmap_graph(daf, genes=mg.get_skeleton_gene_indices(daf))
+    graph = mg.genes_heatmap_graph(daf, genes=mg.get_skeleton_gene_indices(daf), figure_title="skeleton genes")
     assert _list(graph.data.rows.entities.names) == ["A"]
+    assert graph.data.figure_title == "skeleton genes"
+    assert graph.configuration.rows.title == "gene"
 
     graph = mg.genes_heatmap_graph(daf, genes=["B", "C"])
     assert _list(graph.data.rows.entities.names) == ["B", "C"]
