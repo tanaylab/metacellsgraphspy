@@ -55,7 +55,11 @@ end
     pysetattr(pyimport("builtins"), "_somegraphspy_glue", Py(SomeGraphsPy))
     pysetattr(pyimport("builtins"), "_metacellspy_glue", Py(MetacellsPy))
     pysetattr(pyimport("builtins"), "_metacellsgraphspy_glue", Py(MetacellsGraphsPy))
-    pyexec("from metacellsgraphspy.workloads import run_workload\nrun_workload()", pydict())
+    # Debug logging of `Daf` makes progress meters, so its loops compile for them, and a user's session (without debug
+    # logging) compiles them again. So the workload always runs without it, whoever installs the package.
+    withenv("JULIA_DEBUG" => nothing) do
+        return pyexec("from metacellsgraphspy.workloads import run_workload\nrun_workload()", pydict())
+    end
 end
 
 end  # module
