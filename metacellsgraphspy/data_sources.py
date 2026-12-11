@@ -951,9 +951,9 @@ def get_gene_is_correlated_vector(
 
 def fill_gene_correlation_change(
     sinks: VectorDataSinks,
+    *,
     daf: DafReader,
     base_daf: DafReader,
-    *,
     gene: str,
     axis: str | DefaultValue = DEFAULT,
     base_axis: str | DefaultValue = DEFAULT,
@@ -970,8 +970,8 @@ def fill_gene_correlation_change(
     """
     jl.MetacellsGraphs.fill_gene_correlation_change_b(
         _to_julia(sinks),
-        daf,
-        base_daf,
+        daf=daf,
+        base_daf=base_daf,
         gene=gene,
         **_given(
             axis=axis,
@@ -1219,9 +1219,9 @@ def get_correlation_between_cells_and_projected_metacells_vector(  # pylint: dis
 
 
 def get_gene_correlation_change_vector(
+    *,
     daf: DafReader,
     base_daf: DafReader,
-    *,
     gene: str,
     axis: str | DefaultValue = DEFAULT,
     base_axis: str | DefaultValue = DEFAULT,
@@ -1235,7 +1235,10 @@ def get_gene_correlation_change_vector(
     """
     return _from_julia_array(
         jl.MetacellsGraphs.get_gene_correlation_change_vector(
-            daf, base_daf, gene=gene, **_given(axis=axis, base_axis=base_axis, entries=_to_julia_array(entries))
+            daf=daf,
+            base_daf=base_daf,
+            gene=gene,
+            **_given(axis=axis, base_axis=base_axis, entries=_to_julia_array(entries)),
         )
     )
 

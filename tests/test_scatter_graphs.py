@@ -187,6 +187,8 @@ def test_gene_base_delta_correlations_graph() -> None:
     assert [round(float(y), 3) for y in _list(graph.data.y.vector)] == [0.1, 0.2]
     assert graph.fig is not None
     assert list(mg.get_gene_is_correlated_vector(base_daf, gene="A")) == [True, True]
+    changes = mg.get_gene_correlation_change_vector(daf=daf, base_daf=base_daf, gene="A")
+    assert [round(float(change), 3) for change in changes] == [0.1, -0.1]
 
 
 def test_put_hidden_entries_configuration() -> None:
