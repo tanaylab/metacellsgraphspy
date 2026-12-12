@@ -276,7 +276,7 @@ EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(
     jl.MetacellsGraphs.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS
 )
 
-#: The ``hover_format`` of a fold factor: two digits after the decimal point. See the Julia
+#: The ``hover_format`` of a fold factor, shown as the ratio it stands for: 3 significant digits. See the Julia
 #: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.FOLD_HOVER_FORMAT_FOR_GRAPHS>`__
 #: for details.
 FOLD_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(jl.MetacellsGraphs.FOLD_HOVER_FORMAT_FOR_GRAPHS)
