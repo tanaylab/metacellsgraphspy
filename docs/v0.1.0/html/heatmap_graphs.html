@@ -655,6 +655,20 @@ for details.
 <span class="pre">Ellipsis
 </span>
 </span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">figure_title
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
 </em>
 <span class="sig-paren">)
 </span>
@@ -706,7 +720,11 @@ entries. Unless the
 </span>
 </code>
 </a>), and the genes with no significant fold are
-hidden. See the Julia
+hidden. The 
+<code class="docutils literal notranslate">
+<span class="pre">figure_title
+</span>
+</code> (if any) is the title of the whole graph. See the Julia
 
 <a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.genes_heatmap_graph">documentation
 </a>
@@ -908,6 +926,23 @@ for details.
 <strong>minimal_fold
 </strong> (
 <em>float
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>figure_title
+</strong> (
+<em>str
+</em>
+<em> | 
+</em>
+<em>None
 </em>
 <em> | 
 </em>

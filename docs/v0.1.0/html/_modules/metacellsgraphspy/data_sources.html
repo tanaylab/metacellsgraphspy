@@ -349,7 +349,7 @@
     <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS</span>
 <span class="p">)</span>
 
-<span class="c1">#: The ``hover_format`` of a fold factor: two digits after the decimal point. See the Julia</span>
+<span class="c1">#: The ``hover_format`` of a fold factor, shown as the ratio it stands for: 3 significant digits. See the Julia</span>
 <span class="c1">#: `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.FOLD_HOVER_FORMAT_FOR_GRAPHS&gt;`__</span>
 <span class="c1">#: for details.</span>
 <span class="n">FOLD_HOVER_FORMAT_FOR_GRAPHS</span><span class="p">:</span> <span class="n">HoverFormat</span> <span class="o">=</span> <span class="n">HoverFormat</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">FOLD_HOVER_FORMAT_FOR_GRAPHS</span><span class="p">)</span>
@@ -1107,9 +1107,9 @@
 <a class="viewcode-back" href="../../data_sources.html#metacellsgraphspy.data_sources.fill_gene_correlation_change">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">fill_gene_correlation_change</span><span class="p">(</span>
     <span class="n">sinks</span><span class="p">:</span> <span class="n">VectorDataSinks</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
     <span class="n">daf</span><span class="p">:</span> <span class="n">DafReader</span><span class="p">,</span>
     <span class="n">base_daf</span><span class="p">:</span> <span class="n">DafReader</span><span class="p">,</span>
-    <span class="o">*</span><span class="p">,</span>
     <span class="n">gene</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">axis</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">base_axis</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
@@ -1126,8 +1126,8 @@
 <span class="sd">    """</span>
     <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">fill_gene_correlation_change_b</span><span class="p">(</span>
         <span class="n">_to_julia</span><span class="p">(</span><span class="n">sinks</span><span class="p">),</span>
-        <span class="n">daf</span><span class="p">,</span>
-        <span class="n">base_daf</span><span class="p">,</span>
+        <span class="n">daf</span><span class="o">=</span><span class="n">daf</span><span class="p">,</span>
+        <span class="n">base_daf</span><span class="o">=</span><span class="n">base_daf</span><span class="p">,</span>
         <span class="n">gene</span><span class="o">=</span><span class="n">gene</span><span class="p">,</span>
         <span class="o">**</span><span class="n">_given</span><span class="p">(</span>
             <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span>
@@ -1408,9 +1408,9 @@
 <div class="viewcode-block" id="get_gene_correlation_change_vector">
 <a class="viewcode-back" href="../../data_sources.html#metacellsgraphspy.data_sources.get_gene_correlation_change_vector">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_gene_correlation_change_vector</span><span class="p">(</span>
+    <span class="o">*</span><span class="p">,</span>
     <span class="n">daf</span><span class="p">:</span> <span class="n">DafReader</span><span class="p">,</span>
     <span class="n">base_daf</span><span class="p">:</span> <span class="n">DafReader</span><span class="p">,</span>
-    <span class="o">*</span><span class="p">,</span>
     <span class="n">gene</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">axis</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
     <span class="n">base_axis</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
@@ -1424,7 +1424,10 @@
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_from_julia_array</span><span class="p">(</span>
         <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">get_gene_correlation_change_vector</span><span class="p">(</span>
-            <span class="n">daf</span><span class="p">,</span> <span class="n">base_daf</span><span class="p">,</span> <span class="n">gene</span><span class="o">=</span><span class="n">gene</span><span class="p">,</span> <span class="o">**</span><span class="n">_given</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span> <span class="n">base_axis</span><span class="o">=</span><span class="n">base_axis</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">entries</span><span class="p">))</span>
+            <span class="n">daf</span><span class="o">=</span><span class="n">daf</span><span class="p">,</span>
+            <span class="n">base_daf</span><span class="o">=</span><span class="n">base_daf</span><span class="p">,</span>
+            <span class="n">gene</span><span class="o">=</span><span class="n">gene</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">_given</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span> <span class="n">base_axis</span><span class="o">=</span><span class="n">base_axis</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">_to_julia_array</span><span class="p">(</span><span class="n">entries</span><span class="p">)),</span>
         <span class="p">)</span>
     <span class="p">)</span></div>
 

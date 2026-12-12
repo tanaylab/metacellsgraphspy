@@ -1077,6 +1077,20 @@ for details.
 <span class="pre">Ellipsis
 </span>
 </span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">figure_title
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
 </em>
 <span class="sig-paren">)
 </span>
@@ -1118,7 +1132,12 @@ scale. The
 <span class="pre">y_title
 </span>
 </code> name the two groups. The color of a gene says whether it differs
-significantly between the groups, and whether it is lateral. See the Julia
+significantly between the groups, and whether it is lateral. The 
+<code class="docutils literal notranslate">
+<span class="pre">figure_title
+</span>
+</code> (if any) is the title of the whole
+graph. See the Julia
 
 <a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.differential_expression_graph">documentation
 </a>
@@ -1429,6 +1448,23 @@ for details.
 </p>
 </li>
 
+<li>
+<p>
+<strong>figure_title
+</strong> (
+<em>str
+</em>
+<em> | 
+</em>
+<em>None
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
 </ul>
 
 </dd>
@@ -1547,6 +1583,20 @@ for details.
 <span class="pre">Ellipsis
 </span>
 </span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">figure_title
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
 </em>
 <span class="sig-paren">)
 </span>
@@ -1570,8 +1620,12 @@ for details.
 <span class="pre">axis
 </span>
 </code> (by default, the base
-blocks): how much its correlation with the cells changed, against how much of the gene there is in the entry. See
-the Julia
+blocks): how much its correlation with the cells changed, against how much of the gene there is in the entry. The
+
+<code class="docutils literal notranslate">
+<span class="pre">figure_title
+</span>
+</code> (if any) is the title of the whole graph. See the Julia
 
 <a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.gene_base_delta_correlations_graph">documentation
 </a>
@@ -1693,6 +1747,23 @@ for details.
 <strong>gene_fraction_regularization
 </strong> (
 <em>float
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>figure_title
+</strong> (
+<em>str
+</em>
+<em> | 
+</em>
+<em>None
 </em>
 <em> | 
 </em>
@@ -1861,6 +1932,20 @@ for details.
 <span class="pre">Ellipsis
 </span>
 </span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">figure_title
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
 </em>
 <span class="sig-paren">)
 </span>
@@ -1925,8 +2010,12 @@ fraction of 0 to the
 <code class="docutils literal notranslate">
 <span class="pre">None
 </span>
-</code>). See
-the Julia
+</code>). The
+
+<code class="docutils literal notranslate">
+<span class="pre">figure_title
+</span>
+</code> (if any) is the title of the whole graph. See the Julia
 
 <a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.gene_gene_graph">documentation
 </a>
@@ -2091,6 +2180,23 @@ for details.
 <strong>maximum_fraction
 </strong> (
 <em>float
+</em>
+<em> | 
+</em>
+<em>None
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>figure_title
+</strong> (
+<em>str
 </em>
 <em> | 
 </em>
@@ -2807,6 +2913,20 @@ for details.
 <span class="pre">Ellipsis
 </span>
 </span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">figure_title
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
 </em>
 <span class="sig-paren">)
 </span>
@@ -2829,8 +2949,12 @@ for details.
 <code class="docutils literal notranslate">
 <span class="pre">axis
 </span>
-</code> (by default, the metacells). See the
-Julia
+</code> (by default, the metacells). The
+
+<code class="docutils literal notranslate">
+<span class="pre">figure_title
+</span>
+</code> (if any) is the title of the whole graph. See the Julia
 
 <a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.umap_graph">documentation
 </a>
@@ -2906,6 +3030,23 @@ for details.
 <em>] 
 </em>
 <em>| 
+</em>
+<em>None
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>figure_title
+</strong> (
+<em>str
+</em>
+<em> | 
 </em>
 <em>None
 </em>

@@ -1101,6 +1101,20 @@ whether each gene is lateral, if the
 <span class="pre">Ellipsis
 </span>
 </span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">figure_title
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
 </em>
 <span class="sig-paren">)
 </span>
@@ -1145,7 +1159,12 @@ the q values are estimated (see
 <span class="pre">genes
 </span>
 </code>
-has enough UMIs to be shown, this is an error rather than an empty graph. This is the 
+has enough UMIs to be shown, this is an error rather than an empty graph. The 
+<code class="docutils literal notranslate">
+<span class="pre">figure_title
+</span>
+</code> (if any) is the title
+of the whole graph. This is the 
 <code class="docutils literal notranslate">
 <span class="pre">AnnData
 </span>
@@ -1450,6 +1469,23 @@ has enough UMIs to be shown, this is an error rather than an empty graph. This i
 </p>
 </li>
 
+<li>
+<p>
+<strong>figure_title
+</strong> (
+<em>str
+</em>
+<em> | 
+</em>
+<em>None
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
 </ul>
 
 </dd>
@@ -1596,6 +1632,20 @@ has enough UMIs to be shown, this is an error rather than an empty graph. This i
 <span class="pre">Ellipsis
 </span>
 </span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">figure_title
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
 </em>
 <span class="sig-paren">)
 </span>
@@ -1660,12 +1710,16 @@ data’s range for
 <code class="docutils literal notranslate">
 <span class="pre">None
 </span>
-</code>). This is the 
+</code>). The 
+<code class="docutils literal notranslate">
+<span class="pre">figure_title
+</span>
+</code> (if any) is the title of the whole graph. This is the 
 <code class="docutils literal notranslate">
 <span class="pre">AnnData
 </span>
-</code> counterpart of
-
+</code>
+counterpart of 
 <a class="reference internal" href="scatter_graphs.html#metacellsgraphspy.scatter_graphs.gene_gene_graph" title="metacellsgraphspy.scatter_graphs.gene_gene_graph">
 <code class="xref py py-func docutils literal notranslate">
 <span class="pre">gene_gene_graph()
@@ -1831,6 +1885,23 @@ data’s range for
 </p>
 </li>
 
+<li>
+<p>
+<strong>figure_title
+</strong> (
+<em>str
+</em>
+<em> | 
+</em>
+<em>None
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
 </ul>
 
 </dd>
@@ -1979,6 +2050,20 @@ data’s range for
 <span class="pre">Ellipsis
 </span>
 </span>
+</em>, 
+<em class="sig-param">
+<span class="n">
+<span class="pre">figure_title
+</span>
+</span>
+<span class="o">
+<span class="pre">=
+</span>
+</span>
+<span class="default_value">
+<span class="pre">Ellipsis
+</span>
+</span>
 </em>
 <span class="sig-paren">)
 </span>
@@ -2037,12 +2122,16 @@ Unless the
 </span>
 </code>
 </a>), and the genes with no significant
-fold are hidden. This is the 
+fold are hidden. The 
+<code class="docutils literal notranslate">
+<span class="pre">figure_title
+</span>
+</code> (if any) is the title of the whole graph. This is the 
 <code class="docutils literal notranslate">
 <span class="pre">AnnData
 </span>
-</code> counterpart of
-
+</code> counterpart
+of 
 <a class="reference internal" href="heatmap_graphs.html#metacellsgraphspy.heatmap_graphs.genes_heatmap_graph" title="metacellsgraphspy.heatmap_graphs.genes_heatmap_graph">
 <code class="xref py py-func docutils literal notranslate">
 <span class="pre">genes_heatmap_graph()
@@ -2233,6 +2322,23 @@ fold are hidden. This is the
 <strong>minimal_fold
 </strong> (
 <em>float
+</em>
+<em> | 
+</em>
+<em>EllipsisType
+</em>)
+</p>
+</li>
+
+<li>
+<p>
+<strong>figure_title
+</strong> (
+<em>str
+</em>
+<em> | 
+</em>
+<em>None
 </em>
 <em> | 
 </em>
