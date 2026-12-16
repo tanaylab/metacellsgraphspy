@@ -601,6 +601,32 @@ the entries its
 </code> are already named after, or else all of them.
 </p>
 
+<p>A get returns the same object for the same data and arguments, so a graph built again from unchanged data shares the
+arrays of the previous one. The data is compared by identity: 
+<code class="docutils literal notranslate">
+<span class="pre">adata.X
+</span>
+</code> and each column of the 
+<code class="docutils literal notranslate">
+<span class="pre">obs
+</span>
+</code> and 
+<code class="docutils literal notranslate">
+<span class="pre">var
+</span>
+</code>.
+Assigning a new 
+<code class="docutils literal notranslate">
+<span class="pre">X
+</span>
+</code> or a new column is seen, but changing one in place isn’t. The 
+<code class="docutils literal notranslate">
+<span class="pre">numpy
+</span>
+</code> arrays a get returns are
+read-only, since every caller shares them.
+</p>
+
 <dl class="py function">
 
 <dt class="sig sig-object py" id="metacellsgraphspy.anndata_data_sources.ad_fill_gene_expression">

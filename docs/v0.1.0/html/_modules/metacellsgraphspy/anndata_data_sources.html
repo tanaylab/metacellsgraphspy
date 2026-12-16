@@ -87,8 +87,21 @@
 <span class="sd">The ``entries`` are the names, the (1-based) indices, or a Boolean mask of the used metacells (or, for a property of</span>
 <span class="sd">the genes, of the used genes), as in the ``Daf`` data sources. As there, a fill which isn't given its ``entries`` fills</span>
 <span class="sd">the entries its ``sinks`` are already named after, or else all of them.</span>
+
+<span class="sd">A get returns the same object for the same data and arguments, so a graph built again from unchanged data shares the</span>
+<span class="sd">arrays of the previous one. The data is compared by identity: ``adata.X`` and each column of the ``obs`` and ``var``.</span>
+<span class="sd">Assigning a new ``X`` or a new column is seen, but changing one in place isn't. The ``numpy`` arrays a get returns are</span>
+<span class="sd">read-only, since every caller shares them.</span>
 <span class="sd">"""</span>
 
+<span class="c1"># A function per data source, as in the ``Daf`` data sources, and a memoized body for each get.</span>
+<span class="c1"># pylint: disable=too-many-lines</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">weakref</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrderedDict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Hashable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tuple</span>
@@ -235,10 +248,19 @@
 <span class="sd">    linear fraction. This is the ``AnnData`` counterpart of</span>
 <span class="sd">    :py:func:`~metacellsgraphspy.data_sources.get_gene_expression_vector`.</span>
 <span class="sd">    """</span>
-    <span class="n">column</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">X</span><span class="p">[:,</span> <span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="n">gene</span><span class="p">)]</span>
-    <span class="k">if</span> <span class="n">sp</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">column</span><span class="p">):</span>
-        <span class="n">column</span> <span class="o">=</span> <span class="n">column</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">column</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span></div>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="n">column</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">X</span><span class="p">[:,</span> <span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="n">gene</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="n">sp</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">column</span><span class="p">):</span>
+            <span class="n">column</span> <span class="o">=</span> <span class="n">column</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">column</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span>
+
+    <span class="k">return</span> <span class="n">_memoized</span><span class="p">(</span>
+        <span class="n">ad_get_gene_expression_vector</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">X</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">gene</span><span class="p">,</span> <span class="n">_entries_key</span><span class="p">(</span><span class="n">entries</span><span class="p">)),</span>
+        <span class="n">compute</span><span class="p">,</span>
+    <span class="p">)</span></div>
 
 
 
@@ -310,10 +332,19 @@
 <span class="sd">    fractions of the cells, rather than a linear fraction. This is the ``AnnData`` counterpart of</span>
 <span class="sd">    :py:func:`~metacellsgraphspy.data_sources.get_genes_expression_matrix`.</span>
 <span class="sd">    """</span>
-    <span class="n">matrix</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">X</span><span class="p">[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">),</span> <span class="p">:][:,</span> <span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">genes</span><span class="p">)]</span>
-    <span class="k">if</span> <span class="n">sp</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">matrix</span><span class="p">):</span>
-        <span class="n">matrix</span> <span class="o">=</span> <span class="n">matrix</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span><span class="p">)</span><span class="o">.</span><span class="n">T</span></div>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="n">matrix</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">X</span><span class="p">[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">),</span> <span class="p">:][:,</span> <span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">genes</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="n">sp</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">matrix</span><span class="p">):</span>
+            <span class="n">matrix</span> <span class="o">=</span> <span class="n">matrix</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+
+    <span class="k">return</span> <span class="n">_memoized</span><span class="p">(</span>
+        <span class="n">ad_get_genes_expression_matrix</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">X</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">_entries_key</span><span class="p">(</span><span class="n">genes</span><span class="p">),</span> <span class="n">_entries_key</span><span class="p">(</span><span class="n">entries</span><span class="p">)),</span>
+        <span class="n">compute</span><span class="p">,</span>
+    <span class="p">)</span></div>
 
 
 
@@ -346,17 +377,12 @@
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">hover_format</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
         <span class="n">hover_format</span> <span class="o">=</span> <span class="n">FOLD_HOVER_FORMAT_FOR_GRAPHS</span>
     <span class="n">genes</span><span class="p">,</span> <span class="n">entries</span> <span class="o">=</span> <span class="n">_sinks_matrix_entries</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">genes</span><span class="p">,</span> <span class="n">entries</span><span class="p">)</span>
+    <span class="n">fold_matrix</span> <span class="o">=</span> <span class="n">ad_get_genes_fold_matrix</span><span class="p">(</span>
+        <span class="n">adata</span><span class="p">,</span> <span class="n">genes</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">,</span> <span class="n">significant_fold</span><span class="o">=</span><span class="n">significant_fold</span><span class="p">,</span> <span class="n">minimal_fold</span><span class="o">=</span><span class="n">minimal_fold</span>
+    <span class="p">)</span>
     <span class="n">put_matrix_data</span><span class="p">(</span>
         <span class="n">sinks</span><span class="p">,</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">exp2</span><span class="p">(</span>
-            <span class="n">ad_get_genes_fold_matrix</span><span class="p">(</span>
-                <span class="n">adata</span><span class="p">,</span>
-                <span class="n">genes</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span>
-                <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">,</span>
-                <span class="n">significant_fold</span><span class="o">=</span><span class="n">significant_fold</span><span class="p">,</span>
-                <span class="n">minimal_fold</span><span class="o">=</span><span class="n">minimal_fold</span><span class="p">,</span>
-            <span class="p">)</span>
-        <span class="p">),</span>
+        <span class="n">_memoized</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp2</span><span class="p">,</span> <span class="p">(</span><span class="n">fold_matrix</span><span class="p">,),</span> <span class="p">(),</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">exp2</span><span class="p">(</span><span class="n">fold_matrix</span><span class="p">)),</span>
         <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span>
         <span class="n">hover_format</span><span class="o">=</span><span class="n">_log_hover_format</span><span class="p">(</span><span class="n">hover_format</span><span class="p">,</span> <span class="n">log_base</span><span class="o">=</span><span class="n">LogBase</span><span class="o">.</span><span class="n">Log2Base</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
     <span class="p">)</span>
@@ -389,21 +415,26 @@
         <span class="n">minimal_fold</span> <span class="o">=</span> <span class="n">MINIMAL_FOLD_FOR_GRAPHS</span>
     <span class="k">if</span> <span class="n">significant_fold</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">minimal_fold</span> <span class="o">&gt;</span> <span class="n">significant_fold</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"minimal_fold: </span><span class="si">{</span><span class="n">minimal_fold</span><span class="si">}</span><span class="s2"> is above the significant_fold: </span><span class="si">{</span><span class="n">significant_fold</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="n">regularization</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">Metacells</span><span class="o">.</span><span class="n">GENE_FRACTION_REGULARIZATION_FOR_METACELLS</span><span class="p">)</span>
-    <span class="n">log_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">ad_get_genes_expression_matrix</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">genes</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">)</span> <span class="o">+</span> <span class="n">regularization</span><span class="p">)</span>
-    <span class="n">fold_matrix</span> <span class="o">=</span> <span class="n">log_matrix</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">log_matrix</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">significant_fold</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">fold_matrix</span>
+    <span class="n">expression_matrix</span> <span class="o">=</span> <span class="n">ad_get_genes_expression_matrix</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">genes</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">)</span>
 
-    <span class="c1"># ``Significant`` prunes each column, so the genes are the columns of its input.</span>
-    <span class="n">significant_fold_per_entry_per_gene</span> <span class="o">=</span> <span class="n">jl</span><span class="o">.</span><span class="n">DataAxesFormats</span><span class="o">.</span><span class="n">Registry</span><span class="o">.</span><span class="n">compute_eltwise</span><span class="p">(</span>
-        <span class="n">jl</span><span class="o">.</span><span class="n">DataAxesFormats</span><span class="o">.</span><span class="n">Significant</span><span class="p">(</span><span class="n">high</span><span class="o">=</span><span class="n">significant_fold</span><span class="p">,</span> <span class="n">low</span><span class="o">=</span><span class="n">minimal_fold</span><span class="p">),</span>
-        <span class="n">_to_julia_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asfortranarray</span><span class="p">(</span><span class="n">fold_matrix</span><span class="o">.</span><span class="n">T</span><span class="p">)),</span>
-    <span class="p">)</span>
-    <span class="n">pruned_matrix</span> <span class="o">=</span> <span class="n">_from_julia_array</span><span class="p">(</span><span class="n">significant_fold_per_entry_per_gene</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pruned_matrix</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
-        <span class="n">pruned_matrix</span> <span class="o">=</span> <span class="n">pruned_matrix</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">pruned_matrix</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span><span class="p">)</span><span class="o">.</span><span class="n">T</span></div>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="n">regularization</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">jl</span><span class="o">.</span><span class="n">Metacells</span><span class="o">.</span><span class="n">GENE_FRACTION_REGULARIZATION_FOR_METACELLS</span><span class="p">)</span>
+        <span class="n">log_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">expression_matrix</span> <span class="o">+</span> <span class="n">regularization</span><span class="p">)</span>
+        <span class="n">fold_matrix</span> <span class="o">=</span> <span class="n">log_matrix</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">log_matrix</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">significant_fold</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">fold_matrix</span>
+
+        <span class="c1"># ``Significant`` prunes each column, so the genes are the columns of its input.</span>
+        <span class="n">significant_fold_per_entry_per_gene</span> <span class="o">=</span> <span class="n">jl</span><span class="o">.</span><span class="n">DataAxesFormats</span><span class="o">.</span><span class="n">Registry</span><span class="o">.</span><span class="n">compute_eltwise</span><span class="p">(</span>
+            <span class="n">jl</span><span class="o">.</span><span class="n">DataAxesFormats</span><span class="o">.</span><span class="n">Significant</span><span class="p">(</span><span class="n">high</span><span class="o">=</span><span class="n">significant_fold</span><span class="p">,</span> <span class="n">low</span><span class="o">=</span><span class="n">minimal_fold</span><span class="p">),</span>
+            <span class="n">_to_julia_array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asfortranarray</span><span class="p">(</span><span class="n">fold_matrix</span><span class="o">.</span><span class="n">T</span><span class="p">)),</span>
+        <span class="p">)</span>
+        <span class="n">pruned_matrix</span> <span class="o">=</span> <span class="n">_from_julia_array</span><span class="p">(</span><span class="n">significant_fold_per_entry_per_gene</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pruned_matrix</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+            <span class="n">pruned_matrix</span> <span class="o">=</span> <span class="n">pruned_matrix</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">pruned_matrix</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+
+    <span class="k">return</span> <span class="n">_memoized</span><span class="p">(</span><span class="n">ad_get_genes_fold_matrix</span><span class="p">,</span> <span class="p">(</span><span class="n">expression_matrix</span><span class="p">,),</span> <span class="p">(</span><span class="n">significant_fold</span><span class="p">,</span> <span class="n">minimal_fold</span><span class="p">),</span> <span class="n">compute</span><span class="p">)</span></div>
 
 
 
@@ -434,28 +465,43 @@
 <span class="sd">    ``Daf``. The lateral genes are the ``lateral_gene`` of the ``var``. This is the ``AnnData`` counterpart of</span>
 <span class="sd">    :py:func:`~metacellsgraphspy.data_sources.get_differential_expression_report`.</span>
 <span class="sd">    """</span>
-    <span class="n">x_indices</span> <span class="o">=</span> <span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">x_entries</span><span class="p">)</span>
-    <span class="n">y_indices</span> <span class="o">=</span> <span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">y_entries</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">group</span><span class="p">,</span> <span class="n">indices</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"X"</span><span class="p">,</span> <span class="n">x_indices</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Y"</span><span class="p">,</span> <span class="n">y_indices</span><span class="p">)):</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the </span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2"> entries of the metacell are empty"</span><span class="p">)</span>
-    <span class="n">shared_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">intersect1d</span><span class="p">(</span><span class="n">x_indices</span><span class="p">,</span> <span class="n">y_indices</span><span class="p">)</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">shared_indices</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the X and Y entries share the metacell: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">[</span><span class="n">shared_indices</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">genes</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
         <span class="n">genes</span> <span class="o">=</span> <span class="n">ad_get_is_marker_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
-    <span class="n">total_umis</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_umis"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float64"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">get_differential_expression_report_of_UMIs</span><span class="p">(</span>
-        <span class="n">gene_names</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
-        <span class="n">x_UMIs_per_gene</span><span class="o">=</span><span class="n">_group_UMIs_per_gene</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">total_umis</span><span class="p">,</span> <span class="n">x_indices</span><span class="p">),</span>
-        <span class="n">y_UMIs_per_gene</span><span class="o">=</span><span class="n">_group_UMIs_per_gene</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">total_umis</span><span class="p">,</span> <span class="n">y_indices</span><span class="p">),</span>
-        <span class="n">x_total_UMIs</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">total_umis</span><span class="p">[</span><span class="n">x_indices</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
-        <span class="n">y_total_UMIs</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">total_umis</span><span class="p">[</span><span class="n">y_indices</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
-        <span class="n">is_lateral_per_gene</span><span class="o">=</span><span class="n">_var_flag_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s2">"lateral_gene"</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="kc">None</span><span class="p">),</span>
-        <span class="n">genes</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span>
-        <span class="n">gene_fraction_regularization</span><span class="o">=</span><span class="n">gene_fraction_regularization</span><span class="p">,</span>
-        <span class="n">min_significant_gene_UMIs</span><span class="o">=</span><span class="n">min_significant_gene_UMIs</span><span class="p">,</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+        <span class="n">x_indices</span> <span class="o">=</span> <span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">x_entries</span><span class="p">)</span>
+        <span class="n">y_indices</span> <span class="o">=</span> <span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">y_entries</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">group</span><span class="p">,</span> <span class="n">indices</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"X"</span><span class="p">,</span> <span class="n">x_indices</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Y"</span><span class="p">,</span> <span class="n">y_indices</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the </span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2"> entries of the metacell are empty"</span><span class="p">)</span>
+        <span class="n">shared_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">intersect1d</span><span class="p">(</span><span class="n">x_indices</span><span class="p">,</span> <span class="n">y_indices</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">shared_indices</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the X and Y entries share the metacell: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">[</span><span class="n">shared_indices</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="n">total_umis</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_umis"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float64"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">get_differential_expression_report_of_UMIs</span><span class="p">(</span>
+            <span class="n">gene_names</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+            <span class="n">x_UMIs_per_gene</span><span class="o">=</span><span class="n">_group_UMIs_per_gene</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">total_umis</span><span class="p">,</span> <span class="n">x_indices</span><span class="p">),</span>
+            <span class="n">y_UMIs_per_gene</span><span class="o">=</span><span class="n">_group_UMIs_per_gene</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">total_umis</span><span class="p">,</span> <span class="n">y_indices</span><span class="p">),</span>
+            <span class="n">x_total_UMIs</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">total_umis</span><span class="p">[</span><span class="n">x_indices</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+            <span class="n">y_total_UMIs</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">total_umis</span><span class="p">[</span><span class="n">y_indices</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+            <span class="n">is_lateral_per_gene</span><span class="o">=</span><span class="n">_var_flag_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s2">"lateral_gene"</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="kc">None</span><span class="p">),</span>
+            <span class="n">genes</span><span class="o">=</span><span class="n">genes</span><span class="p">,</span>
+            <span class="n">gene_fraction_regularization</span><span class="o">=</span><span class="n">gene_fraction_regularization</span><span class="p">,</span>
+            <span class="n">min_significant_gene_UMIs</span><span class="o">=</span><span class="n">min_significant_gene_UMIs</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_memoized</span><span class="p">(</span>
+        <span class="n">ad_get_differential_expression_report</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">X</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_umis"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">"lateral_gene"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">),</span>
+        <span class="p">(</span>
+            <span class="n">_entries_key</span><span class="p">(</span><span class="n">x_entries</span><span class="p">),</span>
+            <span class="n">_entries_key</span><span class="p">(</span><span class="n">y_entries</span><span class="p">),</span>
+            <span class="n">_entries_key</span><span class="p">(</span><span class="n">genes</span><span class="p">),</span>
+            <span class="n">gene_fraction_regularization</span><span class="p">,</span>
+            <span class="n">min_significant_gene_UMIs</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">compute</span><span class="p">,</span>
     <span class="p">)</span></div>
 
 
@@ -482,7 +528,12 @@
             <span class="n">jl</span><span class="o">.</span><span class="n">Metacells</span><span class="o">.</span><span class="n">rank_variables</span><span class="p">(</span><span class="n">abs_fold_per_marker_per_metacell</span><span class="p">)</span>
         <span class="p">)</span>
         <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">"marker_rank"</span><span class="p">]</span> <span class="o">=</span> <span class="n">marker_rank_per_gene</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">"marker_rank"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"uint32"</span><span class="p">)[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span></div>
+    <span class="k">return</span> <span class="n">_memoized</span><span class="p">(</span>
+        <span class="n">ad_get_marker_rank_vector</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">"marker_rank"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">_entries_key</span><span class="p">(</span><span class="n">entries</span><span class="p">),),</span>
+        <span class="k">lambda</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="s2">"marker_rank"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"uint32"</span><span class="p">)[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)],</span>
+    <span class="p">)</span></div>
 
 
 
@@ -495,7 +546,13 @@
 <span class="sd">    counterpart of :py:func:`~metacellsgraphspy.data_sources.get_top_marker_gene_indices`.</span>
 <span class="sd">    """</span>
     <span class="k">assert</span> <span class="n">markers_count</span> <span class="o">&gt;</span> <span class="mi">0</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">ad_get_marker_rank_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">markers_count</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span></div>
+    <span class="n">marker_rank_per_gene</span> <span class="o">=</span> <span class="n">ad_get_marker_rank_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_memoized</span><span class="p">(</span>
+        <span class="n">ad_get_top_marker_gene_indices</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">marker_rank_per_gene</span><span class="p">,),</span>
+        <span class="p">(</span><span class="n">markers_count</span><span class="p">,),</span>
+        <span class="k">lambda</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">marker_rank_per_gene</span> <span class="o">&lt;=</span> <span class="n">markers_count</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="p">)</span></div>
 
 
 
@@ -541,8 +598,17 @@
 <span class="sd">    Get the ``type_property`` of the ``obs`` of each of the ``entries`` of the ``adata``. A missing type is returned as</span>
 <span class="sd">    the empty string. This is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_type_vector`.</span>
 <span class="sd">    """</span>
-    <span class="n">types</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">type_property</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="s2">""</span> <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">type_name</span><span class="p">)</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">type_name</span><span class="p">)</span> <span class="k">for</span> <span class="n">type_name</span> <span class="ow">in</span> <span class="n">types</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span></div>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="n">types</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">type_property</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="s2">""</span> <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">type_name</span><span class="p">)</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">type_name</span><span class="p">)</span> <span class="k">for</span> <span class="n">type_name</span> <span class="ow">in</span> <span class="n">types</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_memoized</span><span class="p">(</span>
+        <span class="n">ad_get_type_vector</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">type_property</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">type_property</span><span class="p">,</span> <span class="n">_entries_key</span><span class="p">(</span><span class="n">entries</span><span class="p">)),</span>
+        <span class="n">compute</span><span class="p">,</span>
+    <span class="p">)</span></div>
 
 
 
@@ -582,12 +648,20 @@
 <span class="sd">    string. Each of the ``categories`` must occur in the column. This is the ``AnnData`` counterpart of</span>
 <span class="sd">    :py:func:`~metacellsgraphspy.data_sources.get_is_in_categories_vector`.</span>
 <span class="sd">    """</span>
-    <span class="n">category_per_metacell</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="s2">""</span> <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="nb">property</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
-    <span class="n">known_categories</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">category_per_metacell</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">category</span> <span class="ow">in</span> <span class="n">categories</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">category</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">known_categories</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown </span><span class="si">{</span><span class="nb">property</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">category</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">category_per_metacell</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">categories</span><span class="p">))</span></div>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="n">category_per_metacell</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+            <span class="p">[</span><span class="s2">""</span> <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="nb">property</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span>
+        <span class="p">)</span>
+        <span class="n">known_categories</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">category_per_metacell</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">category</span> <span class="ow">in</span> <span class="n">categories</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">category</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">known_categories</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown </span><span class="si">{</span><span class="nb">property</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">category</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">category_per_metacell</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">categories</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">_memoized</span><span class="p">(</span>
+        <span class="n">ad_get_is_in_categories_vector</span><span class="p">,</span> <span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="nb">property</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,),</span> <span class="p">(</span><span class="nb">property</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">categories</span><span class="p">)),</span> <span class="n">compute</span>
+    <span class="p">)</span></div>
 
 
 
@@ -624,7 +698,12 @@
 <span class="sd">    Get the UMAP ``coordinate`` (the ``x`` or ``y`` of the ``obs``) of each of the ``entries`` of the ``adata``. This is</span>
 <span class="sd">    the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_umap_vector`.</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">coordinate</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span><span class="p">)[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span></div>
+    <span class="k">return</span> <span class="n">_memoized</span><span class="p">(</span>
+        <span class="n">ad_get_umap_vector</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">coordinate</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">coordinate</span><span class="p">,</span> <span class="n">_entries_key</span><span class="p">(</span><span class="n">entries</span><span class="p">)),</span>
+        <span class="k">lambda</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">coordinate</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span><span class="p">)[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)],</span>
+    <span class="p">)</span></div>
 
 
 
@@ -669,7 +748,12 @@
 <span class="sd">    Get the total UMIs (the ``total_umis`` of the ``obs``) of each of the ``entries`` of the ``adata``. This is the</span>
 <span class="sd">    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_total_UMIs_vector`.</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_umis"</span><span class="p">])[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span></div>
+    <span class="k">return</span> <span class="n">_memoized</span><span class="p">(</span>
+        <span class="n">ad_get_total_UMIs_vector</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_umis"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">_entries_key</span><span class="p">(</span><span class="n">entries</span><span class="p">),),</span>
+        <span class="k">lambda</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_umis"</span><span class="p">])[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)],</span>
+    <span class="p">)</span></div>
 
 
 
@@ -712,7 +796,12 @@
 <span class="sd">    Get the number of cells (the ``grouped`` of the ``obs``) of each of the ``entries`` of the ``adata``. This is the</span>
 <span class="sd">    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_n_cells_vector`.</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"grouped"</span><span class="p">])[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span></div>
+    <span class="k">return</span> <span class="n">_memoized</span><span class="p">(</span>
+        <span class="n">ad_get_n_cells_vector</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"grouped"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">_entries_key</span><span class="p">(</span><span class="n">entries</span><span class="p">),),</span>
+        <span class="k">lambda</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"grouped"</span><span class="p">])[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)],</span>
+    <span class="p">)</span></div>
 
 
 
@@ -764,9 +853,18 @@
 <span class="sd">    metacell's ``total_umis`` (of the ``obs``), as in :py:func:`ad_get_differential_expression_report`. This is the</span>
 <span class="sd">    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_pooled_UMIs_vector`.</span>
 <span class="sd">    """</span>
-    <span class="n">total_umis</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_umis"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float64"</span><span class="p">)</span>
-    <span class="n">pooled_indices</span> <span class="o">=</span> <span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">pooled_entries</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">_group_UMIs_per_gene</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">total_umis</span><span class="p">,</span> <span class="n">pooled_indices</span><span class="p">)[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span></div>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="n">total_umis</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_umis"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float64"</span><span class="p">)</span>
+        <span class="n">pooled_indices</span> <span class="o">=</span> <span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">pooled_entries</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_group_UMIs_per_gene</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">total_umis</span><span class="p">,</span> <span class="n">pooled_indices</span><span class="p">)[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span>
+
+    <span class="k">return</span> <span class="n">_memoized</span><span class="p">(</span>
+        <span class="n">ad_get_pooled_UMIs_vector</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">X</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_umis"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">_entries_key</span><span class="p">(</span><span class="n">pooled_entries</span><span class="p">),</span> <span class="n">_entries_key</span><span class="p">(</span><span class="n">entries</span><span class="p">)),</span>
+        <span class="n">compute</span><span class="p">,</span>
+    <span class="p">)</span></div>
 
 
 
@@ -837,10 +935,19 @@
 <span class="sd">    :py:func:`ad_get_pooled_UMIs_vector`) divided by the sum of the ``total_umis`` (of the ``obs``) of these metacells.</span>
 <span class="sd">    This is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_pooled_fraction_vector`.</span>
 <span class="sd">    """</span>
-    <span class="n">total_umis</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_umis"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float64"</span><span class="p">)</span>
-    <span class="n">pooled_indices</span> <span class="o">=</span> <span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">pooled_entries</span><span class="p">)</span>
-    <span class="n">pooled_fractions</span> <span class="o">=</span> <span class="n">_group_UMIs_per_gene</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">total_umis</span><span class="p">,</span> <span class="n">pooled_indices</span><span class="p">)</span> <span class="o">/</span> <span class="n">total_umis</span><span class="p">[</span><span class="n">pooled_indices</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">pooled_fractions</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"float32"</span><span class="p">)[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span></div>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="n">total_umis</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_umis"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float64"</span><span class="p">)</span>
+        <span class="n">pooled_indices</span> <span class="o">=</span> <span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">pooled_entries</span><span class="p">)</span>
+        <span class="n">pooled_fractions</span> <span class="o">=</span> <span class="n">_group_UMIs_per_gene</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">total_umis</span><span class="p">,</span> <span class="n">pooled_indices</span><span class="p">)</span> <span class="o">/</span> <span class="n">total_umis</span><span class="p">[</span><span class="n">pooled_indices</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">pooled_fractions</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"float32"</span><span class="p">)[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span>
+
+    <span class="k">return</span> <span class="n">_memoized</span><span class="p">(</span>
+        <span class="n">ad_get_pooled_fraction_vector</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">X</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"total_umis"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">_entries_key</span><span class="p">(</span><span class="n">pooled_entries</span><span class="p">),</span> <span class="n">_entries_key</span><span class="p">(</span><span class="n">entries</span><span class="p">)),</span>
+        <span class="n">compute</span><span class="p">,</span>
+    <span class="p">)</span></div>
 
 
 
@@ -950,8 +1057,13 @@
 <span class="sd">    ``marker_gene`` of the ``var``) which isn't lateral (the ``lateral_gene`` of the ``var``). This is the ``AnnData``</span>
 <span class="sd">    counterpart of :py:func:`~metacellsgraphspy.data_sources.get_is_pertinent_marker_vector`.</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">_var_flag_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s2">"marker_gene"</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">_var_flag_vector</span><span class="p">(</span>
-        <span class="n">adata</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s2">"lateral_gene"</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span>
+    <span class="n">is_marker_per_gene</span> <span class="o">=</span> <span class="n">_var_flag_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s2">"marker_gene"</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">)</span>
+    <span class="n">is_lateral_per_gene</span> <span class="o">=</span> <span class="n">_var_flag_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="s2">"lateral_gene"</span><span class="p">,</span> <span class="n">entries</span><span class="o">=</span><span class="n">entries</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_memoized</span><span class="p">(</span>
+        <span class="n">ad_get_is_pertinent_marker_vector</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">is_marker_per_gene</span><span class="p">,</span> <span class="n">is_lateral_per_gene</span><span class="p">),</span>
+        <span class="p">(),</span>
+        <span class="k">lambda</span><span class="p">:</span> <span class="n">is_marker_per_gene</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">is_lateral_per_gene</span><span class="p">,</span>
     <span class="p">)</span></div>
 
 
@@ -986,7 +1098,12 @@
 
 <span class="c1"># A Boolean ``column`` of the ``var`` for each of the gene ``entries``.</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">_var_flag_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">column</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="n">column</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">_memoized</span><span class="p">(</span>
+        <span class="n">_var_flag_vector</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="n">column</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">_entries_key</span><span class="p">(</span><span class="n">entries</span><span class="p">)),</span>
+        <span class="k">lambda</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">[</span><span class="n">column</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)],</span>
+    <span class="p">)</span>
 
 
 <span class="c1"># The ``hover_format`` (or ``DEFAULT_HOVER_FORMAT``, if it is ``None``), followed by each value's exponent in the</span>
@@ -1036,7 +1153,56 @@
 
 <span class="c1"># The names of the entries among the ``names`` of an axis.</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">_entry_names</span><span class="p">(</span><span class="n">names</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">,</span> <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_memoized</span><span class="p">(</span>
+        <span class="n">_entry_names</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">names</span><span class="p">,),</span>
+        <span class="p">(</span><span class="n">_entries_key</span><span class="p">(</span><span class="n">entries</span><span class="p">),),</span>
+        <span class="k">lambda</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="c1"># The most results ``_memoized`` holds.</span>
+<span class="n">_MEMOIZED_COUNT</span> <span class="o">=</span> <span class="mi">128</span>
+
+<span class="c1"># The results of ``_memoized``, by their key, from the least to the most recently used. Each also holds a weak reference</span>
+<span class="c1"># to each of its inputs, which drops it when the input is collected.</span>
+<span class="n">_RESULT_OF_KEY</span><span class="p">:</span> <span class="s2">"OrderedDict[Hashable, Tuple[Tuple[weakref.ref, ...], Any]]"</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
+
+
+<span class="c1"># The result of the ``compute`` of the ``get``. It is the same object for the same ``inputs`` and ``arguments``. The</span>
+<span class="c1"># ``inputs`` are the objects it reads (e.g. ``adata.X``), compared by identity. The ``arguments`` are compared by value.</span>
+<span class="c1"># The result is dropped when one of its inputs is collected, or when more than ``_MEMOIZED_COUNT`` results are held and</span>
+<span class="c1"># it is the least recently used. A ``numpy`` result is made read-only, since every caller shares it.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_memoized</span><span class="p">(</span>
+    <span class="n">get</span><span class="p">:</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">inputs</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">arguments</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Hashable</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">compute</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="n">Any</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="n">get</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">stored</span><span class="p">)</span> <span class="k">for</span> <span class="n">stored</span> <span class="ow">in</span> <span class="n">inputs</span><span class="p">),</span> <span class="n">arguments</span><span class="p">)</span>
+    <span class="n">held</span> <span class="o">=</span> <span class="n">_RESULT_OF_KEY</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">held</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_RESULT_OF_KEY</span><span class="o">.</span><span class="n">move_to_end</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">held</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+    <span class="n">result</span> <span class="o">=</span> <span class="n">compute</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">setflags</span><span class="p">(</span><span class="n">write</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">drop</span><span class="p">(</span><span class="n">_reference</span><span class="p">:</span> <span class="n">weakref</span><span class="o">.</span><span class="n">ref</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_RESULT_OF_KEY</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+    <span class="n">_RESULT_OF_KEY</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">weakref</span><span class="o">.</span><span class="n">ref</span><span class="p">(</span><span class="n">stored</span><span class="p">,</span> <span class="n">drop</span><span class="p">)</span> <span class="k">for</span> <span class="n">stored</span> <span class="ow">in</span> <span class="n">inputs</span><span class="p">),</span> <span class="n">result</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">_RESULT_OF_KEY</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">_MEMOIZED_COUNT</span><span class="p">:</span>
+        <span class="n">_RESULT_OF_KEY</span><span class="o">.</span><span class="n">popitem</span><span class="p">(</span><span class="n">last</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+
+<span class="c1"># The ``entries`` as an argument of ``_memoized``: their values. Both ``None`` and ``DEFAULT`` mean all of them.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_entries_key</span><span class="p">(</span><span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Hashable</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">entries</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">entries_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">entries_array</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="nb">object</span><span class="p">:</span>
+        <span class="n">entries_array</span> <span class="o">=</span> <span class="n">entries_array</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">entries_array</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">str</span><span class="p">,</span> <span class="n">entries_array</span><span class="o">.</span><span class="n">tobytes</span><span class="p">())</span>
 </pre></div>
 
            </div>

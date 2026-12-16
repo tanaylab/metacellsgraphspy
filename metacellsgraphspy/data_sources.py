@@ -1277,7 +1277,7 @@ def put_umap_data(
     `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_umap_data!>`__
     for details.
     """
-    jl.MetacellsGraphs.put_umap_data_b(_to_julia(sinks), _to_julia_array(coordinate_per_entry), **_given(title=title))
+    jl.MetacellsGraphs.put_umap_data_b(_to_julia(sinks), _to_julia(coordinate_per_entry), **_given(title=title))
 
 
 def put_coordinates_configuration(sinks: Sinks, *, title: str | None | DefaultValue = DEFAULT) -> None:

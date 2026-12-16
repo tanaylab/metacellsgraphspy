@@ -17,6 +17,8 @@ from somegraphspy.julia_import import _from_julia
 from somegraphspy.julia_import import jl
 
 import metacellsgraphspy as mg
+from metacellsgraphspy.anndata_data_sources import _MEMOIZED_COUNT
+from metacellsgraphspy.anndata_data_sources import _RESULT_OF_KEY
 
 
 def _list(values: Any) -> List[Any]:
@@ -424,3 +426,61 @@ def test_ad_is_pertinent_marker() -> None:
     A pertinent marker is a marker which isn't lateral.
     """
     assert list(mg.ad_get_is_pertinent_marker_vector(_groups_adata())) == [True, True, True, False, False]
+
+
+def test_ad_get_is_memoized() -> None:
+    """
+    A get returns the same read-only array for the same data and arguments, given equal entries in any form.
+    """
+    adata = _test_adata()
+    vector = mg.ad_get_umap_vector(adata, coordinate="x", entries=["M1", "M3"])
+    assert mg.ad_get_umap_vector(adata, coordinate="x", entries=np.array(["M1", "M3"])) is vector
+    assert mg.ad_get_umap_vector(adata, coordinate="y", entries=["M1", "M3"]) is not vector
+    assert not vector.flags.writeable
+    with pytest.raises(ValueError, match="read-only"):
+        vector[0] = 1.0
+
+
+def test_ad_get_sees_assigned_data() -> None:
+    """
+    Assigning a new column is seen by the next get.
+    """
+    adata = _test_adata()
+    assert list(mg.ad_get_umap_vector(adata, coordinate="x")) == [0.0, 1.0, 2.0]
+    adata.obs["x"] = [7.0, 8.0, 9.0]
+    assert list(mg.ad_get_umap_vector(adata, coordinate="x")) == [7.0, 8.0, 9.0]
+
+
+def test_ad_memo_drops_collected_data() -> None:
+    """
+    The memo drops a result once the data it was computed from is collected.
+    """
+    adata = _test_adata()
+    mg.ad_get_umap_vector(adata, coordinate="x")
+    count = len(_RESULT_OF_KEY)
+    del adata
+    assert len(_RESULT_OF_KEY) < count
+
+
+def test_ad_memo_is_bounded() -> None:
+    """
+    The memo holds at most ``_MEMOIZED_COUNT`` results.
+    """
+    adata = _test_adata()
+    for index in range(_MEMOIZED_COUNT + 10):
+        mg.ad_get_umap_vector(adata, coordinate="x", entries=[1 + index % 3] * (1 + index))
+    assert len(_RESULT_OF_KEY) == _MEMOIZED_COUNT
+
+
+def test_ad_fills_share_arrays() -> None:
+    """
+    Filling two graphs from the same data gives them the same arrays.
+    """
+    adata = _test_adata()
+    graphs = [sg.points_graph(), sg.points_graph()]
+    for graph in graphs:
+        mg.ad_fill_umap(graph.x_axis_vector_fields(), adata, coordinate="x")
+    is_same_x = jl.seval("(left, right) -> left.data.x.vector === right.data.x.vector")
+    is_same_names = jl.seval("(left, right) -> left.data.points.entities.names === right.data.points.entities.names")
+    assert is_same_x(graphs[0].jl_obj, graphs[1].jl_obj)
+    assert is_same_names(graphs[0].jl_obj, graphs[1].jl_obj)

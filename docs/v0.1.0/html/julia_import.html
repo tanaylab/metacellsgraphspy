@@ -253,6 +253,18 @@ importing this package, since importing it imports
 </code>, which starts Julia.
 </p>
 
+<p>The one exception is passing a 
+<code class="docutils literal notranslate">
+<span class="pre">pandas
+</span>
+</code> frame to Julia. Here the same frame always becomes the same Julia frame, as
+the same array does in 
+<code class="docutils literal notranslate">
+<span class="pre">somegraphspy
+</span>
+</code>.
+</p>
+
 <dl class="py data">
 
 <dt class="sig sig-object py" id="metacellsgraphspy.julia_import.jl">

@@ -15,6 +15,7 @@ from somegraphspy import heatmap_graph
 from somegraphspy import points_graph
 from somegraphspy import put_vector_mask_data
 
+from .anndata_data_sources import _memoized
 from .anndata_data_sources import ad_fill_gene_expression
 from .anndata_data_sources import ad_fill_genes_fold_matrix
 from .anndata_data_sources import ad_fill_is_lateral
@@ -23,6 +24,7 @@ from .anndata_data_sources import ad_fill_pooled_fraction
 from .anndata_data_sources import ad_fill_pooled_UMIs
 from .anndata_data_sources import ad_fill_type
 from .anndata_data_sources import ad_get_differential_expression_report
+from .anndata_data_sources import ad_get_genes_fold_matrix
 from .anndata_data_sources import ad_get_top_marker_gene_indices
 from .data_sources import MAXIMUM_GENE_FRACTION_FOR_GRAPHS
 from .data_sources import METACELL_POINT_SIZE_FOR_GRAPHS
@@ -256,8 +258,13 @@ def ad_genes_heatmap_graph(
     matrix = graph.data.entries.matrix
     assert matrix is not None
     if significant_fold is not None:
-        # The pruning sets every fold of a gene with no significant fold to 0, so all its ratios are exactly 1.
-        is_significant_per_gene = np.any(np.asarray(matrix) != 1, axis=1)
+        # The pruning sets every fold of a gene with no significant fold to 0. This is the fold matrix of the fill.
+        fold_matrix = ad_get_genes_fold_matrix(
+            adata, genes=genes, entries=entries, significant_fold=significant_fold, minimal_fold=minimal_fold
+        )
+        is_significant_per_gene = _memoized(
+            ad_genes_heatmap_graph, (fold_matrix,), (), lambda: np.any(fold_matrix != 0, axis=1)
+        )
         if not is_significant_per_gene.any():
             raise ValueError(f"no gene has a fold of at least the significant_fold: {significant_fold}")
         put_vector_mask_data(graph.rows_entities(), is_significant_per_gene)

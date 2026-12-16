@@ -13,8 +13,13 @@ import tomllib
 from typing import Any
 from typing import Collection
 
+import numpy as np
+import pandas as pd
+
 import metacellsgraphspy as mg
 from metacellsgraphspy.julia_import import _GLUE_PROJECT_PATH
+from metacellsgraphspy.julia_import import _JULIA_FRAME_OF_ID
+from metacellsgraphspy.julia_import import _to_julia_frame
 from metacellsgraphspy.julia_import import jl
 
 
@@ -24,6 +29,43 @@ def test_julia_is_reachable() -> None:
     """
     assert mg.jl_version is not None
     assert mg.jl.MetacellsGraphs is not None
+
+
+def _frame() -> pd.DataFrame:
+    return pd.DataFrame({"gene": pd.Series(["A", "B"], dtype=object), "fold": np.array([1.0, -1.0])})
+
+
+def test_frame_columns_in_julia() -> None:
+    """
+    A frame becomes a Julia data frame whose columns are Julia copies: strings, and numbers of the same type.
+    """
+    julia_frame = _to_julia_frame(_frame())
+    assert jl.seval("frame -> frame.gene isa AbstractVector{<:AbstractString}")(julia_frame)  # NOT F-STRING
+    assert str(jl.seval("frame -> typeof(frame.fold)")(julia_frame)) == "Vector{Float64}"  # NOT F-STRING
+    assert list(jl.seval("frame -> frame.gene")(julia_frame)) == ["A", "B"]
+
+
+def test_same_frame_is_same_in_julia() -> None:
+    """
+    The same frame always becomes the same Julia frame, and an equal frame becomes another one.
+    """
+    frame = _frame()
+    other_frame = _frame()
+    is_same = jl.seval("(left, right) -> left === right")
+    assert is_same(_to_julia_frame(frame), _to_julia_frame(frame))
+    assert not is_same(_to_julia_frame(frame), _to_julia_frame(other_frame))
+
+
+def test_collected_frame_leaves_julia_memo() -> None:
+    """
+    The Julia frame of a frame is forgotten when the frame is collected.
+    """
+    frame = _frame()
+    _to_julia_frame(frame)
+    key = id(frame)
+    assert key in _JULIA_FRAME_OF_ID
+    del frame
+    assert key not in _JULIA_FRAME_OF_ID
 
 
 def _glue_project() -> dict[str, Any]:

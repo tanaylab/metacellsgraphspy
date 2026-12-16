@@ -14,8 +14,21 @@ since its column is named differently in many data sets, so it is given as the `
 The ``entries`` are the names, the (1-based) indices, or a Boolean mask of the used metacells (or, for a property of
 the genes, of the used genes), as in the ``Daf`` data sources. As there, a fill which isn't given its ``entries`` fills
 the entries its ``sinks`` are already named after, or else all of them.
+
+A get returns the same object for the same data and arguments, so a graph built again from unchanged data shares the
+arrays of the previous one. The data is compared by identity: ``adata.X`` and each column of the ``obs`` and ``var``.
+Assigning a new ``X`` or a new column is seen, but changing one in place isn't. The ``numpy`` arrays a get returns are
+read-only, since every caller shares them.
 """
 
+# A function per data source, as in the ``Daf`` data sources, and a memoized body for each get.
+# pylint: disable=too-many-lines
+
+import weakref
+from collections import OrderedDict
+from collections.abc import Hashable
+from typing import Any
+from typing import Callable
 from typing import Mapping
 from typing import Sequence
 from typing import Tuple
@@ -157,10 +170,19 @@ def ad_get_gene_expression_vector(
     linear fraction. This is the ``AnnData`` counterpart of
     :py:func:`~metacellsgraphspy.data_sources.get_gene_expression_vector`.
     """
-    column = adata.X[:, adata.var_names.get_loc(gene)]
-    if sp.issparse(column):
-        column = column.toarray()
-    return np.asarray(column).ravel()[_entry_indices(adata.obs_names, entries)]
+
+    def compute() -> np.ndarray:
+        column = adata.X[:, adata.var_names.get_loc(gene)]
+        if sp.issparse(column):
+            column = column.toarray()
+        return np.asarray(column).ravel()[_entry_indices(adata.obs_names, entries)]
+
+    return _memoized(
+        ad_get_gene_expression_vector,
+        (adata.X, adata.var_names, adata.obs_names),
+        (gene, _entries_key(entries)),
+        compute,
+    )
 
 
 def ad_fill_genes_expression_matrix(
@@ -226,10 +248,19 @@ def ad_get_genes_expression_matrix(
     fractions of the cells, rather than a linear fraction. This is the ``AnnData`` counterpart of
     :py:func:`~metacellsgraphspy.data_sources.get_genes_expression_matrix`.
     """
-    matrix = adata.X[_entry_indices(adata.obs_names, entries), :][:, _entry_indices(adata.var_names, genes)]
-    if sp.issparse(matrix):
-        matrix = matrix.toarray()
-    return np.asarray(matrix, dtype="float32").T
+
+    def compute() -> np.ndarray:
+        matrix = adata.X[_entry_indices(adata.obs_names, entries), :][:, _entry_indices(adata.var_names, genes)]
+        if sp.issparse(matrix):
+            matrix = matrix.toarray()
+        return np.asarray(matrix, dtype="float32").T
+
+    return _memoized(
+        ad_get_genes_expression_matrix,
+        (adata.X, adata.obs_names, adata.var_names),
+        (_entries_key(genes), _entries_key(entries)),
+        compute,
+    )
 
 
 def ad_fill_genes_fold_matrix(
@@ -259,17 +290,12 @@ def ad_fill_genes_fold_matrix(
     if isinstance(hover_format, DefaultValue):
         hover_format = FOLD_HOVER_FORMAT_FOR_GRAPHS
     genes, entries = _sinks_matrix_entries(sinks, genes, entries)
+    fold_matrix = ad_get_genes_fold_matrix(
+        adata, genes=genes, entries=entries, significant_fold=significant_fold, minimal_fold=minimal_fold
+    )
     put_matrix_data(
         sinks,
-        np.exp2(
-            ad_get_genes_fold_matrix(
-                adata,
-                genes=genes,
-                entries=entries,
-                significant_fold=significant_fold,
-                minimal_fold=minimal_fold,
-            )
-        ),
+        _memoized(np.exp2, (fold_matrix,), (), lambda: np.exp2(fold_matrix)),
         title=title,
         hover_format=_log_hover_format(hover_format, log_base=LogBase.Log2Base, percent=False),
     )
@@ -299,21 +325,26 @@ def ad_get_genes_fold_matrix(
         minimal_fold = MINIMAL_FOLD_FOR_GRAPHS
     if significant_fold is not None and minimal_fold > significant_fold:
         raise ValueError(f"minimal_fold: {minimal_fold} is above the significant_fold: {significant_fold}")
-    regularization = float(jl.Metacells.GENE_FRACTION_REGULARIZATION_FOR_METACELLS)
-    log_matrix = np.log2(ad_get_genes_expression_matrix(adata, genes=genes, entries=entries) + regularization)
-    fold_matrix = log_matrix - np.median(log_matrix, axis=1, keepdims=True)
-    if significant_fold is None:
-        return fold_matrix
+    expression_matrix = ad_get_genes_expression_matrix(adata, genes=genes, entries=entries)
 
-    # ``Significant`` prunes each column, so the genes are the columns of its input.
-    significant_fold_per_entry_per_gene = jl.DataAxesFormats.Registry.compute_eltwise(
-        jl.DataAxesFormats.Significant(high=significant_fold, low=minimal_fold),
-        _to_julia_array(np.asfortranarray(fold_matrix.T)),
-    )
-    pruned_matrix = _from_julia_array(significant_fold_per_entry_per_gene)
-    if not isinstance(pruned_matrix, np.ndarray):
-        pruned_matrix = pruned_matrix.toarray()
-    return np.asarray(pruned_matrix, dtype="float32").T
+    def compute() -> np.ndarray:
+        regularization = float(jl.Metacells.GENE_FRACTION_REGULARIZATION_FOR_METACELLS)
+        log_matrix = np.log2(expression_matrix + regularization)
+        fold_matrix = log_matrix - np.median(log_matrix, axis=1, keepdims=True)
+        if significant_fold is None:
+            return fold_matrix
+
+        # ``Significant`` prunes each column, so the genes are the columns of its input.
+        significant_fold_per_entry_per_gene = jl.DataAxesFormats.Registry.compute_eltwise(
+            jl.DataAxesFormats.Significant(high=significant_fold, low=minimal_fold),
+            _to_julia_array(np.asfortranarray(fold_matrix.T)),
+        )
+        pruned_matrix = _from_julia_array(significant_fold_per_entry_per_gene)
+        if not isinstance(pruned_matrix, np.ndarray):
+            pruned_matrix = pruned_matrix.toarray()
+        return np.asarray(pruned_matrix, dtype="float32").T
+
+    return _memoized(ad_get_genes_fold_matrix, (expression_matrix,), (significant_fold, minimal_fold), compute)
 
 
 def ad_get_differential_expression_report(
@@ -341,28 +372,43 @@ def ad_get_differential_expression_report(
     ``Daf``. The lateral genes are the ``lateral_gene`` of the ``var``. This is the ``AnnData`` counterpart of
     :py:func:`~metacellsgraphspy.data_sources.get_differential_expression_report`.
     """
-    x_indices = _entry_indices(adata.obs_names, x_entries)
-    y_indices = _entry_indices(adata.obs_names, y_entries)
-    for group, indices in (("X", x_indices), ("Y", y_indices)):
-        if len(indices) == 0:
-            raise ValueError(f"the {group} entries of the metacell are empty")
-    shared_indices = np.intersect1d(x_indices, y_indices)
-    if len(shared_indices) > 0:
-        raise ValueError(f"the X and Y entries share the metacell: {', '.join(adata.obs_names[shared_indices])}")
-
     if isinstance(genes, DefaultValue):
         genes = ad_get_is_marker_vector(adata)
-    total_umis = np.asarray(adata.obs["total_umis"], dtype="float64")
-    return get_differential_expression_report_of_UMIs(
-        gene_names=np.asarray(adata.var_names, dtype=str),
-        x_UMIs_per_gene=_group_UMIs_per_gene(adata, total_umis, x_indices),
-        y_UMIs_per_gene=_group_UMIs_per_gene(adata, total_umis, y_indices),
-        x_total_UMIs=float(total_umis[x_indices].sum()),
-        y_total_UMIs=float(total_umis[y_indices].sum()),
-        is_lateral_per_gene=_var_flag_vector(adata, column="lateral_gene", entries=None),
-        genes=genes,
-        gene_fraction_regularization=gene_fraction_regularization,
-        min_significant_gene_UMIs=min_significant_gene_UMIs,
+
+    def compute() -> pd.DataFrame:
+        x_indices = _entry_indices(adata.obs_names, x_entries)
+        y_indices = _entry_indices(adata.obs_names, y_entries)
+        for group, indices in (("X", x_indices), ("Y", y_indices)):
+            if len(indices) == 0:
+                raise ValueError(f"the {group} entries of the metacell are empty")
+        shared_indices = np.intersect1d(x_indices, y_indices)
+        if len(shared_indices) > 0:
+            raise ValueError(f"the X and Y entries share the metacell: {', '.join(adata.obs_names[shared_indices])}")
+
+        total_umis = np.asarray(adata.obs["total_umis"], dtype="float64")
+        return get_differential_expression_report_of_UMIs(
+            gene_names=np.asarray(adata.var_names, dtype=str),
+            x_UMIs_per_gene=_group_UMIs_per_gene(adata, total_umis, x_indices),
+            y_UMIs_per_gene=_group_UMIs_per_gene(adata, total_umis, y_indices),
+            x_total_UMIs=float(total_umis[x_indices].sum()),
+            y_total_UMIs=float(total_umis[y_indices].sum()),
+            is_lateral_per_gene=_var_flag_vector(adata, column="lateral_gene", entries=None),
+            genes=genes,
+            gene_fraction_regularization=gene_fraction_regularization,
+            min_significant_gene_UMIs=min_significant_gene_UMIs,
+        )
+
+    return _memoized(
+        ad_get_differential_expression_report,
+        (adata.X, adata.obs_names, adata.var_names, adata.obs["total_umis"].values, adata.var["lateral_gene"].values),
+        (
+            _entries_key(x_entries),
+            _entries_key(y_entries),
+            _entries_key(genes),
+            gene_fraction_regularization,
+            min_significant_gene_UMIs,
+        ),
+        compute,
     )
 
 
@@ -386,7 +432,12 @@ def ad_get_marker_rank_vector(adata: AnnData, *, entries: Entries | None | Defau
             jl.Metacells.rank_variables(abs_fold_per_marker_per_metacell)
         )
         adata.var["marker_rank"] = marker_rank_per_gene
-    return np.asarray(adata.var["marker_rank"], dtype="uint32")[_entry_indices(adata.var_names, entries)]
+    return _memoized(
+        ad_get_marker_rank_vector,
+        (adata.var["marker_rank"].values, adata.var_names),
+        (_entries_key(entries),),
+        lambda: np.asarray(adata.var["marker_rank"], dtype="uint32")[_entry_indices(adata.var_names, entries)],
+    )
 
 
 def ad_get_top_marker_gene_indices(adata: AnnData, *, markers_count: int) -> np.ndarray:
@@ -396,7 +447,13 @@ def ad_get_top_marker_gene_indices(adata: AnnData, *, markers_count: int) -> np.
     counterpart of :py:func:`~metacellsgraphspy.data_sources.get_top_marker_gene_indices`.
     """
     assert markers_count > 0
-    return np.flatnonzero(ad_get_marker_rank_vector(adata) <= markers_count) + 1
+    marker_rank_per_gene = ad_get_marker_rank_vector(adata)
+    return _memoized(
+        ad_get_top_marker_gene_indices,
+        (marker_rank_per_gene,),
+        (markers_count,),
+        lambda: np.flatnonzero(marker_rank_per_gene <= markers_count) + 1,
+    )
 
 
 def ad_fill_type(
@@ -436,8 +493,17 @@ def ad_get_type_vector(
     Get the ``type_property`` of the ``obs`` of each of the ``entries`` of the ``adata``. A missing type is returned as
     the empty string. This is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_type_vector`.
     """
-    types = adata.obs[type_property].iloc[_entry_indices(adata.obs_names, entries)]
-    return np.array(["" if pd.isna(type_name) else str(type_name) for type_name in types], dtype=str)
+
+    def compute() -> np.ndarray:
+        types = adata.obs[type_property].iloc[_entry_indices(adata.obs_names, entries)]
+        return np.array(["" if pd.isna(type_name) else str(type_name) for type_name in types], dtype=str)
+
+    return _memoized(
+        ad_get_type_vector,
+        (adata.obs[type_property].values, adata.obs_names),
+        (type_property, _entries_key(entries)),
+        compute,
+    )
 
 
 def ad_get_type_colors(
@@ -471,12 +537,20 @@ def ad_get_is_in_categories_vector(
     string. Each of the ``categories`` must occur in the column. This is the ``AnnData`` counterpart of
     :py:func:`~metacellsgraphspy.data_sources.get_is_in_categories_vector`.
     """
-    category_per_metacell = np.array(["" if pd.isna(value) else str(value) for value in adata.obs[property]], dtype=str)
-    known_categories = set(category_per_metacell)
-    for category in categories:
-        if category not in known_categories:
-            raise KeyError(f"unknown {property}: {category}")
-    return np.isin(category_per_metacell, list(categories))
+
+    def compute() -> np.ndarray:
+        category_per_metacell = np.array(
+            ["" if pd.isna(value) else str(value) for value in adata.obs[property]], dtype=str
+        )
+        known_categories = set(category_per_metacell)
+        for category in categories:
+            if category not in known_categories:
+                raise KeyError(f"unknown {property}: {category}")
+        return np.isin(category_per_metacell, list(categories))
+
+    return _memoized(
+        ad_get_is_in_categories_vector, (adata.obs[property].values,), (property, tuple(categories)), compute
+    )
 
 
 def ad_fill_umap(
@@ -507,7 +581,12 @@ def ad_get_umap_vector(
     Get the UMAP ``coordinate`` (the ``x`` or ``y`` of the ``obs``) of each of the ``entries`` of the ``adata``. This is
     the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_umap_vector`.
     """
-    return np.asarray(adata.obs[coordinate], dtype="float32")[_entry_indices(adata.obs_names, entries)]
+    return _memoized(
+        ad_get_umap_vector,
+        (adata.obs[coordinate].values, adata.obs_names),
+        (coordinate, _entries_key(entries)),
+        lambda: np.asarray(adata.obs[coordinate], dtype="float32")[_entry_indices(adata.obs_names, entries)],
+    )
 
 
 def ad_fill_total_UMIs(  # pylint: disable=invalid-name
@@ -546,7 +625,12 @@ def ad_get_total_UMIs_vector(  # pylint: disable=invalid-name
     Get the total UMIs (the ``total_umis`` of the ``obs``) of each of the ``entries`` of the ``adata``. This is the
     ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_total_UMIs_vector`.
     """
-    return np.asarray(adata.obs["total_umis"])[_entry_indices(adata.obs_names, entries)]
+    return _memoized(
+        ad_get_total_UMIs_vector,
+        (adata.obs["total_umis"].values, adata.obs_names),
+        (_entries_key(entries),),
+        lambda: np.asarray(adata.obs["total_umis"])[_entry_indices(adata.obs_names, entries)],
+    )
 
 
 def ad_fill_n_cells(
@@ -583,7 +667,12 @@ def ad_get_n_cells_vector(adata: AnnData, *, entries: Entries | None | DefaultVa
     Get the number of cells (the ``grouped`` of the ``obs``) of each of the ``entries`` of the ``adata``. This is the
     ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_n_cells_vector`.
     """
-    return np.asarray(adata.obs["grouped"])[_entry_indices(adata.obs_names, entries)]
+    return _memoized(
+        ad_get_n_cells_vector,
+        (adata.obs["grouped"].values, adata.obs_names),
+        (_entries_key(entries),),
+        lambda: np.asarray(adata.obs["grouped"])[_entry_indices(adata.obs_names, entries)],
+    )
 
 
 def ad_fill_pooled_UMIs(  # pylint: disable=invalid-name
@@ -629,9 +718,18 @@ def ad_get_pooled_UMIs_vector(  # pylint: disable=invalid-name
     metacell's ``total_umis`` (of the ``obs``), as in :py:func:`ad_get_differential_expression_report`. This is the
     ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_pooled_UMIs_vector`.
     """
-    total_umis = np.asarray(adata.obs["total_umis"], dtype="float64")
-    pooled_indices = _entry_indices(adata.obs_names, pooled_entries)
-    return _group_UMIs_per_gene(adata, total_umis, pooled_indices)[_entry_indices(adata.var_names, entries)]
+
+    def compute() -> np.ndarray:
+        total_umis = np.asarray(adata.obs["total_umis"], dtype="float64")
+        pooled_indices = _entry_indices(adata.obs_names, pooled_entries)
+        return _group_UMIs_per_gene(adata, total_umis, pooled_indices)[_entry_indices(adata.var_names, entries)]
+
+    return _memoized(
+        ad_get_pooled_UMIs_vector,
+        (adata.X, adata.obs["total_umis"].values, adata.obs_names, adata.var_names),
+        (_entries_key(pooled_entries), _entries_key(entries)),
+        compute,
+    )
 
 
 def ad_fill_pooled_fraction(
@@ -696,10 +794,19 @@ def ad_get_pooled_fraction_vector(
     :py:func:`ad_get_pooled_UMIs_vector`) divided by the sum of the ``total_umis`` (of the ``obs``) of these metacells.
     This is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_pooled_fraction_vector`.
     """
-    total_umis = np.asarray(adata.obs["total_umis"], dtype="float64")
-    pooled_indices = _entry_indices(adata.obs_names, pooled_entries)
-    pooled_fractions = _group_UMIs_per_gene(adata, total_umis, pooled_indices) / total_umis[pooled_indices].sum()
-    return pooled_fractions.astype("float32")[_entry_indices(adata.var_names, entries)]
+
+    def compute() -> np.ndarray:
+        total_umis = np.asarray(adata.obs["total_umis"], dtype="float64")
+        pooled_indices = _entry_indices(adata.obs_names, pooled_entries)
+        pooled_fractions = _group_UMIs_per_gene(adata, total_umis, pooled_indices) / total_umis[pooled_indices].sum()
+        return pooled_fractions.astype("float32")[_entry_indices(adata.var_names, entries)]
+
+    return _memoized(
+        ad_get_pooled_fraction_vector,
+        (adata.X, adata.obs["total_umis"].values, adata.obs_names, adata.var_names),
+        (_entries_key(pooled_entries), _entries_key(entries)),
+        compute,
+    )
 
 
 def ad_fill_is_lateral(
@@ -788,8 +895,13 @@ def ad_get_is_pertinent_marker_vector(
     ``marker_gene`` of the ``var``) which isn't lateral (the ``lateral_gene`` of the ``var``). This is the ``AnnData``
     counterpart of :py:func:`~metacellsgraphspy.data_sources.get_is_pertinent_marker_vector`.
     """
-    return _var_flag_vector(adata, column="marker_gene", entries=entries) & ~_var_flag_vector(
-        adata, column="lateral_gene", entries=entries
+    is_marker_per_gene = _var_flag_vector(adata, column="marker_gene", entries=entries)
+    is_lateral_per_gene = _var_flag_vector(adata, column="lateral_gene", entries=entries)
+    return _memoized(
+        ad_get_is_pertinent_marker_vector,
+        (is_marker_per_gene, is_lateral_per_gene),
+        (),
+        lambda: is_marker_per_gene & ~is_lateral_per_gene,
     )
 
 
@@ -823,7 +935,12 @@ def _fill_var_flag(
 
 # A Boolean ``column`` of the ``var`` for each of the gene ``entries``.
 def _var_flag_vector(adata: AnnData, *, column: str, entries: Entries | None | DefaultValue) -> np.ndarray:
-    return np.asarray(adata.var[column], dtype=bool)[_entry_indices(adata.var_names, entries)]
+    return _memoized(
+        _var_flag_vector,
+        (adata.var[column].values, adata.var_names),
+        (column, _entries_key(entries)),
+        lambda: np.asarray(adata.var[column], dtype=bool)[_entry_indices(adata.var_names, entries)],
+    )
 
 
 # The ``hover_format`` (or ``DEFAULT_HOVER_FORMAT``, if it is ``None``), followed by each value's exponent in the
@@ -873,4 +990,53 @@ def _entry_indices(names: pd.Index, entries: Entries | None | DefaultValue) -> n
 
 # The names of the entries among the ``names`` of an axis.
 def _entry_names(names: pd.Index, entries: Entries | None | DefaultValue) -> np.ndarray:
-    return np.asarray(names[_entry_indices(names, entries)], dtype=str)
+    return _memoized(
+        _entry_names,
+        (names,),
+        (_entries_key(entries),),
+        lambda: np.asarray(names[_entry_indices(names, entries)], dtype=str),
+    )
+
+
+# The most results ``_memoized`` holds.
+_MEMOIZED_COUNT = 128
+
+# The results of ``_memoized``, by their key, from the least to the most recently used. Each also holds a weak reference
+# to each of its inputs, which drops it when the input is collected.
+_RESULT_OF_KEY: "OrderedDict[Hashable, Tuple[Tuple[weakref.ref, ...], Any]]" = OrderedDict()
+
+
+# The result of the ``compute`` of the ``get``. It is the same object for the same ``inputs`` and ``arguments``. The
+# ``inputs`` are the objects it reads (e.g. ``adata.X``), compared by identity. The ``arguments`` are compared by value.
+# The result is dropped when one of its inputs is collected, or when more than ``_MEMOIZED_COUNT`` results are held and
+# it is the least recently used. A ``numpy`` result is made read-only, since every caller shares it.
+def _memoized(
+    get: Callable, inputs: Tuple[Any, ...], arguments: Tuple[Hashable, ...], compute: Callable[[], Any]
+) -> Any:
+    key = (get, tuple(id(stored) for stored in inputs), arguments)
+    held = _RESULT_OF_KEY.get(key)
+    if held is not None:
+        _RESULT_OF_KEY.move_to_end(key)
+        return held[1]
+
+    result = compute()
+    if isinstance(result, np.ndarray):
+        result.setflags(write=False)
+
+    def drop(_reference: weakref.ref) -> None:
+        _RESULT_OF_KEY.pop(key, None)
+
+    _RESULT_OF_KEY[key] = (tuple(weakref.ref(stored, drop) for stored in inputs), result)
+    if len(_RESULT_OF_KEY) > _MEMOIZED_COUNT:
+        _RESULT_OF_KEY.popitem(last=False)
+    return result
+
+
+# The ``entries`` as an argument of ``_memoized``: their values. Both ``None`` and ``DEFAULT`` mean all of them.
+def _entries_key(entries: Entries | None | DefaultValue) -> Hashable:
+    if entries is None or isinstance(entries, DefaultValue):
+        return None
+    entries_array = np.asarray(entries)
+    if entries_array.dtype == object:
+        entries_array = entries_array.astype(str)
+    return (entries_array.dtype.str, entries_array.tobytes())
