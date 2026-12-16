@@ -58,7 +58,7 @@ def test_gene_gene_graph() -> None:
     assert isinstance(graph, PointsGraph)
     assert _list(graph.data.x.vector) == [np.float32(0.1), np.float32(0.2), np.float32(0.3)]
     assert _list(graph.data.points.entities.names) == ["M1", "M2", "M3"]
-    assert graph.fig is not None
+    assert graph.compile().figure is not None
 
 
 def test_gene_gene_graph_log_base() -> None:
@@ -77,7 +77,7 @@ def test_gene_gene_graph_linear() -> None:
     graph = mg.gene_gene_graph(_test_daf(), x_gene="A", y_gene="B", log_base=None)
     assert graph.configuration.x_axis.scale.log_base is None
     assert graph.configuration.y_axis.scale.log_base is None
-    assert graph.fig is not None
+    assert graph.compile().figure is not None
 
 
 def test_gene_gene_graph_scale() -> None:
@@ -146,7 +146,7 @@ def test_umap_graph() -> None:
     assert isinstance(graph, PointsGraph)
     assert _list(graph.data.x.vector) == [0.0, 1.0, 2.0]
     assert _list(graph.data.y.vector) == [2.0, 1.0, 0.0]
-    assert graph.fig is not None
+    assert graph.compile().figure is not None
 
     graph = mg.umap_graph(_test_daf(), axis="block", entries=[2])
     assert _list(graph.data.x.vector) == [1.5]
@@ -185,7 +185,7 @@ def test_gene_base_delta_correlations_graph() -> None:
     assert graph.data.figure_title == "gene A"
     assert [round(float(x), 3) for x in _list(graph.data.x.vector)] == [0.1, -0.1]
     assert [round(float(y), 3) for y in _list(graph.data.y.vector)] == [0.1, 0.2]
-    assert graph.fig is not None
+    assert graph.compile().figure is not None
     assert list(mg.get_gene_is_correlated_vector(base_daf, gene="A")) == [True, True]
     changes = mg.get_gene_correlation_change_vector(daf=daf, base_daf=base_daf, gene="A")
     assert [round(float(change), 3) for change in changes] == [0.1, -0.1]
@@ -244,7 +244,7 @@ def test_differential_expression_graph() -> None:
     assert graph.configuration.points_title == "gene"
     assert graph.configuration.x_axis.title == "Up percent"
     assert graph.configuration.y_axis.title == "Down percent"
-    assert graph.fig is not None
+    assert graph.compile().figure is not None
 
 
 def test_put_differential_expression() -> None:
@@ -263,7 +263,7 @@ def test_put_differential_expression() -> None:
     assert graph.configuration.x_axis.title == "X percent"
     assert graph.configuration.points.colors.title == "q < 0.05"
     assert graph.configuration.diagonal_bands.middle.offset is None
-    assert graph.fig is not None
+    assert graph.compile().figure is not None
 
 
 def test_differential_expression_sizes() -> None:
@@ -276,13 +276,13 @@ def test_differential_expression_sizes() -> None:
     mg.add_differential_expression_default_sizes(graph)
     assert graph.data.points.sizes.vector is None
     assert graph.configuration.points.sizes.fixed == mg.GENE_POINT_SIZE_FOR_GRAPHS
-    assert graph.fig is not None
+    assert graph.compile().figure is not None
 
     graph = mg.differential_expression_graph(daf, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
     mg.fill_pooled_UMIs(graph.points_sizes_vector_fields(), daf, pooled_entries=["M1", "M2", "M3", "M4"])
     assert _list(graph.data.points.sizes.vector) == [880, 880, 200, 450]
     assert graph.configuration.points.sizes.title == "pooled UMIs"
-    assert graph.fig is not None
+    assert graph.compile().figure is not None
 
 
 def test_figure_title() -> None:

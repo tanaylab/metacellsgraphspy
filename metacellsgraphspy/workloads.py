@@ -87,7 +87,7 @@ def _run_daf_workload(directory: str) -> None:
         fill_mean_total_UMIs_per_cell(points.points_entities(), daf, axis=axis)
         fill_gene_expression(points.points_entities(), daf, axis=axis, gene="C")
         fill_global_flow_order(points.points_entities(), daf, axis=axis)
-        _ = points.fig
+        _ = points.compile()
 
         get_differential_expression_report(daf, axis=axis, x_entries=[1], y_entries=[2])
         get_is_marker_vector(daf)
@@ -95,10 +95,10 @@ def _run_daf_workload(directory: str) -> None:
             daf, axis=axis, x_entries=[1], y_entries=[2], genes=get_is_pertinent_marker_vector(daf)
         )
         add_differential_expression_default_sizes(points)
-        _ = points.fig
+        _ = points.compile()
         points = differential_expression_graph(daf, axis=axis, x_entries=[1], y_entries=[2])
         fill_pooled_UMIs(points.points_sizes_vector_fields(), daf, pooled_axis=axis, pooled_entries=[1, 2])
-        _ = points.fig
+        _ = points.compile()
 
         for heatmap in (
             genes_heatmap_graph(daf, axis=axis),
@@ -113,7 +113,7 @@ def _run_daf_workload(directory: str) -> None:
             add_genes_heatmap_default_rows_annotations(heatmap, daf)
             add_genes_heatmap_default_columns_annotations(heatmap, daf, axis=axis)
             fill_is_marker(heatmap.rows_annotations_colors_vector_fields(heatmap.add_rows_annotation()), daf)
-            _ = heatmap.fig
+            _ = heatmap.compile()
 
     points = gene_gene_graph(daf, axis="metacell", x_gene="A", y_gene="B")
     fill_block(points.points_colors_vector_fields(), daf, axis="metacell")
@@ -123,19 +123,19 @@ def _run_daf_workload(directory: str) -> None:
     get_skeleton_gene_indices(daf)
     get_type_axes(daf, axis="metacell")
     get_type_group_axes(daf, type_axis="type")
-    _ = points.fig
+    _ = points.compile()
 
     points = gene_gene_graph(daf, axis="metacell", x_gene="A", y_gene="B")
     fill_focused_type(
         points.points_colors_vector_fields(), daf, axis="metacell", type_axis="type", group_axis="system", group="S1"
     )
-    _ = points.fig
+    _ = points.compile()
 
     points = gene_gene_graph(daf, axis="block", x_gene="A", y_gene="B")
     fill_n_metacells(points.points_sizes_vector_fields(), daf, axis="block")
     fill_mean_cells_per_metacell(points.points_entities(), daf, axis="block")
     fill_mean_total_UMIs_per_metacell(points.points_entities(), daf, axis="block")
-    _ = points.fig
+    _ = points.compile()
 
 
 def _run_anndata_workload(directory: str) -> None:
@@ -173,15 +173,15 @@ def _run_anndata_workload(directory: str) -> None:
     ad_fill_total_UMIs(points.points_entities(), adata)
     ad_fill_gene_expression(points.points_entities(), adata, gene="C")
     ad_fill_umap(points.points_entities(), adata, coordinate="x")
-    _ = points.fig
+    _ = points.compile()
 
     points = ad_differential_expression_graph(
         adata, x_entries=["M1", "M2"], y_entries=["M3", "M4"], genes=ad_get_is_pertinent_marker_vector(adata)
     )
-    _ = points.fig
+    _ = points.compile()
     points = ad_differential_expression_graph(adata, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
     ad_fill_pooled_UMIs(points.points_sizes_vector_fields(), adata, pooled_entries=["M1", "M2", "M3", "M4"])
-    _ = points.fig
+    _ = points.compile()
 
     for heatmap in (
         ad_genes_heatmap_graph(adata),
@@ -195,4 +195,4 @@ def _run_anndata_workload(directory: str) -> None:
         ad_fill_is_marker(annotation, adata)
         annotation = heatmap.rows_annotations_colors_vector_fields(heatmap.add_rows_annotation())
         ad_fill_is_excluded(annotation, adata)
-        _ = heatmap.fig
+        _ = heatmap.compile()

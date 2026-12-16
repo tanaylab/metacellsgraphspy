@@ -49,7 +49,7 @@ def test_ad_gene_gene_graph() -> None:
     assert _list(graph.data.points.entities.names) == ["M1", "M2", "M3"]
     assert graph.configuration.y_axis.title == "B percent"
     assert graph.configuration.y_axis.scale.percent
-    assert graph.fig is not None
+    assert graph.compile().figure is not None
 
     graph = mg.ad_gene_gene_graph(_test_adata(), x_gene="A", y_gene="B", percent=False)
     assert graph.configuration.y_axis.title == "B fraction"
@@ -72,7 +72,7 @@ def test_ad_gene_gene_graph_linear() -> None:
     graph = mg.ad_gene_gene_graph(_test_adata(), x_gene="A", y_gene="B", log_base=None)
     assert graph.configuration.x_axis.scale.log_base is None
     assert graph.configuration.y_axis.scale.log_base is None
-    assert graph.fig is not None
+    assert graph.compile().figure is not None
 
 
 def test_ad_gene_gene_graph_scale() -> None:
@@ -83,7 +83,7 @@ def test_ad_gene_gene_graph_scale() -> None:
     assert graph.configuration.same_scale
     assert graph.configuration.x_axis.scale.minimum == 0
     assert graph.configuration.y_axis.scale.maximum == np.float32(mg.MAXIMUM_GENE_FRACTION_FOR_GRAPHS)
-    assert graph.fig is not None
+    assert graph.compile().figure is not None
 
     graph = mg.ad_gene_gene_graph(_test_adata(), x_gene="A", y_gene="B", same_scale=False, maximum_fraction=None)
     assert not graph.configuration.same_scale
@@ -112,7 +112,7 @@ def test_ad_gene_gene_graph_by_type(tmp_path: Path) -> None:
         graph.points_colors_vector_fields(), adata, type_property="cell_type", type_colors_csv=str(type_colors_csv)
     )
     graph.validate()
-    assert graph.fig is not None
+    assert graph.compile().figure is not None
 
 
 def test_ad_gene_gene_defaults(tmp_path: Path) -> None:
@@ -152,7 +152,7 @@ def test_ad_genes_heatmap_graph() -> None:
     assert graph.configuration.rows.title == "gene"
     assert graph.configuration.columns.title == "metacell"
     assert not graph.configuration.columns.show_ticks
-    assert graph.fig is not None
+    assert graph.compile().figure is not None
 
 
 def test_ad_markers_heatmap_graph() -> None:
@@ -225,7 +225,7 @@ def test_ad_differential_expression_graph() -> None:
     assert _list(graph.data.points.entities.names) == ["D", "U", "S", "L"]
     assert graph.configuration.x_axis.title == "X percent"
     assert graph.configuration.y_axis.title == "Down percent"
-    assert graph.fig is not None
+    assert graph.compile().figure is not None
 
     with pytest.raises(ValueError, match="none of the genes has 40 UMIs in the X and Y entries of the metacell"):
         mg.ad_differential_expression_graph(adata, x_entries=["M1", "M2"], y_entries=["M3", "M4"], genes=["F"])
