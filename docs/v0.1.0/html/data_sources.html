@@ -1094,6 +1094,15 @@
 </li>
 
 <li class="toctree-l3">
+<a class="reference internal" href="#metacellsgraphspy.data_sources.get_pertinent_marker_gene_indices">
+<code class="docutils literal notranslate">
+<span class="pre">get_pertinent_marker_gene_indices()
+</span>
+</code>
+</a>
+</li>
+
+<li class="toctree-l3">
 <a class="reference internal" href="#metacellsgraphspy.data_sources.get_pooled_UMIs_vector">
 <code class="docutils literal notranslate">
 <span class="pre">get_pooled_UMIs_vector()
@@ -1602,7 +1611,7 @@ for details.
 </span>
 <span class="pre">Julia:
 </span> 
-<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#150#151&quot;{Int64,
+<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#148#149&quot;{Int64,
 </span> 
 <span class="pre">Nothing,
 </span> 
@@ -3097,7 +3106,7 @@ for details.
 </span>
 <span class="pre">Julia:
 </span> 
-<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#150#151&quot;{Nothing,
+<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#148#149&quot;{Nothing,
 </span> 
 <span class="pre">Int64,
 </span> 
@@ -4591,7 +4600,7 @@ for details.
 </span>
 <span class="pre">Julia:
 </span> 
-<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#158#159&quot;{Nothing,
+<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#156#157&quot;{Nothing,
 </span> 
 <span class="pre">Int64,
 </span> 
@@ -6140,7 +6149,7 @@ for details.
 </span>
 <span class="pre">Julia:
 </span> 
-<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#150#151&quot;{Nothing,
+<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#148#149&quot;{Nothing,
 </span> 
 <span class="pre">Int64,
 </span> 
@@ -7836,7 +7845,7 @@ for details.
 </span>
 <span class="pre">Julia:
 </span> 
-<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#150#151&quot;{Int64,
+<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#148#149&quot;{Int64,
 </span> 
 <span class="pre">Nothing,
 </span> 
@@ -9534,7 +9543,7 @@ for details.
 </span>
 <span class="pre">Julia:
 </span> 
-<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#150#151&quot;{Int64,
+<span class="pre">SomeGraphs.Common.HoverFormat(SomeGraphs.Common.var&quot;#148#149&quot;{Int64,
 </span> 
 <span class="pre">Nothing,
 </span> 
@@ -42348,6 +42357,97 @@ for details.
 </li>
 
 </ul>
+
+</dd>
+
+<dt class="field-even">Return type
+<span class="colon">:
+</span>
+</dt>
+
+<dd class="field-even">
+<p>
+<em>ndarray
+</em>
+</p>
+
+</dd>
+
+</dl>
+
+</dd>
+</dl>
+
+
+<dl class="py function">
+
+<dt class="sig sig-object py" id="metacellsgraphspy.data_sources.get_pertinent_marker_gene_indices">
+
+<span class="sig-prename descclassname">
+<span class="pre">metacellsgraphspy.data_sources.
+</span>
+</span>
+<span class="sig-name descname">
+<span class="pre">get_pertinent_marker_gene_indices
+</span>
+</span>
+<span class="sig-paren">(
+</span>
+<em class="sig-param">
+<span class="n">
+<span class="pre">daf
+</span>
+</span>
+</em>
+<span class="sig-paren">)
+</span>
+<a class="reference internal" href="_modules/metacellsgraphspy/data_sources.html#get_pertinent_marker_gene_indices">
+<span class="viewcode-link">
+<span class="pre">[source]
+</span>
+</span>
+</a>
+<a class="headerlink" href="#metacellsgraphspy.data_sources.get_pertinent_marker_gene_indices" title="Link to this definition">
+</a>
+</dt>
+
+<dd>
+<p>Get the (1-based) indices of the pertinent marker genes of a 
+<code class="docutils literal notranslate">
+<span class="pre">daf
+</span>
+</code> repository (see
+
+<a class="reference internal" href="#metacellsgraphspy.data_sources.get_is_pertinent_marker_vector" title="metacellsgraphspy.data_sources.get_is_pertinent_marker_vector">
+<code class="xref py py-func docutils literal notranslate">
+<span class="pre">get_is_pertinent_marker_vector()
+</span>
+</code>
+</a>), to pass as the 
+<code class="docutils literal notranslate">
+<span class="pre">genes
+</span>
+</code> of another data source. See the Julia
+
+<a class="reference external" href="https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_pertinent_marker_gene_indices">documentation
+</a>
+for details.
+</p>
+
+<dl class="field-list simple">
+
+<dt class="field-odd">Parameters
+<span class="colon">:
+</span>
+</dt>
+
+<dd class="field-odd">
+<p>
+<strong>daf
+</strong> (
+<em>DafReader
+</em>)
+</p>
 
 </dd>
 

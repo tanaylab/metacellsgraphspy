@@ -474,6 +474,7 @@ def test_differential_expression_report() -> None:
     daf.set_vector("gene", "is_marker", np.array([True, True, True]))
     daf.set_vector("gene", "is_lateral", np.array([False, True, False]))
     assert list(mg.get_is_pertinent_marker_vector(daf)) == [True, False, True]
+    assert list(mg.get_pertinent_marker_gene_indices(daf)) == [1, 3]
 
     report = mg.get_differential_expression_report(daf, x_entries=["M1", "M2"], y_entries=["M3"])
     assert isinstance(report, pd.DataFrame)

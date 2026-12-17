@@ -161,6 +161,7 @@ __all__ = [
     "get_most_correlated_gene_indices",
     "get_n_cells_vector",
     "get_n_metacells_vector",
+    "get_pertinent_marker_gene_indices",
     "get_pooled_UMIs_vector",
     "get_pooled_fraction_vector",
     "get_size_vector",
@@ -1329,6 +1330,16 @@ def get_skeleton_gene_indices(daf: DafReader) -> np.ndarray:
     for details.
     """
     return _from_julia_array(jl.MetacellsGraphs.get_skeleton_gene_indices(daf))
+
+
+def get_pertinent_marker_gene_indices(daf: DafReader) -> np.ndarray:
+    """
+    Get the (1-based) indices of the pertinent marker genes of a ``daf`` repository (see
+    :py:func:`get_is_pertinent_marker_vector`), to pass as the ``genes`` of another data source. See the Julia
+    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_pertinent_marker_gene_indices>`__
+    for details.
+    """
+    return _from_julia_array(jl.MetacellsGraphs.get_pertinent_marker_gene_indices(daf))
 
 
 def get_most_correlated_gene_indices(
