@@ -199,7 +199,7 @@ blackify:  ## reformat with black
 juliaformatify:  ## reformat Julia code with JuliaFormatter
 	$(JULIA_FORMAT) 'using JuliaFormatter; format("$(NAME)/julia")'
 
-smells: mypy pylint  ## check for code smells
+smells: mypy pylint floss  ## check for code smells
 
 pylint: .make.pylint  ## check code with pylint
 
@@ -211,6 +211,16 @@ mypy: .make.mypy  ## check code with mypy
 
 .make.mypy: $(PY_SOURCE_FILES)
 	mypy $(NAME) tests
+	touch $@
+
+# Floss checks the Julia rules (from JuliaPackageTools) on the Julia package, loaded as Python loads it.
+JULIA_PACKAGE_TOOLS ?= ../JuliaPackageTools
+
+floss: .make.floss  ## check the Julia package with floss
+
+.make.floss: $(JL_SOURCE_FILES) $(JULIA_PACKAGE_TOOLS)/floss.jl $(JULIA_PACKAGE_TOOLS)/package_methods.jl
+	python -c 'import $(NAME); from juliacall import Main; Main.cd("$(NAME)/julia/MetacellsGraphsPy"); \
+	    Main.include("$(abspath $(JULIA_PACKAGE_TOOLS))/floss.jl")'
 	touch $@
 
 pytest: .make.pytest  ## run tests on the active Python with pytest

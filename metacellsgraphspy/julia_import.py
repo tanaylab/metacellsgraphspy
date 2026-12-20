@@ -33,8 +33,8 @@ from somegraphspy.julia_import import _typed_array
 __all__ = ["jl", "jl_version"]
 
 # The Julia package ``MetacellsGraphsPy``, in ``julia/MetacellsGraphsPy`` beside this file, caches the code our calls
-# compile. Its ``Project.toml`` lists the Julia packages we use. Like ``metacellspy``, this package needs no Julia code of
-# its own.
+# compile. Its ``Project.toml`` lists the Julia packages we use. Like ``metacellspy``, this package needs no Julia code
+# of its own.
 _GLUE_PROJECT_PATH = os.path.join(os.path.dirname(__file__), "julia", "MetacellsGraphsPy", "Project.toml")
 
 # While ``MetacellsGraphsPy`` itself is precompiled, Julia may not import anything into ``Main``, so
@@ -49,13 +49,15 @@ if _METACELLSGRAPHSPY_GLUE is None:
     with open(_GLUE_PROJECT_PATH, "rb") as glue_project_file:
         _GLUE_PACKAGES = tomllib.load(glue_project_file)["deps"]
     # Everything is imported rather than ``using``, so no package's exports leak into Julia's ``Main``. This keeps
-    # ``Main`` clear for other Python packages that wrap Julia packages and are used in the same session.
-    for package in ["MetacellsGraphsPy"] + sorted(_GLUE_PACKAGES):
+    # ``Main`` clear for other Python packages that wrap Julia packages and are used in the same session. The packages
+    # ``MetacellsGraphsPy`` uses are imported through it, since the Julia environment need not list them itself.
+    jl.seval("import MetacellsGraphsPy")
+    for package in sorted(_GLUE_PACKAGES):
         if package != "PrecompileTools":
-            jl.seval("import " + package)
+            jl.seval("import MetacellsGraphsPy." + package)
 
-# The Julia data frame of each ``pandas`` frame passed to Julia, by the ``id`` of the frame. An entry is removed when its
-# frame is collected.
+# The Julia data frame of each ``pandas`` frame passed to Julia, by the ``id`` of the frame. An entry is removed when
+# its frame is collected.
 _JULIA_FRAME_OF_ID: MutableMapping[int, Any] = {}
 
 
