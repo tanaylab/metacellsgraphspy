@@ -8,8 +8,9 @@ linear fraction. It is used as it is stored. The data they write into the ``some
 ``Daf`` counterparts write.
 
 Each data source reads a fixed column of the Python metacells layout: ``x`` and ``y`` (the UMAP), ``total_umis`` and
-``grouped`` (the number of cells) of the ``obs``, and ``lateral_gene``, ``excluded_gene`` and ``marker_gene`` of the ``var``. The type is the exception,
-since its column is named differently in many data sets, so it is given as the ``type_property``.
+``grouped`` (the number of cells) of the ``obs``, and ``lateral_gene``, ``excluded_gene`` and ``marker_gene`` of the
+``var``. The type is the exception, since its column is named differently in many data sets, so it is given as the
+``type_property``.
 
 The ``entries`` are the names, the (1-based) indices, or a Boolean mask of the used metacells (or, for a property of
 the genes, of the used genes), as in the ``Daf`` data sources. As there, a fill which isn't given its ``entries`` fills
@@ -172,7 +173,7 @@ def ad_get_gene_expression_vector(
     """
 
     def compute() -> np.ndarray:
-        column = adata.X[:, adata.var_names.get_loc(gene)]
+        column = _adata_x(adata)[:, adata.var_names.get_loc(gene)]
         if sp.issparse(column):
             column = column.toarray()
         return np.asarray(column).ravel()[_entry_indices(adata.obs_names, entries)]
@@ -250,7 +251,7 @@ def ad_get_genes_expression_matrix(
     """
 
     def compute() -> np.ndarray:
-        matrix = adata.X[_entry_indices(adata.obs_names, entries), :][:, _entry_indices(adata.var_names, genes)]
+        matrix = _adata_x(adata)[_entry_indices(adata.obs_names, entries), :][:, _entry_indices(adata.var_names, genes)]
         if sp.issparse(matrix):
             matrix = matrix.toarray()
         return np.asarray(matrix, dtype="float32").T
@@ -414,8 +415,8 @@ def ad_get_differential_expression_report(
 
 def ad_get_marker_rank_vector(adata: AnnData, *, entries: Entries | None | DefaultValue = DEFAULT) -> np.ndarray:
     """
-    Get the rank of each of the gene ``entries`` of the ``adata`` as a marker (the ``marker_rank`` of the ``var``), where
-    1 is the strongest marker. A gene which is not a marker has the maximal ``uint32`` rank.
+    Get the rank of each of the gene ``entries`` of the ``adata`` as a marker (the ``marker_rank`` of the ``var``),
+    where 1 is the strongest marker. A gene which is not a marker has the maximal ``uint32`` rank.
 
     Most metacells ``AnnData`` don't have this column. If it is missing, this computes it the way ``Metacells`` does:
     the markers (the ``marker_gene`` of the ``var``) are ranked by the absolute fold of their expression from its median
@@ -818,8 +819,8 @@ def ad_fill_is_lateral(
     show_legend: bool | DefaultValue = DEFAULT,
 ) -> None:
     """
-    Fill the ``sinks`` with whether each of the gene ``entries`` of the ``adata`` is lateral, and name the entities after
-    the ``entries``. The default ``title`` is ``is_lateral``. This is the ``AnnData`` counterpart of
+    Fill the ``sinks`` with whether each of the gene ``entries`` of the ``adata`` is lateral, and name the entities
+    after the ``entries``. The default ``title`` is ``is_lateral``. This is the ``AnnData`` counterpart of
     :py:func:`~metacellsgraphspy.data_sources.fill_is_lateral`.
     """
     if isinstance(title, DefaultValue):
@@ -910,7 +911,14 @@ def ad_get_is_pertinent_marker_vector(
 def _group_UMIs_per_gene(  # pylint: disable=invalid-name
     adata: AnnData, total_umis: np.ndarray, indices: np.ndarray
 ) -> np.ndarray:
-    return np.asarray(adata.X[indices, :].T @ total_umis[indices], dtype="float64").ravel()
+    return np.asarray(_adata_x(adata)[indices, :].T @ total_umis[indices], dtype="float64").ravel()
+
+
+# The ``X`` of the ``adata``.
+def _adata_x(adata: AnnData) -> Any:
+    if adata.X is None:
+        raise ValueError("the AnnData has no X")
+    return adata.X
 
 
 # Fill the sinks with a Boolean ``column`` of the ``var``, named after the gene ``entries``.

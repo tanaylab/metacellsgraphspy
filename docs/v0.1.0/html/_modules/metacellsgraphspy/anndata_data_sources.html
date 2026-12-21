@@ -81,8 +81,9 @@
 <span class="sd">``Daf`` counterparts write.</span>
 
 <span class="sd">Each data source reads a fixed column of the Python metacells layout: ``x`` and ``y`` (the UMAP), ``total_umis`` and</span>
-<span class="sd">``grouped`` (the number of cells) of the ``obs``, and ``lateral_gene``, ``excluded_gene`` and ``marker_gene`` of the ``var``. The type is the exception,</span>
-<span class="sd">since its column is named differently in many data sets, so it is given as the ``type_property``.</span>
+<span class="sd">``grouped`` (the number of cells) of the ``obs``, and ``lateral_gene``, ``excluded_gene`` and ``marker_gene`` of the</span>
+<span class="sd">``var``. The type is the exception, since its column is named differently in many data sets, so it is given as the</span>
+<span class="sd">``type_property``.</span>
 
 <span class="sd">The ``entries`` are the names, the (1-based) indices, or a Boolean mask of the used metacells (or, for a property of</span>
 <span class="sd">the genes, of the used genes), as in the ``Daf`` data sources. As there, a fill which isn't given its ``entries`` fills</span>
@@ -250,7 +251,7 @@
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-        <span class="n">column</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">X</span><span class="p">[:,</span> <span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="n">gene</span><span class="p">)]</span>
+        <span class="n">column</span> <span class="o">=</span> <span class="n">_adata_x</span><span class="p">(</span><span class="n">adata</span><span class="p">)[:,</span> <span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="n">gene</span><span class="p">)]</span>
         <span class="k">if</span> <span class="n">sp</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">column</span><span class="p">):</span>
             <span class="n">column</span> <span class="o">=</span> <span class="n">column</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">column</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">)]</span>
@@ -334,7 +335,7 @@
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-        <span class="n">matrix</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">X</span><span class="p">[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">),</span> <span class="p">:][:,</span> <span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">genes</span><span class="p">)]</span>
+        <span class="n">matrix</span> <span class="o">=</span> <span class="n">_adata_x</span><span class="p">(</span><span class="n">adata</span><span class="p">)[</span><span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">),</span> <span class="p">:][:,</span> <span class="n">_entry_indices</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">genes</span><span class="p">)]</span>
         <span class="k">if</span> <span class="n">sp</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">matrix</span><span class="p">):</span>
             <span class="n">matrix</span> <span class="o">=</span> <span class="n">matrix</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
@@ -510,8 +511,8 @@
 <a class="viewcode-back" href="../../anndata_data_sources.html#metacellsgraphspy.anndata_data_sources.ad_get_marker_rank_vector">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">ad_get_marker_rank_vector</span><span class="p">(</span><span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">entries</span><span class="p">:</span> <span class="n">Entries</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Get the rank of each of the gene ``entries`` of the ``adata`` as a marker (the ``marker_rank`` of the ``var``), where</span>
-<span class="sd">    1 is the strongest marker. A gene which is not a marker has the maximal ``uint32`` rank.</span>
+<span class="sd">    Get the rank of each of the gene ``entries`` of the ``adata`` as a marker (the ``marker_rank`` of the ``var``),</span>
+<span class="sd">    where 1 is the strongest marker. A gene which is not a marker has the maximal ``uint32`` rank.</span>
 
 <span class="sd">    Most metacells ``AnnData`` don't have this column. If it is missing, this computes it the way ``Metacells`` does:</span>
 <span class="sd">    the markers (the ``marker_gene`` of the ``var``) are ranked by the absolute fold of their expression from its median</span>
@@ -962,8 +963,8 @@
     <span class="n">show_legend</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">DefaultValue</span> <span class="o">=</span> <span class="n">DEFAULT</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Fill the ``sinks`` with whether each of the gene ``entries`` of the ``adata`` is lateral, and name the entities after</span>
-<span class="sd">    the ``entries``. The default ``title`` is ``is_lateral``. This is the ``AnnData`` counterpart of</span>
+<span class="sd">    Fill the ``sinks`` with whether each of the gene ``entries`` of the ``adata`` is lateral, and name the entities</span>
+<span class="sd">    after the ``entries``. The default ``title`` is ``is_lateral``. This is the ``AnnData`` counterpart of</span>
 <span class="sd">    :py:func:`~metacellsgraphspy.data_sources.fill_is_lateral`.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">DefaultValue</span><span class="p">):</span>
@@ -1073,7 +1074,14 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_group_UMIs_per_gene</span><span class="p">(</span>  <span class="c1"># pylint: disable=invalid-name</span>
     <span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">,</span> <span class="n">total_umis</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">indices</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">X</span><span class="p">[</span><span class="n">indices</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">total_umis</span><span class="p">[</span><span class="n">indices</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float64"</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">_adata_x</span><span class="p">(</span><span class="n">adata</span><span class="p">)[</span><span class="n">indices</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">total_umis</span><span class="p">[</span><span class="n">indices</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float64"</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+
+
+<span class="c1"># The ``X`` of the ``adata``.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_adata_x</span><span class="p">(</span><span class="n">adata</span><span class="p">:</span> <span class="n">AnnData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">adata</span><span class="o">.</span><span class="n">X</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the AnnData has no X"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">adata</span><span class="o">.</span><span class="n">X</span>
 
 
 <span class="c1"># Fill the sinks with a Boolean ``column`` of the ``var``, named after the gene ``entries``.</span>
