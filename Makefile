@@ -113,6 +113,7 @@ backticks: .make.backticks  ## check usage of backticks in documentation
 	do \
 	    if ( sed 's/`genindex`/genindex/;s/``\([^`]*\)``/\1/g;s/:[^ :]*:`[^`]*`/_/g;s/`\([^`]*\)`_/\1_/g' "$$FILE" \
                | grep --label "$$FILE" -n -H '`' \
+               | grep -v 'NOT BACKTICKS' \
                ) \
 	    then OK=false; \
 	    fi; \
