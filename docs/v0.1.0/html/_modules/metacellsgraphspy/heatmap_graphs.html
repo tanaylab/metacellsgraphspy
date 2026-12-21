@@ -73,7 +73,7 @@
   <h1>Source code for metacellsgraphspy.heatmap_graphs</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
 <span class="sd">Heatmap graphs of a metacells repository. See the Julia</span>
-<span class="sd">`documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/heatmap_graphs.html&gt;`__ for details.</span>
+<span class="sd">:jl:`documentation &lt;heatmap_graphs.html&gt;` for details.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">dafpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">DafReader</span>
@@ -118,7 +118,7 @@
 <span class="sd">    entries. Unless the ``significant_fold`` is ``None``, the folds are pruned (see</span>
 <span class="sd">    :py:func:`~metacellsgraphspy.data_sources.get_genes_fold_matrix`), and the genes with no significant fold are</span>
 <span class="sd">    hidden. The ``figure_title`` (if any) is the title of the whole graph. See the Julia</span>
-<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.genes_heatmap_graph&gt;`__</span>
+<span class="sd">    :jl:`documentation &lt;heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.genes_heatmap_graph&gt;`</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">HeatmapGraph</span><span class="o">.</span><span class="n">wrap_jl_object</span><span class="p">(</span>
@@ -153,7 +153,7 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Lay out a heatmap of ``n_genes`` genes (the rows) by ``n_entries`` entries (the columns), as</span>
 <span class="sd">    :py:func:`genes_heatmap_graph` shows it. See the Julia</span>
-<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.put_genes_heatmap_configuration!&gt;`__</span>
+<span class="sd">    :jl:`documentation &lt;heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.put_genes_heatmap_configuration!&gt;`</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">put_genes_heatmap_configuration_b</span><span class="p">(</span>
@@ -171,7 +171,7 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Add the default annotations of the rows (the genes) of a :py:func:`genes_heatmap_graph` of the ``daf``, leaving out</span>
 <span class="sd">    those whose data the ``daf`` doesn't have. See the Julia</span>
-<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.add_genes_heatmap_default_rows_annotations!&gt;`__</span>
+<span class="sd">    :jl:`documentation &lt;heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.add_genes_heatmap_default_rows_annotations!&gt;`</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">add_genes_heatmap_default_rows_annotations_b</span><span class="p">(</span><span class="n">_to_julia</span><span class="p">(</span><span class="n">graph</span><span class="p">),</span> <span class="n">daf</span><span class="p">)</span></div>
@@ -186,9 +186,9 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Add the default annotations of the columns (the entries of the ``axis``, by default the metacells) of a</span>
 <span class="sd">    :py:func:`genes_heatmap_graph` of the ``daf``, leaving out those whose data the ``daf`` doesn't have. See the Julia</span>
-<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.add_genes_heatmap_default_columns_annotations!&gt;`__</span>
+<span class="sd">    :jl:`documentation &lt;heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.add_genes_heatmap_default_columns_annotations!&gt;`</span>
 <span class="sd">    for details.</span>
-<span class="sd">    """</span>
+<span class="sd">    """</span>  <span class="c1"># noqa: E501</span>
     <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">add_genes_heatmap_default_columns_annotations_b</span><span class="p">(</span><span class="n">_to_julia</span><span class="p">(</span><span class="n">graph</span><span class="p">),</span> <span class="n">daf</span><span class="p">,</span> <span class="o">**</span><span class="n">_given</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">))</span></div>
 
 </pre></div>

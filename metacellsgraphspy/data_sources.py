@@ -1,6 +1,6 @@
 """
 Data sources for the graphs of a metacells repository. See the Julia
-`documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html>`__ for details.
+:jl:`documentation <data_sources.html>` for details.
 
 A data source fetches data from a ``Daf`` repository (or a ``pandas`` frame) and writes it into the data source views
 of a ``somegraphspy`` graph. The ``get_`` functions fetch and return the data, the ``put_`` functions write data you
@@ -14,8 +14,8 @@ being told which they are.
 Indices are 1-based, as in Julia: the ``entries`` and ``genes`` given by index, the ``indices`` of the low level
 queries, and the gene indices returned by the gene selection functions.
 
-The ``entries`` and ``genes`` can also be given by a Boolean mask over the axis. In particular, any Boolean get can serve
-as the mask (e.g., ``entries=get_is_marker_vector(daf)``).
+The ``entries`` and ``genes`` can also be given by a Boolean mask over the axis. In particular, any Boolean get can
+serve as the mask (e.g., ``entries=get_is_marker_vector(daf)``).
 """
 
 # A function per Julia data source, so the module is as long as the Julia one, and its wrappers look alike.
@@ -197,94 +197,94 @@ Entries = StringsVector | IntegersVector | BoolsVector
 Via = Sequence[str]
 
 #: The regularization added to a gene fraction before taking its log. See the Julia
-#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.GENE_FRACTION_REGULARIZATION_FOR_GRAPHS>`__
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.GENE_FRACTION_REGULARIZATION_FOR_GRAPHS>`
 #: for details.
 GENE_FRACTION_REGULARIZATION_FOR_GRAPHS: float = float(jl.MetacellsGraphs.GENE_FRACTION_REGULARIZATION_FOR_GRAPHS)
 
 #: The top of both axes of a gene-gene graph, as a gene fraction. See the Julia
-#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS>`__
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS>`
 #: for details.
 MAXIMUM_GENE_FRACTION_FOR_GRAPHS: float = float(jl.MetacellsGraphs.MAXIMUM_GENE_FRACTION_FOR_GRAPHS)
 
 #: The extreme of the color scale of the log-base-2 fold factors between gene expression and median gene expression.
 #: See the Julia
-#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MAX_FOLD_FOR_GRAPHS>`__
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.MAX_FOLD_FOR_GRAPHS>`
 #: for details.
 MAX_FOLD_FOR_GRAPHS: float = float(jl.MetacellsGraphs.MAX_FOLD_FOR_GRAPHS)
 
 #: A gene's log-base-2 fold factor is significant if its absolute value is at least this. A gene with no significant
 #: fold is hidden from a genes heatmap. See the Julia
-#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.SIGNIFICANT_FOLD_FOR_GRAPHS>`__
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.SIGNIFICANT_FOLD_FOR_GRAPHS>`
 #: for details.
 SIGNIFICANT_FOLD_FOR_GRAPHS: float = float(jl.MetacellsGraphs.SIGNIFICANT_FOLD_FOR_GRAPHS)
 
 #: The log-base-2 fold factors of a gene with a significant fold whose absolute value is below this are shown as 0. See
 #: the Julia
-#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MINIMAL_FOLD_FOR_GRAPHS>`__
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.MINIMAL_FOLD_FOR_GRAPHS>`
 #: for details.
 MINIMAL_FOLD_FOR_GRAPHS: float = float(jl.MetacellsGraphs.MINIMAL_FOLD_FOR_GRAPHS)
 
 #: The number of the strongest marker genes a graph shows when it isn't told which genes to show. See the Julia
-#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.TOP_MARKERS_COUNT_FOR_GRAPHS>`__
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.TOP_MARKERS_COUNT_FOR_GRAPHS>`
 #: for details.
 TOP_MARKERS_COUNT_FOR_GRAPHS: int = int(jl.MetacellsGraphs.TOP_MARKERS_COUNT_FOR_GRAPHS)
 
 #: The number of the genes most correlated with a gene which are offered to pick from. See the Julia
-#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS>`__
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS>`
 #: for details.
 MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS: int = int(jl.MetacellsGraphs.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS)
 
 #: The default size (in pixels) of the points of a graph with a point per gene, when it isn't sized by data. See the
 #: Julia
-#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.GENE_POINT_SIZE_FOR_GRAPHS>`__
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.GENE_POINT_SIZE_FOR_GRAPHS>`
 #: for details.
 GENE_POINT_SIZE_FOR_GRAPHS: int = int(jl.MetacellsGraphs.GENE_POINT_SIZE_FOR_GRAPHS)
 
 #: The default size (in pixels) of the points of a graph with a point per metacell, when it isn't sized by data. See
 #: the Julia
-#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.METACELL_POINT_SIZE_FOR_GRAPHS>`__
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.METACELL_POINT_SIZE_FOR_GRAPHS>`
 #: for details.
 METACELL_POINT_SIZE_FOR_GRAPHS: int = int(jl.MetacellsGraphs.METACELL_POINT_SIZE_FOR_GRAPHS)
 
 #: The default size (in pixels) of the points of a graph with a point per block, when it isn't sized by data. See the
 #: Julia
-#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.BLOCK_POINT_SIZE_FOR_GRAPHS>`__
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.BLOCK_POINT_SIZE_FOR_GRAPHS>`
 #: for details.
 BLOCK_POINT_SIZE_FOR_GRAPHS: int = int(jl.MetacellsGraphs.BLOCK_POINT_SIZE_FOR_GRAPHS)
 
 #: The ``hover_format`` of a size (a count): a whole number. See the Julia
-#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.SIZE_HOVER_FORMAT_FOR_GRAPHS>`__
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.SIZE_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
 SIZE_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(jl.MetacellsGraphs.SIZE_HOVER_FORMAT_FOR_GRAPHS)
 
 #: The ``hover_format`` of a mean of sizes (e.g., the mean cells per metacell): one digit after the decimal point. See
 #: the Julia
-#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS>`__
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
 MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(jl.MetacellsGraphs.MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS)
 
 #: The ``hover_format`` of an expression level shown as a fraction: 3 significant digits. See the Julia
-#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS>`__
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
 EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(
     jl.MetacellsGraphs.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
 )
 
 #: The ``hover_format`` of an expression level shown as a percent: 3 significant digits. See the Julia
-#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS>`__
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
 EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(
     jl.MetacellsGraphs.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS
 )
 
 #: The ``hover_format`` of a fold factor, shown as the ratio it stands for: 3 significant digits. See the Julia
-#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.FOLD_HOVER_FORMAT_FOR_GRAPHS>`__
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.FOLD_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
 FOLD_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(jl.MetacellsGraphs.FOLD_HOVER_FORMAT_FOR_GRAPHS)
 
 #: The ``hover_format`` of a correlation: three digits after the decimal point, since small correlations are common.
 #: See the Julia
-#: `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.CORRELATION_HOVER_FORMAT_FOR_GRAPHS>`__
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.CORRELATION_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
 CORRELATION_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(jl.MetacellsGraphs.CORRELATION_HOVER_FORMAT_FOR_GRAPHS)
 
@@ -295,7 +295,7 @@ def function_default(function: Callable[..., Any], parameter: str) -> Any:
     ``function_default(fill_n_cells, "log_base")``), as the Julia function declares it. A default which is a Julia
     enum is given as its ``somegraphspy`` enum (e.g. :py:class:`~somegraphspy.LogBase`). A default which depends on
     other parameters (e.g. a title made of the gene's name) is an error. See the Julia
-    `documentation <https://tanaylab.github.io/TanayLabUtilities.jl/v0.1.0/documentation.html#TanayLabUtilities.Documentation.function_default>`__
+    :tlu:`documentation <documentation.html#TanayLabUtilities.Documentation.function_default>`
     for details.
     """
     julia_name = function.__name__
@@ -319,7 +319,7 @@ def fill_axis_names_data(
 ) -> None:
     """
     Name the entities of the ``sinks`` after each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_axis_names_data!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_axis_names_data!>`
     for details.
     """
     jl.MetacellsGraphs.fill_axis_names_data_b(
@@ -332,7 +332,7 @@ def get_axis_entries_vector(
 ) -> np.ndarray:
     """
     Get the name for each of the ``entries`` of the ``daf`` ``axis`` (by default, all of them). See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_axis_entries_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_axis_entries_vector>`
     for details.
     """
     return _from_julia_array(
@@ -358,7 +358,7 @@ def fill_axis_vector_data(
     """
     Fill the ``sinks`` with the result of the query ``@ axis query_suffix`` for each of the ``entries`` of the ``daf``
     ``axis``, and name the entities after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_axis_vector_data!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_axis_vector_data!>`
     for details.
     """
     jl.MetacellsGraphs.fill_axis_vector_data_b(
@@ -388,7 +388,7 @@ def get_axis_vector(
     """
     Get the result of the query ``@ axis via query_suffix`` for each of the ``entries`` of the ``daf`` ``axis``. See the
     Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_axis_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_axis_vector>`
     for details.
     """
     return _from_julia_array(
@@ -414,7 +414,7 @@ def fill_column_vector_data(
 ) -> None:
     """
     Fill the ``sinks`` with the ``column`` of a ``frame``, one value per row. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_column_vector_data!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_column_vector_data!>`
     for details.
     """
     jl.MetacellsGraphs.fill_column_vector_data_b(
@@ -425,7 +425,7 @@ def fill_column_vector_data(
 def fill_column_names_data(sinks: VectorDataSinks, frame: pd.DataFrame, *, column: str) -> None:
     """
     Name the entities of the ``sinks`` after the ``column`` of a ``frame``, one name per row. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_column_names_data!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_column_names_data!>`
     for details.
     """
     jl.MetacellsGraphs.fill_column_names_data_b(_to_julia(sinks), _to_julia_frame(frame), column=column)
@@ -442,7 +442,7 @@ def fill_column_boolean_annotation(
     """
     Fill the ``sinks`` with the Boolean ``column`` of a ``frame``, shown as ``true`` in black and ``false`` in light
     grey. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_column_boolean_annotation!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_column_boolean_annotation!>`
     for details.
     """
     jl.MetacellsGraphs.fill_column_boolean_annotation_b(
@@ -453,7 +453,7 @@ def fill_column_boolean_annotation(
 def get_column_vector(frame: pd.DataFrame, *, column: str) -> np.ndarray:
     """
     Get the ``column`` of a ``frame``, one value per row. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_column_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_column_vector>`
     for details.
     """
     return _from_julia_array(jl.MetacellsGraphs.get_column_vector(_to_julia_frame(frame), column=column))
@@ -468,7 +468,7 @@ def fill_module_regulators_hovers(
     """
     Add a hover per row of a gene report ``frame`` to the ``sinks``, saying which regulators the gene is in a module
     with in the base blocks of one side. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_module_regulators_hovers!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_module_regulators_hovers!>`
     for details.
     """
     jl.MetacellsGraphs.fill_module_regulators_hovers_b(
@@ -482,7 +482,7 @@ def get_module_regulators_hovers(
     """
     Get a hover per row of a gene report ``frame``, saying how often the gene is in no module at all in the base blocks
     of one side, and which regulators it is most often in a module with there. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_module_regulators_hovers>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_module_regulators_hovers>`
     for details.
     """
     return _from_julia_array(
@@ -507,7 +507,7 @@ def fill_axes_names_data(
     """
     Name the rows of the ``sinks`` after the ``row_entries`` of the ``daf`` ``rows_axis``, and their columns after the
     ``column_entries`` of its ``columns_axis``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_axes_names_data!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_axes_names_data!>`
     for details.
     """
     jl.MetacellsGraphs.fill_axes_names_data_b(
@@ -534,7 +534,7 @@ def fill_axes_matrix_data(
     """
     Fill the ``sinks`` with the result of the query ``@ rows_axis @ columns_axis query_suffix``, and name the rows and
     the columns. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_axes_matrix_data!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_axes_matrix_data!>`
     for details.
     """
     jl.MetacellsGraphs.fill_axes_matrix_data_b(
@@ -564,7 +564,7 @@ def get_axes_matrix(
     """
     Get the result of the query ``@ rows_axis @ columns_axis query_suffix`` for each of the ``row_entries`` and
     ``column_entries`` of the two ``daf`` axes. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_axes_matrix>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_axes_matrix>`
     for details.
     """
     return _from_julia_array(
@@ -594,7 +594,7 @@ def put_expression_level_configuration(
     Show an expression level (of a gene, or of a gene module) on a log scale of the ``log_base`` (10 by default),
     regularized by ``gene_fraction_regularization``, named by the ``title``. A ``log_base`` of ``None`` gives a linear
     scale. If ``percent`` (by default), the fractions are shown as percents. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_expression_level_configuration!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_expression_level_configuration!>`
     for details.
     """
     jl.MetacellsGraphs.put_expression_level_configuration_b(
@@ -627,7 +627,7 @@ def fill_gene_expression(
     Fill the ``sinks`` with the ``gene`` expression level (linear fraction) per each of the ``entries`` of some ``daf``
     ``axis``, shown by :py:func:`put_expression_level_configuration`, and name the entities after the ``entries``. The
     default ``title`` and ``hover_format`` follow ``percent``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_gene_expression!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_gene_expression!>`
     for details.
     """
     jl.MetacellsGraphs.fill_gene_expression_b(
@@ -653,7 +653,7 @@ def get_gene_expression_vector(
     """
     Get the vector of the ``gene`` expression level (linear fraction) per each of the ``entries`` of some ``daf``
     ``axis``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_gene_expression_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_gene_expression_vector>`
     for details.
     """
     return _from_julia_array(
@@ -681,7 +681,7 @@ def fill_genes_expression_matrix(
     Fill the ``sinks`` with the ``genes`` expression level (linear fraction) per each of the ``entries`` of some ``daf``
     ``axis``, shown by :py:func:`put_expression_level_configuration`, and name the rows and the columns. The default
     ``title`` and ``hover_format`` follow ``percent``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_genes_expression_matrix!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_genes_expression_matrix!>`
     for details.
     """
     jl.MetacellsGraphs.fill_genes_expression_matrix_b(
@@ -711,7 +711,7 @@ def get_genes_expression_matrix(
     """
     Get the matrix of the ``genes`` expression level (linear fraction) per each of the ``entries`` of some ``daf``
     ``axis``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_genes_expression_matrix>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_genes_expression_matrix>`
     for details.
     """
     return _from_julia_array(
@@ -743,7 +743,7 @@ def fill_genes_fold_matrix(
     ``axis``, pruned by the ``significant_fold`` and the ``minimal_fold`` (see :py:func:`get_genes_fold_matrix`), shown
     in the range -``max_fold`` (blue) to 0 (white) to +``max_fold`` (red), and name the rows and the columns. See the
     Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_genes_fold_matrix!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_genes_fold_matrix!>`
     for details.
     """
     jl.MetacellsGraphs.fill_genes_fold_matrix_b(
@@ -773,7 +773,7 @@ def put_fold_configuration(
     """
     Show a fold (the log base 2 of a ratio) in the range -``max_fold`` (blue) to 0 (white) to +``max_fold`` (red),
     named by the ``title``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_fold_configuration!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_fold_configuration!>`
     for details.
     """
     jl.MetacellsGraphs.put_fold_configuration_b(
@@ -795,7 +795,7 @@ def get_genes_fold_matrix(
     ``axis``. Unless the ``significant_fold`` is ``None``, the folds are pruned gene by gene: a gene with no fold
     reaching the ``significant_fold`` is all 0, and in any other gene the folds below the ``minimal_fold`` are 0. A
     ``minimal_fold`` above the ``significant_fold`` is an error. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_genes_fold_matrix>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_genes_fold_matrix>`
     for details.
     """
     return _from_julia_array(
@@ -830,7 +830,7 @@ def get_differential_expression_report(
     ``axis`` (by default, the metacells): the ``x_entries`` and the ``y_entries``. The report has a row per gene, and
     the columns ``gene``, ``x_UMIs``, ``y_UMIs``, ``x_fraction``, ``y_fraction``, ``fold``, ``q_value`` and
     ``is_lateral``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_differential_expression_report>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_differential_expression_report>`
     for details.
     """
     return _from_julia_frame(
@@ -864,7 +864,7 @@ def get_differential_expression_report_of_UMIs(  # pylint: disable=invalid-name
     Compare the expression of the ``genes`` (by default, all of them) between two groups, given the UMIs of each of the
     ``gene_names`` in each group, and the total UMIs of each group. The report is the same as that of
     :py:func:`get_differential_expression_report`. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_differential_expression_report_of_UMIs>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_differential_expression_report_of_UMIs>`
     for details.
     """
     return _from_julia_frame(
@@ -901,7 +901,7 @@ def fill_gene_correlation(
     """
     Fill the ``sinks`` with the correlation of the ``gene`` per each of the ``entries`` of some ``daf`` ``axis``, shown
     by :py:func:`put_correlation_configuration`, and name the entities after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_gene_correlation!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_gene_correlation!>`
     for details.
     """
     jl.MetacellsGraphs.fill_gene_correlation_b(
@@ -924,7 +924,7 @@ def get_gene_correlation_vector(
     """
     Get the correlation of the ``gene`` between the cells of the neighborhood of each of the ``entries`` of some
     ``daf`` ``axis`` and their punctuated metacells. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_gene_correlation_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_gene_correlation_vector>`
     for details.
     """
     return _from_julia_array(
@@ -940,7 +940,7 @@ def get_gene_is_correlated_vector(
     """
     Get whether the :py:func:`get_gene_correlation_vector` of the ``gene`` is not zero for each of the ``entries`` of
     some ``daf`` ``axis``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_gene_is_correlated_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_gene_is_correlated_vector>`
     for details.
     """
     return _from_julia_array(
@@ -966,7 +966,7 @@ def fill_gene_correlation_change(
     """
     Fill the ``sinks`` with how much the correlation of the ``gene`` changed between the ``base_daf`` and the ``daf``,
     per each of the ``entries``, and name the entities after them. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_gene_correlation_change!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_gene_correlation_change!>`
     for details.
     """
     jl.MetacellsGraphs.fill_gene_correlation_change_b(
@@ -995,7 +995,7 @@ def put_correlation_configuration(
     """
     Show a correlation (or a difference of correlations) on a linear scale, named by the ``title``. As colors, zero is
     white, and the colors follow the range of the ``values``, which always includes zero. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_correlation_configuration!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_correlation_configuration!>`
     for details.
     """
     jl.MetacellsGraphs.put_correlation_configuration_b(
@@ -1014,7 +1014,7 @@ def get_correlation_vector(
 ) -> np.ndarray:
     """
     Get the correlation ``property`` of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_correlation_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_correlation_vector>`
     for details.
     """
     return _from_julia_array(
@@ -1043,7 +1043,7 @@ def fill_correlation(
     """
     Fill the ``sinks`` with the correlation ``property`` of each of the ``entries`` of the ``daf`` ``axis``, shown by
     :py:func:`put_correlation_configuration`, and name the entities after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_correlation!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_correlation!>`
     for details.
     """
     jl.MetacellsGraphs.fill_correlation_b(
@@ -1074,7 +1074,7 @@ def put_correlation_values(
     """
     Put the correlation ``value_per_entry`` into the ``sinks``, shown by :py:func:`put_correlation_configuration`, and
     name the entities after the ``name_per_entry``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_correlation_values!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_correlation_values!>`
     for details.
     """
     jl.MetacellsGraphs.put_correlation_values_b(
@@ -1099,9 +1099,9 @@ def fill_correlation_between_cells_and_punctuated_metacells(  # pylint: disable=
 ) -> None:
     """
     Fill the ``sinks`` with the correlation of each gene between the cells and their punctuated metacells. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_correlation_between_cells_and_punctuated_metacells!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_correlation_between_cells_and_punctuated_metacells!>`
     for details.
-    """
+    """  # noqa: E501
     jl.MetacellsGraphs.fill_correlation_between_cells_and_punctuated_metacells_b(
         _to_julia(sinks),
         daf,
@@ -1119,9 +1119,9 @@ def get_correlation_between_cells_and_punctuated_metacells_vector(  # pylint: di
 ) -> np.ndarray:
     """
     Get the correlation of each gene between the cells and their punctuated metacells. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_correlation_between_cells_and_punctuated_metacells_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_correlation_between_cells_and_punctuated_metacells_vector>`
     for details.
-    """
+    """  # noqa: E501
     return _from_julia_array(
         jl.MetacellsGraphs.get_correlation_between_cells_and_punctuated_metacells_vector(
             daf, **_property_get_given(axis, entries, via, empty_value)
@@ -1144,9 +1144,9 @@ def fill_correlation_between_cells_and_projected_punctuated_metacells(  # pylint
     """
     Fill the ``sinks`` with the correlation of each gene between the cells and their projected punctuated metacells. See
     the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_correlation_between_cells_and_projected_punctuated_metacells!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_correlation_between_cells_and_projected_punctuated_metacells!>`
     for details.
-    """
+    """  # noqa: E501
     jl.MetacellsGraphs.fill_correlation_between_cells_and_projected_punctuated_metacells_b(
         _to_julia(sinks),
         daf,
@@ -1164,9 +1164,9 @@ def get_correlation_between_cells_and_projected_punctuated_metacells_vector(  # 
 ) -> np.ndarray:
     """
     Get the correlation of each gene between the cells and their projected punctuated metacells. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_correlation_between_cells_and_projected_punctuated_metacells_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_correlation_between_cells_and_projected_punctuated_metacells_vector>`
     for details.
-    """
+    """  # noqa: E501
     return _from_julia_array(
         jl.MetacellsGraphs.get_correlation_between_cells_and_projected_punctuated_metacells_vector(
             daf, **_property_get_given(axis, entries, via, empty_value)
@@ -1189,9 +1189,9 @@ def fill_correlation_between_cells_and_projected_metacells(  # pylint: disable=i
     """
     Fill the ``sinks`` with the correlation of each gene between the query cells and their projected atlas metacells.
     See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_correlation_between_cells_and_projected_metacells!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_correlation_between_cells_and_projected_metacells!>`
     for details.
-    """
+    """  # noqa: E501
     jl.MetacellsGraphs.fill_correlation_between_cells_and_projected_metacells_b(
         _to_julia(sinks),
         daf,
@@ -1209,9 +1209,9 @@ def get_correlation_between_cells_and_projected_metacells_vector(  # pylint: dis
 ) -> np.ndarray:
     """
     Get the correlation of each gene between the query cells and their projected atlas metacells. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_correlation_between_cells_and_projected_metacells_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_correlation_between_cells_and_projected_metacells_vector>`
     for details.
-    """
+    """  # noqa: E501
     return _from_julia_array(
         jl.MetacellsGraphs.get_correlation_between_cells_and_projected_metacells_vector(
             daf, **_property_get_given(axis, entries, via, empty_value)
@@ -1231,7 +1231,7 @@ def get_gene_correlation_change_vector(
     """
     Get how much the correlation of the ``gene`` changed between the ``base_daf`` and the ``daf``, per each of the
     ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_gene_correlation_change_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_gene_correlation_change_vector>`
     for details.
     """
     return _from_julia_array(
@@ -1259,7 +1259,7 @@ def fill_umap(
     """
     Fill the ``sinks`` with the UMAP ``coordinate`` per each of the ``entries`` of some ``daf`` ``axis``, shown without
     ticks or a grid, and name the entities after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_umap!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_umap!>`
     for details.
     """
     jl.MetacellsGraphs.fill_umap_b(
@@ -1275,7 +1275,7 @@ def put_umap_data(
 ) -> None:
     """
     Put a UMAP ``coordinate_per_entry`` into the ``sinks``, as the values of a role. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_umap_data!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_umap_data!>`
     for details.
     """
     jl.MetacellsGraphs.put_umap_data_b(_to_julia(sinks), _to_julia(coordinate_per_entry), **_given(title=title))
@@ -1284,7 +1284,7 @@ def put_umap_data(
 def put_coordinates_configuration(sinks: Sinks, *, title: str | None | DefaultValue = DEFAULT) -> None:
     """
     Show the coordinates of an embedding (e.g. a UMAP) without ticks or a grid, named by the ``title``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_coordinates_configuration!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_coordinates_configuration!>`
     for details.
     """
     jl.MetacellsGraphs.put_coordinates_configuration_b(_to_julia(sinks), **_given(title=title))
@@ -1299,7 +1299,7 @@ def get_umap_vector(
 ) -> np.ndarray:
     """
     Get the vector of the UMAP ``coordinate`` per each of the ``entries`` of some ``daf`` ``axis``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_umap_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_umap_vector>`
     for details.
     """
     return _from_julia_array(
@@ -1316,7 +1316,7 @@ def get_top_marker_gene_indices(daf: DafReader, *, markers_count: int) -> np.nda
     """
     Get the (1-based) indices of the ``markers_count`` best marker genes of a ``daf`` repository, to pass as the
     ``genes`` of another data source. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_top_marker_gene_indices>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_top_marker_gene_indices>`
     for details.
     """
     return _from_julia_array(jl.MetacellsGraphs.get_top_marker_gene_indices(daf, markers_count=markers_count))
@@ -1326,7 +1326,7 @@ def get_skeleton_gene_indices(daf: DafReader) -> np.ndarray:
     """
     Get the (1-based) indices of the skeleton genes of a ``daf`` repository, to pass as the ``genes`` of another data
     source. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_skeleton_gene_indices>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_skeleton_gene_indices>`
     for details.
     """
     return _from_julia_array(jl.MetacellsGraphs.get_skeleton_gene_indices(daf))
@@ -1336,7 +1336,7 @@ def get_pertinent_marker_gene_indices(daf: DafReader) -> np.ndarray:
     """
     Get the (1-based) indices of the pertinent marker genes of a ``daf`` repository (see
     :py:func:`get_is_pertinent_marker_vector`), to pass as the ``genes`` of another data source. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_pertinent_marker_gene_indices>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_pertinent_marker_gene_indices>`
     for details.
     """
     return _from_julia_array(jl.MetacellsGraphs.get_pertinent_marker_gene_indices(daf))
@@ -1348,7 +1348,7 @@ def get_most_correlated_gene_indices(
     """
     Get the (1-based) indices of the ``genes_count`` genes most correlated with the ``gene`` (or, if
     ``is_anti_correlated``, most anti-correlated with it), strongest first. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_most_correlated_gene_indices>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_most_correlated_gene_indices>`
     for details.
     """
     return _from_julia_array(
@@ -1362,7 +1362,7 @@ def get_gene_markers_correlation_vector(daf: DafReader, *, gene: str) -> np.ndar
     """
     Get the correlation between the log expression of the ``gene`` and of each gene across the metacells of a ``daf``
     repository (zero for non-marker genes). See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_gene_markers_correlation_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_gene_markers_correlation_vector>`
     for details.
     """
     return _from_julia_array(jl.MetacellsGraphs.get_gene_markers_correlation_vector(daf, gene=gene))
@@ -1383,7 +1383,7 @@ def get_is_in_categories_vector(
     """
     Get whether the category ``property`` of each entry of the ``daf`` ``axis`` is one of the ``categories``, as a mask
     to pass as the ``entries`` of another data source. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_is_in_categories_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_in_categories_vector>`
     for details.
     """
     return _from_julia_array(
@@ -1403,7 +1403,7 @@ def get_is_in_neighborhood_vector(
     """
     Get whether each entry of the ``daf`` ``axis`` (by default, the metacells) is in the neighborhood of the ``block``,
     as a mask to pass as the ``entries`` of another data source. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_is_in_neighborhood_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_in_neighborhood_vector>`
     for details.
     """
     return _from_julia_array(
@@ -1419,7 +1419,7 @@ def get_is_in_environment_vector(
     """
     Get whether each entry of the ``daf`` ``axis`` (by default, the metacells) is in the environment of the ``block``,
     as a mask to pass as the ``entries`` of another data source. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_is_in_environment_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_in_environment_vector>`
     for details.
     """
     return _from_julia_array(
@@ -1438,9 +1438,10 @@ def put_size_configuration(
     log_base: LogBase | None | DefaultValue = DEFAULT,
 ) -> None:
     """
-    Show a size (a count) on a log scale of the ``log_base`` (10 by default), regularized by 1, in the ``YlOrRd_r`` color
-    scale (light yellow for low counts, dark red for high ones), named by the ``title``. A ``log_base`` of ``None`` gives a linear scale. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_size_configuration!>`__
+    Show a size (a count) on a log scale of the ``log_base`` (10 by default), regularized by 1, in the ``YlOrRd_r``
+    color scale (light yellow for low counts, dark red for high ones), named by the ``title``. A ``log_base`` of
+    ``None`` gives a linear scale. See the Julia
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_size_configuration!>`
     for details.
     """
     jl.MetacellsGraphs.put_size_configuration_b(
@@ -1450,9 +1451,9 @@ def put_size_configuration(
 
 def put_fixed_size_configuration(sinks: Sinks, *, size: float) -> None:
     """
-    Show every entity in the ``sinks`` with the same ``size`` (in pixels), instead of sizing each by its data. Only sizes
-    can be fixed. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_fixed_size_configuration!>`__
+    Show every entity in the ``sinks`` with the same ``size`` (in pixels), instead of sizing each by its data. Only
+    sizes can be fixed. See the Julia
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_fixed_size_configuration!>`
     for details.
     """
     jl.MetacellsGraphs.put_fixed_size_configuration_b(_to_julia(sinks), size=size)
@@ -1469,7 +1470,7 @@ def get_size_vector(
 ) -> np.ndarray:
     """
     Get the size (count) ``property`` of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_size_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_size_vector>`
     for details.
     """
     return _from_julia_array(
@@ -1499,7 +1500,7 @@ def fill_size(
     """
     Fill the ``sinks`` with the size (count) ``property`` of each of the ``entries`` of the ``daf`` ``axis``, shown
     by :py:func:`put_size_configuration`, and name the entities after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_size!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_size!>`
     for details.
     """
     jl.MetacellsGraphs.fill_size_b(
@@ -1532,7 +1533,7 @@ def put_size_values(
     """
     Put the size (count) ``value_per_entry`` into the ``sinks``, shown by :py:func:`put_size_configuration`, and name
     the entities after the ``name_per_entry``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_size_values!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_size_values!>`
     for details.
     """
     jl.MetacellsGraphs.put_size_values_b(
@@ -1559,7 +1560,7 @@ def fill_total_UMIs(  # pylint: disable=invalid-name
     """
     Fill the ``sinks`` with the total UMIs of each of the ``entries`` of the ``daf`` ``axis``, shown as a count, and
     name the entities after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_total_UMIs!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_total_UMIs!>`
     for details.
     """
     jl.MetacellsGraphs.fill_total_UMIs_b(
@@ -1588,7 +1589,7 @@ def get_total_UMIs_vector(  # pylint: disable=invalid-name
 ) -> np.ndarray:
     """
     Get the total UMIs of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_total_UMIs_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_total_UMIs_vector>`
     for details.
     """
     return _from_julia_array(
@@ -1615,7 +1616,7 @@ def fill_n_cells(
     """
     Fill the ``sinks`` with the number of cells of each of the ``entries`` of the ``daf`` ``axis``, shown as a count,
     and name the entities after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_n_cells!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_n_cells!>`
     for details.
     """
     jl.MetacellsGraphs.fill_n_cells_b(
@@ -1644,7 +1645,7 @@ def get_n_cells_vector(
 ) -> np.ndarray:
     """
     Get the number of cells of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_n_cells_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_n_cells_vector>`
     for details.
     """
     return _from_julia_array(
@@ -1671,7 +1672,7 @@ def fill_n_metacells(
     """
     Fill the ``sinks`` with the number of metacells of each of the ``entries`` of the ``daf`` ``axis`` (by default, the
     blocks), shown as a count, and name the entities after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_n_metacells!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_n_metacells!>`
     for details.
     """
     jl.MetacellsGraphs.fill_n_metacells_b(
@@ -1701,7 +1702,7 @@ def get_n_metacells_vector(
     """
     Get the number of metacells of each of the ``entries`` of the ``daf`` ``axis`` (by default, the blocks). See the
     Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_n_metacells_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_n_metacells_vector>`
     for details.
     """
     return _from_julia_array(
@@ -1727,7 +1728,7 @@ def fill_mean_cells_per_metacell(
     """
     Fill the ``sinks`` with the mean number of cells per metacell of each of the ``entries`` of the ``daf`` ``axis``
     (by default, the blocks), shown as a count, and name the entities after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_mean_cells_per_metacell!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_mean_cells_per_metacell!>`
     for details.
     """
     jl.MetacellsGraphs.fill_mean_cells_per_metacell_b(
@@ -1755,7 +1756,7 @@ def get_mean_cells_per_metacell_vector(
     """
     Get the mean number of cells per metacell of each of the ``entries`` of the ``daf`` ``axis`` (by default, the
     blocks). See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_mean_cells_per_metacell_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_mean_cells_per_metacell_vector>`
     for details.
     """
     return _from_julia_array(
@@ -1780,7 +1781,7 @@ def fill_mean_total_UMIs_per_metacell(  # pylint: disable=invalid-name
     """
     Fill the ``sinks`` with the mean total UMIs per metacell of each of the ``entries`` of the ``daf`` ``axis`` (by
     default, the blocks), shown as a count, and name the entities after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_mean_total_UMIs_per_metacell!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_mean_total_UMIs_per_metacell!>`
     for details.
     """
     jl.MetacellsGraphs.fill_mean_total_UMIs_per_metacell_b(
@@ -1808,7 +1809,7 @@ def get_mean_total_UMIs_per_metacell_vector(  # pylint: disable=invalid-name
     """
     Get the mean total UMIs per metacell of each of the ``entries`` of the ``daf`` ``axis`` (by default, the blocks).
     See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_mean_total_UMIs_per_metacell_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_mean_total_UMIs_per_metacell_vector>`
     for details.
     """
     return _from_julia_array(
@@ -1833,7 +1834,7 @@ def fill_mean_total_UMIs_per_cell(  # pylint: disable=invalid-name
     """
     Fill the ``sinks`` with the mean total UMIs per cell of each of the ``entries`` of the ``daf`` ``axis``, shown as a
     count, and name the entities after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_mean_total_UMIs_per_cell!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_mean_total_UMIs_per_cell!>`
     for details.
     """
     jl.MetacellsGraphs.fill_mean_total_UMIs_per_cell_b(
@@ -1860,7 +1861,7 @@ def get_mean_total_UMIs_per_cell_vector(  # pylint: disable=invalid-name
 ) -> np.ndarray:
     """
     Get the mean total UMIs per cell of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_mean_total_UMIs_per_cell_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_mean_total_UMIs_per_cell_vector>`
     for details.
     """
     return _from_julia_array(
@@ -1889,7 +1890,7 @@ def fill_pooled_UMIs(  # pylint: disable=invalid-name
     Fill the ``sinks`` with the UMIs of each of the ``entries`` of the ``daf`` genes, pooled over the
     ``pooled_entries`` of the ``pooled_axis`` (by default, all the metacells), shown as a count, and name the entities
     after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_pooled_UMIs!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_pooled_UMIs!>`
     for details.
     """
     jl.MetacellsGraphs.fill_pooled_UMIs_b(
@@ -1917,7 +1918,7 @@ def get_pooled_UMIs_vector(  # pylint: disable=invalid-name
     """
     Get the UMIs of each of the ``entries`` of the ``daf`` genes, pooled over the ``pooled_entries`` of the
     ``pooled_axis`` (by default, all the metacells). See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_pooled_UMIs_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_pooled_UMIs_vector>`
     for details.
     """
     return _from_julia_array(
@@ -1950,7 +1951,7 @@ def fill_pooled_fraction(
     Fill the ``sinks`` with the expression level of each of the ``entries`` of the ``daf`` genes, pooled over the
     ``pooled_entries`` of the ``pooled_axis`` (by default, all the metacells), shown as an expression level, and name
     the entities after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_pooled_fraction!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_pooled_fraction!>`
     for details.
     """
     jl.MetacellsGraphs.fill_pooled_fraction_b(
@@ -1980,7 +1981,7 @@ def get_pooled_fraction_vector(
     """
     Get the expression level of each of the ``entries`` of the ``daf`` genes, pooled over the ``pooled_entries`` of the
     ``pooled_axis`` (by default, all the metacells). See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_pooled_fraction_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_pooled_fraction_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2014,7 +2015,7 @@ def fill_block(
     """
     Fill the ``sinks`` with the block of each of the ``entries`` of the ``daf`` ``axis``, each block in its own color,
     and name the entities after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_block!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_block!>`
     for details.
     """
     jl.MetacellsGraphs.fill_block_b(
@@ -2043,7 +2044,7 @@ def get_block_vector(
 ) -> np.ndarray:
     """
     Get the block of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_block_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_block_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2060,7 +2061,7 @@ def get_block_colors(
     """
     Get the palette of the ``daf`` ``block`` axis, with an additional ``empty_color`` for the ``empty_value`` of entries
     with no block. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_block_colors>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_block_colors>`
     for details.
     """
     colors = jl.MetacellsGraphs.get_block_colors(daf, **_given(empty_value=empty_value, empty_color=empty_color))
@@ -2083,7 +2084,7 @@ def fill_global_flow_order(
     Fill the ``sinks`` with the global flow order of the type of each of the ``entries`` of the ``daf`` ``axis``, and
     name the entities after the ``entries``. The flow order only arranges the entries, so it adds no hover line. See
     the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_global_flow_order!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_global_flow_order!>`
     for details.
     """
     jl.MetacellsGraphs.fill_global_flow_order_b(
@@ -2108,7 +2109,7 @@ def get_global_flow_order_vector(
 ) -> np.ndarray:
     """
     Get the global flow order of the type of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_global_flow_order_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_global_flow_order_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2138,7 +2139,7 @@ def fill_type(
     """
     Fill the ``sinks`` with the type of each of the ``entries`` of the ``daf`` ``axis``, colored by the palette of the
     ``colors_axis`` (by default, the ``color`` of each type), and name the entities after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_type!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_type!>`
     for details.
     """
     jl.MetacellsGraphs.fill_type_b(
@@ -2167,7 +2168,7 @@ def get_type_vector(
 ) -> np.ndarray:
     """
     Get the type of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_type_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_type_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2182,9 +2183,9 @@ def get_type_colors(
     daf: DafReader, *, empty_value: str | DefaultValue = DEFAULT, empty_color: str | None | DefaultValue = DEFAULT
 ) -> Mapping[str, str]:
     """
-    Get the palette of the ``daf`` ``type`` axis (the ``color`` of each type), with an additional ``empty_color`` for the
-    ``empty_value`` of entries with no type. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_type_colors>`__
+    Get the palette of the ``daf`` ``type`` axis (the ``color`` of each type), with an additional ``empty_color`` for
+    the ``empty_value`` of entries with no type. See the Julia
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_type_colors>`
     for details.
     """
     colors = jl.MetacellsGraphs.get_type_colors(daf, **_given(empty_value=empty_value, empty_color=empty_color))
@@ -2194,9 +2195,9 @@ def get_type_colors(
 def get_type_axes(daf: DafReader, *, axis: str) -> list[str]:
     """
     Get the names of the type axes of the entries of the ``daf`` ``axis``, sorted by name. An axis ``X`` is a type axis
-    if the ``daf`` has a ``Bool`` scalar ``X_is_type`` which is true; the ``type`` axis is one unless ``type_is_type`` is
-    false. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_type_axes>`__
+    if the ``daf`` has a ``Bool`` scalar ``X_is_type`` which is true; the ``type`` axis is one unless ``type_is_type``
+    is false. See the Julia
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_type_axes>`
     for details.
     """
     return [str(name) for name in jl.MetacellsGraphs.get_type_axes(daf, axis=axis)]
@@ -2206,7 +2207,7 @@ def get_type_group_axes(daf: DafReader, *, type_axis: str) -> list[str]:
     """
     Get the names of the axes which group the types of the ``daf`` ``type_axis``, sorted by name. An axis ``Y`` groups
     types if the ``daf`` has a ``Bool`` scalar ``Y_is_type_group`` which is true. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_type_group_axes>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_type_group_axes>`
     for details.
     """
     return [str(name) for name in jl.MetacellsGraphs.get_type_group_axes(daf, type_axis=type_axis)]
@@ -2226,7 +2227,7 @@ def get_focused_type_vector(
     """
     Get the type of each of the ``entries`` of the ``daf`` ``axis``, focused on one ``group`` of the ``group_axis``: an
     entry whose type is in the ``group`` gets its type, and any other entry gets the group of its type. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_focused_type_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_focused_type_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2254,7 +2255,7 @@ def get_focused_type_colors(
     """
     Get the palette of the values of :py:func:`get_focused_type_vector`: the types of the ``group`` in their colors, and
     the other groups grey, or with ``color_other_groups`` in their own colors. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_focused_type_colors>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_focused_type_colors>`
     for details.
     """
     colors = jl.MetacellsGraphs.get_focused_type_colors(
@@ -2287,7 +2288,7 @@ def fill_focused_type(
     Fill the ``sinks`` with the type of each of the ``entries`` of the ``daf`` ``axis``, focused on one ``group`` (see
     :py:func:`get_focused_type_vector`), shown using the palette of :py:func:`get_focused_type_colors`, and name the
     entities after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_focused_type!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_focused_type!>`
     for details.
     """
     jl.MetacellsGraphs.fill_focused_type_b(
@@ -2322,7 +2323,7 @@ def put_category_configuration(
     """
     Show the values of a category (e.g. types or blocks) of the ``sinks`` using the ``color_per_value`` palette, named
     by the ``title``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_category_configuration!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_category_configuration!>`
     for details.
     """
     jl.MetacellsGraphs.put_category_configuration_b(
@@ -2341,7 +2342,7 @@ def get_category_colors(
     Get the palette mapping each entry of the ``daf`` ``axis`` of a category to its color (its ``color`` if the axis
     has one, or a computed one otherwise), with an additional ``empty_color`` for the ``empty_value`` of entries with no
     value. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_category_colors>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_category_colors>`
     for details.
     """
     colors = jl.MetacellsGraphs.get_category_colors(
@@ -2361,7 +2362,7 @@ def get_category_vector(
 ) -> np.ndarray:
     """
     Get the category ``property`` (e.g. the type) of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_category_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_category_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2392,7 +2393,7 @@ def fill_category(
     Fill the ``sinks`` with the category ``property`` of each of the ``entries`` of the ``daf`` ``axis``, shown by
     :py:func:`put_category_configuration` using the palette of the ``colors_axis`` (by default, the axis named after the
     ``property``), and name the entities after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_category!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_category!>`
     for details.
     """
     jl.MetacellsGraphs.fill_category_b(
@@ -2424,7 +2425,7 @@ def put_category_values(
     """
     Put the category ``value_per_entry`` into the ``sinks``, shown by :py:func:`put_category_configuration` using the
     ``color_per_value`` palette, and name the entities after the ``name_per_entry``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_category_values!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_category_values!>`
     for details.
     """
     jl.MetacellsGraphs.put_category_values_b(
@@ -2444,7 +2445,7 @@ def put_boolean_configuration(
 ) -> None:
     """
     Show Boolean *string* values: ``true`` in black and ``false`` in light grey, named by the ``title``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_boolean_configuration!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_boolean_configuration!>`
     for details.
     """
     jl.MetacellsGraphs.put_boolean_configuration_b(_to_julia(sinks), **_given(title=title, show_legend=show_legend))
@@ -2462,7 +2463,7 @@ def get_boolean_vector(
     """
     Get the Boolean ``property`` of each of the ``entries`` of the ``daf`` ``axis``. This can be shown as colors, or
     used as a mask. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_boolean_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_boolean_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2490,7 +2491,7 @@ def fill_boolean(
     """
     Fill the ``sinks`` with the Boolean ``property`` of each of the ``entries`` of the ``daf`` ``axis``, shown by
     :py:func:`put_boolean_configuration`, and name the entities after the ``entries``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_boolean!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_boolean!>`
     for details.
     """
     jl.MetacellsGraphs.fill_boolean_b(
@@ -2519,7 +2520,7 @@ def put_boolean_values(
     """
     Put the Boolean ``value_per_entry`` into the ``sinks``, shown by :py:func:`put_boolean_configuration`, and name the
     entities after the ``name_per_entry`` (if given). See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.put_boolean_values!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_boolean_values!>`
     for details.
     """
     jl.MetacellsGraphs.put_boolean_values_b(
@@ -2546,7 +2547,7 @@ def fill_is_lateral(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is lateral. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_is_lateral!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_lateral!>`
     for details.
     """
     jl.MetacellsGraphs.fill_is_lateral_b(
@@ -2564,7 +2565,7 @@ def get_is_lateral_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is lateral. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_is_lateral_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_lateral_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2585,7 +2586,7 @@ def fill_is_marker(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is a marker gene. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_is_marker!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_marker!>`
     for details.
     """
     jl.MetacellsGraphs.fill_is_marker_b(
@@ -2603,7 +2604,7 @@ def get_is_marker_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is a marker gene. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_is_marker_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_marker_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2621,7 +2622,7 @@ def get_is_pertinent_marker_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is a pertinent marker gene: a marker gene which isn't lateral. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_is_pertinent_marker_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_pertinent_marker_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2642,7 +2643,7 @@ def fill_is_transcription_factor(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is a transcription factor (binds to DNA). See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_is_transcription_factor!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_transcription_factor!>`
     for details.
     """
     jl.MetacellsGraphs.fill_is_transcription_factor_b(
@@ -2660,7 +2661,7 @@ def get_is_transcription_factor_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is a transcription factor. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_is_transcription_factor_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_transcription_factor_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2683,7 +2684,7 @@ def fill_is_regulator(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene regulates the expression of other genes. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_is_regulator!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_regulator!>`
     for details.
     """
     jl.MetacellsGraphs.fill_is_regulator_b(
@@ -2701,7 +2702,7 @@ def get_is_regulator_vector(
 ) -> np.ndarray:
     """
     Get whether each gene regulates the expression of other genes. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_is_regulator_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_regulator_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2722,7 +2723,7 @@ def fill_is_forbidden(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is forbidden. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_is_forbidden!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_forbidden!>`
     for details.
     """
     jl.MetacellsGraphs.fill_is_forbidden_b(
@@ -2740,7 +2741,7 @@ def get_is_forbidden_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is forbidden. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_is_forbidden_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_forbidden_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2761,7 +2762,7 @@ def fill_is_skeleton(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is a skeleton gene. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_is_skeleton!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_skeleton!>`
     for details.
     """
     jl.MetacellsGraphs.fill_is_skeleton_b(
@@ -2779,7 +2780,7 @@ def get_is_skeleton_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is a skeleton gene. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_is_skeleton_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_skeleton_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2800,7 +2801,7 @@ def fill_is_correlated_with_skeleton(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is correlated with some skeleton gene. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_is_correlated_with_skeleton!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_correlated_with_skeleton!>`
     for details.
     """
     jl.MetacellsGraphs.fill_is_correlated_with_skeleton_b(
@@ -2818,7 +2819,7 @@ def get_is_correlated_with_skeleton_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is correlated with some skeleton gene. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_is_correlated_with_skeleton_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_correlated_with_skeleton_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2841,7 +2842,7 @@ def fill_is_mitochondrial(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is mitochondrial. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_is_mitochondrial!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_mitochondrial!>`
     for details.
     """
     jl.MetacellsGraphs.fill_is_mitochondrial_b(
@@ -2859,7 +2860,7 @@ def get_is_mitochondrial_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is mitochondrial. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_is_mitochondrial_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_mitochondrial_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2880,7 +2881,7 @@ def fill_is_ribosomal(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is ribosomal. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_is_ribosomal!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_ribosomal!>`
     for details.
     """
     jl.MetacellsGraphs.fill_is_ribosomal_b(
@@ -2898,7 +2899,7 @@ def get_is_ribosomal_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is ribosomal. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_is_ribosomal_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_ribosomal_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2919,7 +2920,7 @@ def fill_is_excluded(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is excluded. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.fill_is_excluded!>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_excluded!>`
     for details.
     """
     jl.MetacellsGraphs.fill_is_excluded_b(
@@ -2937,7 +2938,7 @@ def get_is_excluded_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is excluded. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_is_excluded_vector>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_excluded_vector>`
     for details.
     """
     return _from_julia_array(
@@ -2986,7 +2987,7 @@ def get_vector_query(
     """
     Execute a vector ``query`` on a ``daf`` repository and optionally access specific (1-based) ``indices`` in it. See
     the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_vector_query>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_vector_query>`
     for details.
     """
     return _from_julia_array(
@@ -3004,7 +3005,7 @@ def get_matrix_query(
     """
     Execute a matrix ``query`` on a ``daf`` repository and optionally access specific (1-based) ``row_indices`` and/or
     ``column_indices`` in it. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/data_sources.html#MetacellsGraphs.DataSources.get_matrix_query>`__
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_matrix_query>`
     for details.
     """
     return _from_julia_array(

@@ -125,4 +125,7 @@ def test_url_packages_are_glue_dependencies() -> None:
         if "url" in package and name != "MetacellsGraphsPy":
             assert name in glue_packages or any(
                 name in _dependencies_of(glue_package) for glue_package in glue_packages
-            ), f"the URL package {name} of juliapkg.json is not a dependency of MetacellsGraphsPy, nor of its dependencies"
+            ), (
+                f"the URL package {name} of juliapkg.json is not a dependency of MetacellsGraphsPy, "
+                "nor of its dependencies"
+            )

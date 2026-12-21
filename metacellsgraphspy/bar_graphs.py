@@ -1,6 +1,6 @@
 """
 Bar graphs of a metacells repository. See the Julia
-`documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/bar_graphs.html>`__ for details.
+:jl:`documentation <bar_graphs.html>` for details.
 """
 
 from dafpy import DafReader
@@ -32,7 +32,7 @@ def improved_genes_graph(
     """
     The genes whose correlation with their cells the metacells improved in the most of the base neighborhoods. The
     ``figure_title`` (if any) is the title of the whole graph. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/bar_graphs.html#MetacellsGraphs.BarGraphs.improved_genes_graph>`__
+    :jl:`documentation <bar_graphs.html#MetacellsGraphs.BarGraphs.improved_genes_graph>`
     for details.
     """
     return SeriesBarsGraph.wrap_jl_object(
@@ -55,7 +55,7 @@ def degraded_genes_graph(
     """
     The genes whose correlation with their cells the metacells degraded in the most of the base neighborhoods. The
     ``figure_title`` (if any) is the title of the whole graph. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/bar_graphs.html#MetacellsGraphs.BarGraphs.degraded_genes_graph>`__
+    :jl:`documentation <bar_graphs.html#MetacellsGraphs.BarGraphs.degraded_genes_graph>`
     for details.
     """
     return SeriesBarsGraph.wrap_jl_object(
@@ -71,7 +71,7 @@ def put_changed_genes_configuration(configuration: SeriesBarsGraphConfiguration)
     """
     Lay out a butterfly of genes, as :py:func:`improved_genes_graph` and :py:func:`degraded_genes_graph` show it. See
     the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/bar_graphs.html#MetacellsGraphs.BarGraphs.put_changed_genes_configuration!>`__
+    :jl:`documentation <bar_graphs.html#MetacellsGraphs.BarGraphs.put_changed_genes_configuration!>`
     for details.
     """
     jl.MetacellsGraphs.put_changed_genes_configuration_b(_to_julia(configuration))
@@ -82,7 +82,7 @@ def add_changed_genes_default_annotations(graph: SeriesBarsGraph, *, daf: DafRea
     Add the default annotations of the bars (the genes) of an :py:func:`improved_genes_graph` or a
     :py:func:`degraded_genes_graph`, read from the ``base_daf``, leaving out those whose data it doesn't have. See the
     Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/bar_graphs.html#MetacellsGraphs.BarGraphs.add_changed_genes_default_annotations!>`__
+    :jl:`documentation <bar_graphs.html#MetacellsGraphs.BarGraphs.add_changed_genes_default_annotations!>`
     for details.
     """
     jl.MetacellsGraphs.add_changed_genes_default_annotations_b(_to_julia(graph), daf=daf, base_daf=base_daf)

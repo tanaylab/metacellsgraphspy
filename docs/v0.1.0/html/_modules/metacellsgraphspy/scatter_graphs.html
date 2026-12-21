@@ -73,7 +73,7 @@
   <h1>Source code for metacellsgraphspy.scatter_graphs</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
 <span class="sd">Scatter graphs of a metacells repository. See the Julia</span>
-<span class="sd">`documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html&gt;`__ for details.</span>
+<span class="sd">:jl:`documentation &lt;scatter_graphs.html&gt;` for details.</span>
 <span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -129,7 +129,7 @@
 <span class="sd">    fraction of 0 to the ``maximum_fraction`` (by default,</span>
 <span class="sd">    :py:obj:`~metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS`, or the data's range for ``None``). The</span>
 <span class="sd">    ``figure_title`` (if any) is the title of the whole graph. See the Julia</span>
-<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.gene_gene_graph&gt;`__</span>
+<span class="sd">    :jl:`documentation &lt;scatter_graphs.html#MetacellsGraphs.ScatterGraphs.gene_gene_graph&gt;`</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">PointsGraph</span><span class="o">.</span><span class="n">wrap_jl_object</span><span class="p">(</span>
@@ -158,7 +158,7 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Add the default colors of the points (the entries of the ``axis``, by default the metacells) of a</span>
 <span class="sd">    :py:func:`gene_gene_graph` of the ``daf``, if the ``daf`` has their data. See the Julia</span>
-<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_gene_gene_default_colors!&gt;`__</span>
+<span class="sd">    :jl:`documentation &lt;scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_gene_gene_default_colors!&gt;`</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">add_gene_gene_default_colors_b</span><span class="p">(</span><span class="n">_to_julia</span><span class="p">(</span><span class="n">graph</span><span class="p">),</span> <span class="n">daf</span><span class="p">,</span> <span class="o">**</span><span class="n">_given</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">))</span></div>
@@ -172,7 +172,7 @@
 <span class="sd">    Add the default sizes of the points (the entries of the ``axis``, by default the metacells) of a</span>
 <span class="sd">    :py:func:`gene_gene_graph` of the ``daf``: their numbers of cells, or, without them, the fixed size of the entries</span>
 <span class="sd">    of the ``axis``. See the Julia</span>
-<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_gene_gene_default_sizes!&gt;`__</span>
+<span class="sd">    :jl:`documentation &lt;scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_gene_gene_default_sizes!&gt;`</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">add_gene_gene_default_sizes_b</span><span class="p">(</span><span class="n">_to_julia</span><span class="p">(</span><span class="n">graph</span><span class="p">),</span> <span class="n">daf</span><span class="p">,</span> <span class="o">**</span><span class="n">_given</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">))</span></div>
@@ -186,7 +186,7 @@
 <span class="sd">    Add the default sizes of the points (the entries of the ``axis``, by default the metacells) of a</span>
 <span class="sd">    :py:func:`umap_graph` of the ``daf``: their numbers of cells, or, without them, the fixed size of the entries of</span>
 <span class="sd">    the ``axis``. See the Julia</span>
-<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_umap_default_sizes!&gt;`__</span>
+<span class="sd">    :jl:`documentation &lt;scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_umap_default_sizes!&gt;`</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">add_umap_default_sizes_b</span><span class="p">(</span><span class="n">_to_julia</span><span class="p">(</span><span class="n">graph</span><span class="p">),</span> <span class="n">daf</span><span class="p">,</span> <span class="o">**</span><span class="n">_given</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">))</span></div>
@@ -199,7 +199,7 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Add the default sizes of the points (the genes) of a :py:func:`differential_expression_graph`: the fixed size of</span>
 <span class="sd">    genes (:py:obj:`~metacellsgraphspy.data_sources.GENE_POINT_SIZE_FOR_GRAPHS`). See the Julia</span>
-<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_differential_expression_default_sizes!&gt;`__</span>
+<span class="sd">    :jl:`documentation &lt;scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_differential_expression_default_sizes!&gt;`</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">add_differential_expression_default_sizes_b</span><span class="p">(</span><span class="n">_to_julia</span><span class="p">(</span><span class="n">graph</span><span class="p">))</span></div>
@@ -234,7 +234,7 @@
 <span class="sd">    scale. The ``x_title`` and the ``y_title`` name the two groups. The color of a gene says whether it differs</span>
 <span class="sd">    significantly between the groups, and whether it is lateral. The ``figure_title`` (if any) is the title of the whole</span>
 <span class="sd">    graph. See the Julia</span>
-<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.differential_expression_graph&gt;`__</span>
+<span class="sd">    :jl:`documentation &lt;scatter_graphs.html#MetacellsGraphs.ScatterGraphs.differential_expression_graph&gt;`</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">PointsGraph</span><span class="o">.</span><span class="n">wrap_jl_object</span><span class="p">(</span>
@@ -280,7 +280,7 @@
 <span class="sd">    significant genes with the highest and the lowest folds, and the fold and q value of each gene in its hover. The</span>
 <span class="sd">    coordinates (see :py:func:`~metacellsgraphspy.data_sources.fill_pooled_fraction`) and the rest of the hovers come</span>
 <span class="sd">    from other data sources. See the Julia</span>
-<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_differential_expression_values!&gt;`__</span>
+<span class="sd">    :jl:`documentation &lt;scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_differential_expression_values!&gt;`</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">put_differential_expression_values_b</span><span class="p">(</span>
@@ -309,7 +309,7 @@
 <span class="sd">    Show the genes put by :py:func:`put_differential_expression_values`: their fractions in the X group against their</span>
 <span class="sd">    fractions in the Y group, on log scales, with diagonal bands at ``2^band_fold`` and ``2^-band_fold`` around the</span>
 <span class="sd">    line where they are equal. See the Julia</span>
-<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_differential_expression_configuration!&gt;`__</span>
+<span class="sd">    :jl:`documentation &lt;scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_differential_expression_configuration!&gt;`</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">put_differential_expression_configuration_b</span><span class="p">(</span>
@@ -340,7 +340,7 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The 2D UMAP embedding, a point per each of the ``entries`` of the ``axis`` (by default, the metacells). The</span>
 <span class="sd">    ``figure_title`` (if any) is the title of the whole graph. See the Julia</span>
-<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.umap_graph&gt;`__</span>
+<span class="sd">    :jl:`documentation &lt;scatter_graphs.html#MetacellsGraphs.ScatterGraphs.umap_graph&gt;`</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">PointsGraph</span><span class="o">.</span><span class="n">wrap_jl_object</span><span class="p">(</span>
@@ -368,7 +368,7 @@
 <span class="sd">    What the metacells did to one gene, a point per each of the ``entries`` of the ``axis`` (by default, the base</span>
 <span class="sd">    blocks): how much its correlation with the cells changed, against how much of the gene there is in the entry. The</span>
 <span class="sd">    ``figure_title`` (if any) is the title of the whole graph. See the Julia</span>
-<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.gene_base_delta_correlations_graph&gt;`__</span>
+<span class="sd">    :jl:`documentation &lt;scatter_graphs.html#MetacellsGraphs.ScatterGraphs.gene_base_delta_correlations_graph&gt;`</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">PointsGraph</span><span class="o">.</span><span class="n">wrap_jl_object</span><span class="p">(</span>
@@ -394,7 +394,7 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Exclude the hidden (masked) entries from the ranges of the axes, as :py:func:`gene_base_delta_correlations_graph`</span>
 <span class="sd">    does. See the Julia</span>
-<span class="sd">    `documentation &lt;https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_hidden_entries_configuration!&gt;`__</span>
+<span class="sd">    :jl:`documentation &lt;scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_hidden_entries_configuration!&gt;`</span>
 <span class="sd">    for details.</span>
 <span class="sd">    """</span>
     <span class="n">jl</span><span class="o">.</span><span class="n">MetacellsGraphs</span><span class="o">.</span><span class="n">put_hidden_entries_configuration_b</span><span class="p">(</span><span class="n">_to_julia</span><span class="p">(</span><span class="n">configuration</span><span class="p">))</span></div>

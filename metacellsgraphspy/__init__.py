@@ -6,7 +6,7 @@ from arrays and knows nothing of metacells, and ``metacellspy``, which computes 
 repository, does the arithmetic the picture needs, and returns something a notebook cell can display.
 
 The API works "just the same" as the Julia one, so the documentation mostly links to the relevant entry in the Julia
-`documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/index.html>`__.
+:jl:`documentation <index.html>`.
 """
 
 __author__ = "Oren Ben-Kiki"

@@ -1,6 +1,6 @@
 """
 Heatmap graphs of a metacells repository. See the Julia
-`documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/heatmap_graphs.html>`__ for details.
+:jl:`documentation <heatmap_graphs.html>` for details.
 """
 
 from dafpy import DafReader
@@ -43,7 +43,7 @@ def genes_heatmap_graph(
     entries. Unless the ``significant_fold`` is ``None``, the folds are pruned (see
     :py:func:`~metacellsgraphspy.data_sources.get_genes_fold_matrix`), and the genes with no significant fold are
     hidden. The ``figure_title`` (if any) is the title of the whole graph. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.genes_heatmap_graph>`__
+    :jl:`documentation <heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.genes_heatmap_graph>`
     for details.
     """
     return HeatmapGraph.wrap_jl_object(
@@ -75,7 +75,7 @@ def put_genes_heatmap_configuration(
     """
     Lay out a heatmap of ``n_genes`` genes (the rows) by ``n_entries`` entries (the columns), as
     :py:func:`genes_heatmap_graph` shows it. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.put_genes_heatmap_configuration!>`__
+    :jl:`documentation <heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.put_genes_heatmap_configuration!>`
     for details.
     """
     jl.MetacellsGraphs.put_genes_heatmap_configuration_b(
@@ -90,7 +90,7 @@ def add_genes_heatmap_default_rows_annotations(graph: HeatmapGraph, daf: DafRead
     """
     Add the default annotations of the rows (the genes) of a :py:func:`genes_heatmap_graph` of the ``daf``, leaving out
     those whose data the ``daf`` doesn't have. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.add_genes_heatmap_default_rows_annotations!>`__
+    :jl:`documentation <heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.add_genes_heatmap_default_rows_annotations!>`
     for details.
     """
     jl.MetacellsGraphs.add_genes_heatmap_default_rows_annotations_b(_to_julia(graph), daf)
@@ -102,7 +102,7 @@ def add_genes_heatmap_default_columns_annotations(
     """
     Add the default annotations of the columns (the entries of the ``axis``, by default the metacells) of a
     :py:func:`genes_heatmap_graph` of the ``daf``, leaving out those whose data the ``daf`` doesn't have. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.add_genes_heatmap_default_columns_annotations!>`__
+    :jl:`documentation <heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.add_genes_heatmap_default_columns_annotations!>`
     for details.
-    """
+    """  # noqa: E501
     jl.MetacellsGraphs.add_genes_heatmap_default_columns_annotations_b(_to_julia(graph), daf, **_given(axis=axis))

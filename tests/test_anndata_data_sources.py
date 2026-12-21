@@ -302,8 +302,8 @@ def test_ad_genes_expression_matrix() -> None:
 def test_ad_genes_fold_matrix() -> None:
     """
     The fold is the log of the expression level, regularized as ``Metacells`` does, minus each gene's median. The fill
-    shows the ratio each fold stands for. Without a ``significant_fold``, no fold is pruned. A ``minimal_fold`` above the
-    ``significant_fold`` is an error.
+    shows the ratio each fold stands for. Without a ``significant_fold``, no fold is pruned. A ``minimal_fold`` above
+    the ``significant_fold`` is an error.
     """
     adata = _test_adata()
     folds = mg.ad_get_genes_fold_matrix(adata, significant_fold=None)

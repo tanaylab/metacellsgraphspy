@@ -1,6 +1,6 @@
 """
 Scatter graphs of a metacells repository. See the Julia
-`documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html>`__ for details.
+:jl:`documentation <scatter_graphs.html>` for details.
 """
 
 import pandas as pd
@@ -54,7 +54,7 @@ def gene_gene_graph(
     fraction of 0 to the ``maximum_fraction`` (by default,
     :py:obj:`~metacellsgraphspy.data_sources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS`, or the data's range for ``None``). The
     ``figure_title`` (if any) is the title of the whole graph. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.gene_gene_graph>`__
+    :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.gene_gene_graph>`
     for details.
     """
     return PointsGraph.wrap_jl_object(
@@ -80,7 +80,7 @@ def add_gene_gene_default_colors(graph: PointsGraph, daf: DafReader, *, axis: st
     """
     Add the default colors of the points (the entries of the ``axis``, by default the metacells) of a
     :py:func:`gene_gene_graph` of the ``daf``, if the ``daf`` has their data. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_gene_gene_default_colors!>`__
+    :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_gene_gene_default_colors!>`
     for details.
     """
     jl.MetacellsGraphs.add_gene_gene_default_colors_b(_to_julia(graph), daf, **_given(axis=axis))
@@ -91,7 +91,7 @@ def add_gene_gene_default_sizes(graph: PointsGraph, daf: DafReader, *, axis: str
     Add the default sizes of the points (the entries of the ``axis``, by default the metacells) of a
     :py:func:`gene_gene_graph` of the ``daf``: their numbers of cells, or, without them, the fixed size of the entries
     of the ``axis``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_gene_gene_default_sizes!>`__
+    :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_gene_gene_default_sizes!>`
     for details.
     """
     jl.MetacellsGraphs.add_gene_gene_default_sizes_b(_to_julia(graph), daf, **_given(axis=axis))
@@ -102,7 +102,7 @@ def add_umap_default_sizes(graph: PointsGraph, daf: DafReader, *, axis: str | De
     Add the default sizes of the points (the entries of the ``axis``, by default the metacells) of a
     :py:func:`umap_graph` of the ``daf``: their numbers of cells, or, without them, the fixed size of the entries of
     the ``axis``. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_umap_default_sizes!>`__
+    :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_umap_default_sizes!>`
     for details.
     """
     jl.MetacellsGraphs.add_umap_default_sizes_b(_to_julia(graph), daf, **_given(axis=axis))
@@ -112,7 +112,7 @@ def add_differential_expression_default_sizes(graph: PointsGraph) -> None:
     """
     Add the default sizes of the points (the genes) of a :py:func:`differential_expression_graph`: the fixed size of
     genes (:py:obj:`~metacellsgraphspy.data_sources.GENE_POINT_SIZE_FOR_GRAPHS`). See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_differential_expression_default_sizes!>`__
+    :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_differential_expression_default_sizes!>`
     for details.
     """
     jl.MetacellsGraphs.add_differential_expression_default_sizes_b(_to_julia(graph))
@@ -144,7 +144,7 @@ def differential_expression_graph(
     scale. The ``x_title`` and the ``y_title`` name the two groups. The color of a gene says whether it differs
     significantly between the groups, and whether it is lateral. The ``figure_title`` (if any) is the title of the whole
     graph. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.differential_expression_graph>`__
+    :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.differential_expression_graph>`
     for details.
     """
     return PointsGraph.wrap_jl_object(
@@ -187,7 +187,7 @@ def put_differential_expression_values(
     significant genes with the highest and the lowest folds, and the fold and q value of each gene in its hover. The
     coordinates (see :py:func:`~metacellsgraphspy.data_sources.fill_pooled_fraction`) and the rest of the hovers come
     from other data sources. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_differential_expression_values!>`__
+    :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_differential_expression_values!>`
     for details.
     """
     jl.MetacellsGraphs.put_differential_expression_values_b(
@@ -213,7 +213,7 @@ def put_differential_expression_configuration(
     Show the genes put by :py:func:`put_differential_expression_values`: their fractions in the X group against their
     fractions in the Y group, on log scales, with diagonal bands at ``2^band_fold`` and ``2^-band_fold`` around the
     line where they are equal. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_differential_expression_configuration!>`__
+    :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_differential_expression_configuration!>`
     for details.
     """
     jl.MetacellsGraphs.put_differential_expression_configuration_b(
@@ -241,7 +241,7 @@ def umap_graph(
     """
     The 2D UMAP embedding, a point per each of the ``entries`` of the ``axis`` (by default, the metacells). The
     ``figure_title`` (if any) is the title of the whole graph. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.umap_graph>`__
+    :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.umap_graph>`
     for details.
     """
     return PointsGraph.wrap_jl_object(
@@ -266,7 +266,7 @@ def gene_base_delta_correlations_graph(
     What the metacells did to one gene, a point per each of the ``entries`` of the ``axis`` (by default, the base
     blocks): how much its correlation with the cells changed, against how much of the gene there is in the entry. The
     ``figure_title`` (if any) is the title of the whole graph. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.gene_base_delta_correlations_graph>`__
+    :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.gene_base_delta_correlations_graph>`
     for details.
     """
     return PointsGraph.wrap_jl_object(
@@ -289,7 +289,7 @@ def put_hidden_entries_configuration(configuration: PointsGraphConfiguration) ->
     """
     Exclude the hidden (masked) entries from the ranges of the axes, as :py:func:`gene_base_delta_correlations_graph`
     does. See the Julia
-    `documentation <https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_hidden_entries_configuration!>`__
+    :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_hidden_entries_configuration!>`
     for details.
     """
     jl.MetacellsGraphs.put_hidden_entries_configuration_b(_to_julia(configuration))

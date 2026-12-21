@@ -164,7 +164,7 @@ black: .make.black  ## check format with black
 flake8: .make.flake8  ## check format with flake8
 
 .make.flake8: $(PY_SOURCE_FILES)
-	flake8 --max-line-length $(MAX_LINE_LENGTH) --ignore F401,E402,F403,W503,E704,E722,E501 $(NAME) tests
+	flake8 --max-line-length $(MAX_LINE_LENGTH) --ignore F401,E402,F403,W503,E704,E722 $(NAME) tests
 	touch $@
 
 JL_SOURCE_FILES = $(filter %.jl, $(ALL_SOURCE_FILES))
@@ -205,7 +205,10 @@ smells: mypy pylint floss  ## check for code smells
 pylint: .make.pylint  ## check code with pylint
 
 .make.pylint: $(PY_SOURCE_FILES)
-	pylint --good-names=X --disable=fixme,protected-access,wrong-import-position,no-name-in-module,too-many-arguments,too-many-locals,too-many-public-methods,too-few-public-methods,bare-except,line-too-long $(NAME) tests
+	pylint --good-names=X \
+	    --disable=fixme,protected-access,wrong-import-position,no-name-in-module,too-many-arguments,too-many-locals \
+	    --disable=too-many-public-methods,too-few-public-methods,bare-except,line-too-long \
+	    $(NAME) tests
 	touch $@
 
 mypy: .make.mypy  ## check code with mypy
@@ -229,7 +232,8 @@ pytest: .make.pytest  ## run tests on the active Python with pytest
 # Julia runs a single thread here because juliacall segfaults at interpreter exit under pytest when Julia has several
 # threads. This is unrelated to the tests themselves, which all pass before the crash; see SG_PLAN.md for the analysis.
 .make.pytest: $(PY_SOURCE_FILES)
-	PYTHON_JULIACALL_THREADS=1 `which pytest` -vv -s --cov=$(NAME) --cov-report=html --cov-report=term --no-cov-on-fail --maxfail=1 tests
+	PYTHON_JULIACALL_THREADS=1 `which pytest` -vv -s --cov=$(NAME) --cov-report=html --cov-report=term \
+	    --no-cov-on-fail --maxfail=1 tests
 	touch $@
 
 .PHONY: docs

@@ -1,8 +1,8 @@
 """
 Make the calls of a typical session (for internal use).
 
-The Julia package ``MetacellsGraphsPy`` runs this while it is precompiled, so the code these calls compile is cached, and
-a session does not compile it again. It is not part of the API, so the package does not import it.
+The Julia package ``MetacellsGraphsPy`` runs this while it is precompiled, so the code these calls compile is cached,
+and a session does not compile it again. It is not part of the API, so the package does not import it.
 """
 
 import os

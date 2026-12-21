@@ -20,10 +20,18 @@ sys.path.insert(0, os.path.abspath('..'))
 extensions = [
     'sphinx.ext.autodoc',
     'sphinx.ext.autosectionlabel',
+    'sphinx.ext.extlinks',
     'sphinx.ext.viewcode',
     'sphinx.ext.todo',
     'sphinxcontrib.jquery',
 ]
+
+# The roles of the links to the documentation of the Julia packages: ``jl`` for MetacellsGraphs.jl, and ``tlu`` for
+# TanayLabUtilities.jl.
+extlinks = {
+    'jl': ('https://tanaylab.github.io/MetacellsGraphs.jl/v0.1.0/%s', None),
+    'tlu': ('https://tanaylab.github.io/TanayLabUtilities.jl/v0.1.0/%s', None),
+}
 
 autodoc_member_order = 'bysource'
 # Sphinx mangles nested tuple types (e.g. ``Tuple[float, float]``) in signatures, so the types are listed below instead.

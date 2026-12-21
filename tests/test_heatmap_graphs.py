@@ -35,8 +35,8 @@ def _test_daf() -> dp.DafWriter:
     daf.set_vector("metacell", "block", np.array(["B1", "B2"], dtype=str))
     daf.set_vector("gene", "marker_rank", np.array([1, 2, np.iinfo(np.uint32).max], dtype="uint32"))
     daf.set_vector("gene", "is_skeleton", np.array([True, False, False]))
-    # Column-major, which is what ``Daf`` stores: the layout is not a detail it papers over. The folds of ``A`` and ``B``
-    # are significant (-2 and 2), and those of ``C`` are not (0).
+    # Column-major, which is what ``Daf`` stores: the layout is not a detail it papers over. The folds of ``A`` and
+    # ``B`` are significant (-2 and 2), and those of ``C`` are not (0).
     daf.set_matrix(
         "gene",
         "metacell",
