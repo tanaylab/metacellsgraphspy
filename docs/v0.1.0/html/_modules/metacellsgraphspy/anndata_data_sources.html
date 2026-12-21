@@ -315,7 +315,11 @@
         <span class="n">show_legend</span><span class="o">=</span><span class="n">show_legend</span><span class="p">,</span>
         <span class="n">log_base</span><span class="o">=</span><span class="n">shown_log_base</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">put_matrix_names_data</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">_entry_names</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">genes</span><span class="p">),</span> <span class="n">_entry_names</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">))</span></div>
+    <span class="n">put_matrix_names_data</span><span class="p">(</span>
+        <span class="n">sinks</span><span class="p">,</span>
+        <span class="n">name_per_row</span><span class="o">=</span><span class="n">_entry_names</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">genes</span><span class="p">),</span>
+        <span class="n">name_per_column</span><span class="o">=</span><span class="n">_entry_names</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">),</span>
+    <span class="p">)</span></div>
 
 
 
@@ -388,7 +392,11 @@
         <span class="n">hover_format</span><span class="o">=</span><span class="n">_log_hover_format</span><span class="p">(</span><span class="n">hover_format</span><span class="p">,</span> <span class="n">log_base</span><span class="o">=</span><span class="n">LogBase</span><span class="o">.</span><span class="n">Log2Base</span><span class="p">,</span> <span class="n">percent</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
     <span class="p">)</span>
     <span class="n">put_fold_configuration</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">max_fold</span><span class="o">=</span><span class="n">max_fold</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">show_legend</span><span class="o">=</span><span class="n">show_legend</span><span class="p">)</span>
-    <span class="n">put_matrix_names_data</span><span class="p">(</span><span class="n">sinks</span><span class="p">,</span> <span class="n">_entry_names</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">genes</span><span class="p">),</span> <span class="n">_entry_names</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">))</span></div>
+    <span class="n">put_matrix_names_data</span><span class="p">(</span>
+        <span class="n">sinks</span><span class="p">,</span>
+        <span class="n">name_per_row</span><span class="o">=</span><span class="n">_entry_names</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span> <span class="n">genes</span><span class="p">),</span>
+        <span class="n">name_per_column</span><span class="o">=</span><span class="n">_entry_names</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">entries</span><span class="p">),</span>
+    <span class="p">)</span></div>
 
 
 

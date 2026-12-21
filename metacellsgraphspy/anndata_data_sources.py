@@ -234,7 +234,11 @@ def ad_fill_genes_expression_matrix(
         show_legend=show_legend,
         log_base=shown_log_base,
     )
-    put_matrix_names_data(sinks, _entry_names(adata.var_names, genes), _entry_names(adata.obs_names, entries))
+    put_matrix_names_data(
+        sinks,
+        name_per_row=_entry_names(adata.var_names, genes),
+        name_per_column=_entry_names(adata.obs_names, entries),
+    )
 
 
 def ad_get_genes_expression_matrix(
@@ -301,7 +305,11 @@ def ad_fill_genes_fold_matrix(
         hover_format=_log_hover_format(hover_format, log_base=LogBase.Log2Base, percent=False),
     )
     put_fold_configuration(sinks, max_fold=max_fold, title=title, show_legend=show_legend)
-    put_matrix_names_data(sinks, _entry_names(adata.var_names, genes), _entry_names(adata.obs_names, entries))
+    put_matrix_names_data(
+        sinks,
+        name_per_row=_entry_names(adata.var_names, genes),
+        name_per_column=_entry_names(adata.obs_names, entries),
+    )
 
 
 def ad_get_genes_fold_matrix(
