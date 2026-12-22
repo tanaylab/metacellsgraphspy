@@ -286,7 +286,7 @@ def ad_add_genes_heatmap_default_rows_annotations(graph: HeatmapGraph, adata: An
     :py:func:`~metacellsgraphspy.heatmap_graphs.add_genes_heatmap_default_rows_annotations`.
     """
     if "lateral_gene" in adata.var:
-        ad_fill_is_lateral(graph.rows_annotations_colors_vector_fields(graph.add_rows_annotation()), adata)
+        ad_fill_is_lateral(graph.rows_annotations_colors_vector_fields(index=graph.add_rows_annotation()), adata)
 
 
 def ad_add_genes_heatmap_default_columns_annotations(
@@ -300,7 +300,7 @@ def ad_add_genes_heatmap_default_columns_annotations(
     """
     if type_property in adata.obs:
         ad_fill_type(
-            graph.columns_annotations_colors_vector_fields(graph.add_columns_annotation()),
+            graph.columns_annotations_colors_vector_fields(index=graph.add_columns_annotation()),
             adata,
             type_property=type_property,
             type_colors_csv=type_colors_csv,

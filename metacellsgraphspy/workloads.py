@@ -114,7 +114,7 @@ def _run_daf_workload(directory: str) -> None:
         ):
             add_genes_heatmap_default_rows_annotations(heatmap, daf)
             add_genes_heatmap_default_columns_annotations(heatmap, daf, axis=axis)
-            fill_is_marker(heatmap.rows_annotations_colors_vector_fields(heatmap.add_rows_annotation()), daf)
+            fill_is_marker(heatmap.rows_annotations_colors_vector_fields(index=heatmap.add_rows_annotation()), daf)
             _ = heatmap.compile()
 
     points = gene_gene_graph(daf, axis="metacell", x_gene="A", y_gene="B")
@@ -193,8 +193,8 @@ def _run_anndata_workload(directory: str) -> None:
         ad_add_genes_heatmap_default_columns_annotations(
             heatmap, adata, type_property="cell_type", type_colors_csv=type_colors_csv
         )
-        annotation = heatmap.rows_annotations_colors_vector_fields(heatmap.add_rows_annotation())
+        annotation = heatmap.rows_annotations_colors_vector_fields(index=heatmap.add_rows_annotation())
         ad_fill_is_marker(annotation, adata)
-        annotation = heatmap.rows_annotations_colors_vector_fields(heatmap.add_rows_annotation())
+        annotation = heatmap.rows_annotations_colors_vector_fields(index=heatmap.add_rows_annotation())
         ad_fill_is_excluded(annotation, adata)
         _ = heatmap.compile()

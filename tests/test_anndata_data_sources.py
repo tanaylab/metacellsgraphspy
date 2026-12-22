@@ -263,9 +263,9 @@ def test_ad_gene_flags() -> None:
     assert _list(mg.ad_get_is_marker_vector(adata, entries=mg.ad_get_is_lateral_vector(adata))) == [True]
 
     heatmap = sg.heatmap_graph()
-    mg.ad_fill_is_lateral(heatmap.rows_annotations_colors_vector_fields(heatmap.add_rows_annotation()), adata)
-    mg.ad_fill_is_excluded(heatmap.rows_annotations_colors_vector_fields(heatmap.add_rows_annotation()), adata)
-    mg.ad_fill_is_marker(heatmap.rows_annotations_colors_vector_fields(heatmap.add_rows_annotation()), adata)
+    mg.ad_fill_is_lateral(heatmap.rows_annotations_colors_vector_fields(index=heatmap.add_rows_annotation()), adata)
+    mg.ad_fill_is_excluded(heatmap.rows_annotations_colors_vector_fields(index=heatmap.add_rows_annotation()), adata)
+    mg.ad_fill_is_marker(heatmap.rows_annotations_colors_vector_fields(index=heatmap.add_rows_annotation()), adata)
     assert _list(heatmap.data.rows.entities.names) == ["A", "B"]
     assert _list(heatmap.data.rows.annotations[0].values.vector) == ["true", "false"]
     assert heatmap.data.rows.annotations[0].colors.title == "is_lateral"

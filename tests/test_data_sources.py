@@ -225,8 +225,8 @@ def test_fill_a_heatmap_graph() -> None:
     daf = _test_daf()
     graph = sg.heatmap_graph()
     mg.fill_genes_expression_matrix(graph.entries_matrix_fields(), daf, genes=[1, 2])
-    mg.fill_type(graph.columns_annotations_colors_vector_fields(graph.add_columns_annotation()), daf)
-    mg.fill_block(graph.columns_annotations_colors_vector_fields(graph.add_columns_annotation()), daf)
+    mg.fill_type(graph.columns_annotations_colors_vector_fields(index=graph.add_columns_annotation()), daf)
+    mg.fill_block(graph.columns_annotations_colors_vector_fields(index=graph.add_columns_annotation()), daf)
     graph.validate()
     assert _list(graph.data.rows.entities.names) == ["A", "B"]
     assert _list(graph.data.columns.entities.names) == ["M1", "M2", "M3"]
@@ -244,7 +244,7 @@ def test_fill_named_entries() -> None:
     daf = _test_daf()
     graph = sg.heatmap_graph()
     mg.fill_genes_expression_matrix(graph.entries_matrix_fields(), daf, genes=["A"], entries=["M3", "M1"])
-    mg.fill_block(graph.columns_annotations_colors_vector_fields(graph.add_columns_annotation()), daf)
+    mg.fill_block(graph.columns_annotations_colors_vector_fields(index=graph.add_columns_annotation()), daf)
     graph.validate()
     assert _list(graph.data.columns.annotations[0].values.vector) == ["B2", "B1"]
     assert _list(graph.data.columns.entities.names) == ["M3", "M1"]
@@ -273,15 +273,15 @@ def test_bucket_fills() -> None:
 
     heatmap = sg.heatmap_graph()
     mg.fill_genes_expression_matrix(heatmap.entries_matrix_fields(), daf, genes=["A", "B"])
-    mg.fill_is_skeleton(heatmap.rows_annotations_colors_vector_fields(heatmap.add_rows_annotation()), daf)
+    mg.fill_is_skeleton(heatmap.rows_annotations_colors_vector_fields(index=heatmap.add_rows_annotation()), daf)
     mg.fill_boolean(
-        heatmap.rows_annotations_colors_vector_fields(heatmap.add_rows_annotation()),
+        heatmap.rows_annotations_colors_vector_fields(index=heatmap.add_rows_annotation()),
         daf,
         axis="gene",
         property="is_skeleton",
     )
     mg.put_boolean_values(
-        heatmap.rows_annotations_colors_vector_fields(heatmap.add_rows_annotation()),
+        heatmap.rows_annotations_colors_vector_fields(index=heatmap.add_rows_annotation()),
         np.array([True, False]),
         ["A", "B"],
     )
@@ -318,7 +318,7 @@ def test_frame_sources() -> None:
     mg.fill_column_vector_data(graph.values_axis_vector_fields(), frame, column="score", title="Score")
     mg.fill_column_names_data(graph.bars_entities(), frame, column="gene")
     mg.fill_column_boolean_annotation(
-        graph.annotations_colors_vector_fields(graph.add_annotation()), frame, column="is_marker"
+        graph.annotations_colors_vector_fields(index=graph.add_annotation()), frame, column="is_marker"
     )
     graph.validate()
     assert _list(graph.data.values.vector) == [0.5, 1.5]

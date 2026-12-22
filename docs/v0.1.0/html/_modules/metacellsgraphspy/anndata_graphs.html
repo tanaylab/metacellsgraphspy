@@ -376,7 +376,7 @@
 <span class="sd">    :py:func:`~metacellsgraphspy.heatmap_graphs.add_genes_heatmap_default_rows_annotations`.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="s2">"lateral_gene"</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">var</span><span class="p">:</span>
-        <span class="n">ad_fill_is_lateral</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">rows_annotations_colors_vector_fields</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">add_rows_annotation</span><span class="p">()),</span> <span class="n">adata</span><span class="p">)</span></div>
+        <span class="n">ad_fill_is_lateral</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">rows_annotations_colors_vector_fields</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">graph</span><span class="o">.</span><span class="n">add_rows_annotation</span><span class="p">()),</span> <span class="n">adata</span><span class="p">)</span></div>
 
 
 
@@ -393,7 +393,7 @@
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">type_property</span> <span class="ow">in</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">:</span>
         <span class="n">ad_fill_type</span><span class="p">(</span>
-            <span class="n">graph</span><span class="o">.</span><span class="n">columns_annotations_colors_vector_fields</span><span class="p">(</span><span class="n">graph</span><span class="o">.</span><span class="n">add_columns_annotation</span><span class="p">()),</span>
+            <span class="n">graph</span><span class="o">.</span><span class="n">columns_annotations_colors_vector_fields</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">graph</span><span class="o">.</span><span class="n">add_columns_annotation</span><span class="p">()),</span>
             <span class="n">adata</span><span class="p">,</span>
             <span class="n">type_property</span><span class="o">=</span><span class="n">type_property</span><span class="p">,</span>
             <span class="n">type_colors_csv</span><span class="o">=</span><span class="n">type_colors_csv</span><span class="p">,</span>
