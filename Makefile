@@ -73,7 +73,7 @@ staged:  ## check everything is staged for git commit
 	else true; \
 	fi
 
-format: trailingspaces linebreaks backticks fstrings isort black flake8 juliaformat ## check code format
+format: trailingspaces longlines linebreaks backticks fstrings isort black flake8 juliaformat ## check code format
 
 trailingspaces: .make.trailingspaces  ## check for trailing spaces
 
@@ -88,6 +88,21 @@ REAL_SOURCE_FILES = \
 	@if grep -Hn '\s$$' $(REAL_SOURCE_FILES); \
 	then \
 	    echo 'Files contain trailing spaces (run `make reformat` or `make stripspaces`).'; \
+	    false; \
+	else true; \
+	fi
+	touch $@
+
+longlines: .make.longlines  ## check for long lines in the files flake8 doesn't check
+
+LONG_LINES_FILES = $(filter-out %.py, $(REAL_SOURCE_FILES))
+
+.make.longlines: $(LONG_LINES_FILES)
+	@echo "longlines"
+	@if awk 'length > $(MAX_LINE_LENGTH) {print FILENAME ":" FNR ": " length " columns"; found = 1} END {exit !found}' \
+	        $(LONG_LINES_FILES); \
+	then \
+	    echo 'Files contain lines longer than $(MAX_LINE_LENGTH) columns (fix manually).'; \
 	    false; \
 	else true; \
 	fi
