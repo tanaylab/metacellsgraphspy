@@ -56,7 +56,20 @@ TODO = todo$()x
 
 pc: $(TODO) ci staged  ## check everything before commit
 
-ci: format smells pytest docs dist  ## check everything in a CI server
+ci: precompile format smells pytest docs dist  ## check everything in a CI server
+
+# The Julia environment is compiled once, before the stages which load Julia, so that none of them compiles what
+# another is compiling. It runs every time: a change in another package of the workspace makes the compiled files stale
+# without changing any file of this one. It runs through juliacall, which compiles the glue package too. juliacall
+# rejects the `@default` Julia and project of the Python environment, so they are resolved first.
+.PHONY: precompile
+precompile:  ## compile the Julia environment
+	JX=$$(realpath $$(which julia)) \
+	    && JP=$$($$JX -e 'print(dirname(Base.active_project()))') \
+	    && PYTHON_JULIACALL_EXE=$$JX PYTHON_JULIACALL_PROJECT=$$JP \
+	        python -c 'from juliacall import Main; Main.seval("using Pkg; Pkg.precompile()")'
+
+.make.floss .make.pytest .make.docs: | precompile
 
 # In a full build, the check that everything is staged runs after the docs, which write files into the repository.
 # This lets the stages run in parallel (`make -j pc`). A stage run by itself is not affected.
@@ -161,8 +174,8 @@ isort: .make.isort  ## check imports with isort
 $(TODO): .make.$(TODO)  ## check there are no leftover TODO-X
 
 .make.$(TODO): $(REAL_SOURCE_FILES)
-	@echo 'grep -n -i $(TODO) `git ls-files`'
-	@if grep -n -i $(TODO) `git ls-files`; \
+	@echo 'grep -n -i $(TODO) $$(REAL_SOURCE_FILES)'
+	@if grep -n -i $(TODO) $(REAL_SOURCE_FILES); \
 	then \
 	    echo "Files contain $(TODO) markers (fix manually)."; \
 	    false; \
