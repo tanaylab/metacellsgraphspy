@@ -33,7 +33,8 @@ def _hover_texts(entities: Any) -> Any:
     """
     The hover text of each of the ``entities``, joined from their hover lines.
     """
-    return _from_julia(jl.SomeGraphs.Common.hover_lines_texts(entities.jl_obj.hover_lines))
+    some_graphs_entities = jl.SomeGraphs.SchemaConverter.some_graphs_value(entities.jl_obj)
+    return _from_julia(jl.SomeGraphs.Common.hover_lines_texts(some_graphs_entities.hover_lines))
 
 
 def _test_adata() -> AnnData:
