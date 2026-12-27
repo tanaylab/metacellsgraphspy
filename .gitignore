@@ -52,3 +52,4 @@ vignettes/*.original
 vignettes/*.rst
 vignettes/Seurat_Analysis.ipynb
 *.zip
+docs/v*/

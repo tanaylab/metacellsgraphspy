@@ -274,6 +274,10 @@ docs: .make.docs  ## generate HTML documentation
 	@echo "Results in docs/v0.1.0/html/index.html"
 	touch $@
 
+.PHONY: publish_docs
+publish_docs:  ## publish the manual which the gate built to the GitHub pages (after pushing its commit)
+	./publish_docs.sh
+
 dist: .make.dist  ## builds the release distribution package
 
 .make.dist: staged $(ALL_SOURCE_FILES)
