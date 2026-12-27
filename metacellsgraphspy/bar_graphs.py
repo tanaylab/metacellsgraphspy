@@ -6,7 +6,8 @@ Bar graphs of a metacells repository. See the Julia
 from dafpy import DafReader
 from somegraphspy import SeriesBarsGraph
 from somegraphspy import SeriesBarsGraphConfiguration
-from somegraphspy.julia_import import _to_julia
+from somegraphspy.julia_bridge import _julia_call
+from somegraphspy.julia_bridge import _python_graph
 
 from .julia_import import DEFAULT
 from .julia_import import DefaultValue
@@ -35,12 +36,13 @@ def improved_genes_graph(
     :jl:`documentation <bar_graphs.html#MetacellsGraphs.BarGraphs.improved_genes_graph>`
     for details.
     """
-    return SeriesBarsGraph.wrap_jl_object(
+    return _python_graph(
         jl.MetacellsGraphs.improved_genes_graph(
             daf=daf,
             base_daf=base_daf,
             **_given(genes_count=genes_count, regulators_count=regulators_count, figure_title=figure_title),
-        )
+        ),
+        SeriesBarsGraph,
     )
 
 
@@ -58,12 +60,13 @@ def degraded_genes_graph(
     :jl:`documentation <bar_graphs.html#MetacellsGraphs.BarGraphs.degraded_genes_graph>`
     for details.
     """
-    return SeriesBarsGraph.wrap_jl_object(
+    return _python_graph(
         jl.MetacellsGraphs.degraded_genes_graph(
             daf=daf,
             base_daf=base_daf,
             **_given(genes_count=genes_count, regulators_count=regulators_count, figure_title=figure_title),
-        )
+        ),
+        SeriesBarsGraph,
     )
 
 
@@ -74,7 +77,7 @@ def put_changed_genes_configuration(configuration: SeriesBarsGraphConfiguration)
     :jl:`documentation <bar_graphs.html#MetacellsGraphs.BarGraphs.put_changed_genes_configuration!>`
     for details.
     """
-    jl.MetacellsGraphs.put_changed_genes_configuration_b(_to_julia(configuration))
+    _julia_call(jl.MetacellsGraphs.put_changed_genes_configuration_b, configuration)
 
 
 def add_changed_genes_default_annotations(graph: SeriesBarsGraph, *, daf: DafReader, base_daf: DafReader) -> None:
@@ -85,4 +88,4 @@ def add_changed_genes_default_annotations(graph: SeriesBarsGraph, *, daf: DafRea
     :jl:`documentation <bar_graphs.html#MetacellsGraphs.BarGraphs.add_changed_genes_default_annotations!>`
     for details.
     """
-    jl.MetacellsGraphs.add_changed_genes_default_annotations_b(_to_julia(graph), daf=daf, base_daf=base_daf)
+    _julia_call(jl.MetacellsGraphs.add_changed_genes_default_annotations_b, graph, daf=daf, base_daf=base_daf)

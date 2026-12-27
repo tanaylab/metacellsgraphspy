@@ -6,7 +6,8 @@ Heatmap graphs of a metacells repository. See the Julia
 from dafpy import DafReader
 from somegraphspy import HeatmapGraph
 from somegraphspy import HeatmapGraphConfiguration
-from somegraphspy.julia_import import _to_julia
+from somegraphspy.julia_bridge import _julia_call
+from somegraphspy.julia_bridge import _python_graph
 
 from .data_sources import Entries
 from .julia_import import DEFAULT
@@ -46,7 +47,7 @@ def genes_heatmap_graph(
     :jl:`documentation <heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.genes_heatmap_graph>`
     for details.
     """
-    return HeatmapGraph.wrap_jl_object(
+    return _python_graph(
         jl.MetacellsGraphs.genes_heatmap_graph(
             daf,
             **_given(
@@ -60,7 +61,8 @@ def genes_heatmap_graph(
                 minimal_fold=minimal_fold,
                 figure_title=figure_title,
             ),
-        )
+        ),
+        HeatmapGraph,
     )
 
 
@@ -78,8 +80,9 @@ def put_genes_heatmap_configuration(
     :jl:`documentation <heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.put_genes_heatmap_configuration!>`
     for details.
     """
-    jl.MetacellsGraphs.put_genes_heatmap_configuration_b(
-        _to_julia(configuration),
+    _julia_call(
+        jl.MetacellsGraphs.put_genes_heatmap_configuration_b,
+        configuration,
         n_genes=n_genes,
         n_entries=n_entries,
         **_given(rows_axis_title=rows_axis_title, columns_axis_title=columns_axis_title),
@@ -93,7 +96,7 @@ def add_genes_heatmap_default_rows_annotations(graph: HeatmapGraph, daf: DafRead
     :jl:`documentation <heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.add_genes_heatmap_default_rows_annotations!>`
     for details.
     """
-    jl.MetacellsGraphs.add_genes_heatmap_default_rows_annotations_b(_to_julia(graph), daf)
+    _julia_call(jl.MetacellsGraphs.add_genes_heatmap_default_rows_annotations_b, graph, daf)
 
 
 def add_genes_heatmap_default_columns_annotations(
@@ -105,4 +108,4 @@ def add_genes_heatmap_default_columns_annotations(
     :jl:`documentation <heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.add_genes_heatmap_default_columns_annotations!>`
     for details.
     """  # noqa: E501
-    jl.MetacellsGraphs.add_genes_heatmap_default_columns_annotations_b(_to_julia(graph), daf, **_given(axis=axis))
+    _julia_call(jl.MetacellsGraphs.add_genes_heatmap_default_columns_annotations_b, graph, daf, **_given(axis=axis))

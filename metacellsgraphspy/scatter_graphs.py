@@ -8,6 +8,8 @@ from dafpy import DafReader
 from somegraphspy import LogBase
 from somegraphspy import PointsGraph
 from somegraphspy import PointsGraphConfiguration
+from somegraphspy.julia_bridge import _julia_call
+from somegraphspy.julia_bridge import _python_graph
 from somegraphspy.julia_import import _to_julia
 
 from .data_sources import Entries
@@ -57,7 +59,7 @@ def gene_gene_graph(
     :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.gene_gene_graph>`
     for details.
     """
-    return PointsGraph.wrap_jl_object(
+    return _python_graph(
         jl.MetacellsGraphs.gene_gene_graph(
             daf,
             x_gene=x_gene,
@@ -72,7 +74,8 @@ def gene_gene_graph(
                 maximum_fraction=maximum_fraction,
                 figure_title=figure_title,
             ),
-        )
+        ),
+        PointsGraph,
     )
 
 
@@ -83,7 +86,7 @@ def add_gene_gene_default_colors(graph: PointsGraph, daf: DafReader, *, axis: st
     :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_gene_gene_default_colors!>`
     for details.
     """
-    jl.MetacellsGraphs.add_gene_gene_default_colors_b(_to_julia(graph), daf, **_given(axis=axis))
+    _julia_call(jl.MetacellsGraphs.add_gene_gene_default_colors_b, graph, daf, **_given(axis=axis))
 
 
 def add_gene_gene_default_sizes(graph: PointsGraph, daf: DafReader, *, axis: str | DefaultValue = DEFAULT) -> None:
@@ -94,7 +97,7 @@ def add_gene_gene_default_sizes(graph: PointsGraph, daf: DafReader, *, axis: str
     :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_gene_gene_default_sizes!>`
     for details.
     """
-    jl.MetacellsGraphs.add_gene_gene_default_sizes_b(_to_julia(graph), daf, **_given(axis=axis))
+    _julia_call(jl.MetacellsGraphs.add_gene_gene_default_sizes_b, graph, daf, **_given(axis=axis))
 
 
 def add_umap_default_sizes(graph: PointsGraph, daf: DafReader, *, axis: str | DefaultValue = DEFAULT) -> None:
@@ -105,7 +108,7 @@ def add_umap_default_sizes(graph: PointsGraph, daf: DafReader, *, axis: str | De
     :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_umap_default_sizes!>`
     for details.
     """
-    jl.MetacellsGraphs.add_umap_default_sizes_b(_to_julia(graph), daf, **_given(axis=axis))
+    _julia_call(jl.MetacellsGraphs.add_umap_default_sizes_b, graph, daf, **_given(axis=axis))
 
 
 def add_differential_expression_default_sizes(graph: PointsGraph) -> None:
@@ -115,7 +118,7 @@ def add_differential_expression_default_sizes(graph: PointsGraph) -> None:
     :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.add_differential_expression_default_sizes!>`
     for details.
     """
-    jl.MetacellsGraphs.add_differential_expression_default_sizes_b(_to_julia(graph))
+    _julia_call(jl.MetacellsGraphs.add_differential_expression_default_sizes_b, graph)
 
 
 def differential_expression_graph(
@@ -147,7 +150,7 @@ def differential_expression_graph(
     :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.differential_expression_graph>`
     for details.
     """
-    return PointsGraph.wrap_jl_object(
+    return _python_graph(
         jl.MetacellsGraphs.differential_expression_graph(
             daf,
             x_entries=_to_julia_array(x_entries),
@@ -168,7 +171,8 @@ def differential_expression_graph(
                 labels_count=labels_count,
                 figure_title=figure_title,
             ),
-        )
+        ),
+        PointsGraph,
     )
 
 
@@ -190,8 +194,9 @@ def put_differential_expression_values(
     :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_differential_expression_values!>`
     for details.
     """
-    jl.MetacellsGraphs.put_differential_expression_values_b(
-        _to_julia(graph),
+    _julia_call(
+        jl.MetacellsGraphs.put_differential_expression_values_b,
+        graph,
         _to_julia_frame(report),
         **_given(max_q_value=max_q_value, band_fold=band_fold, labels_count=labels_count),
     )
@@ -216,8 +221,9 @@ def put_differential_expression_configuration(
     :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_differential_expression_configuration!>`
     for details.
     """
-    jl.MetacellsGraphs.put_differential_expression_configuration_b(
-        _to_julia(configuration),
+    _julia_call(
+        jl.MetacellsGraphs.put_differential_expression_configuration_b,
+        configuration,
         **_given(
             x_title=x_title,
             y_title=y_title,
@@ -244,10 +250,11 @@ def umap_graph(
     :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.umap_graph>`
     for details.
     """
-    return PointsGraph.wrap_jl_object(
+    return _python_graph(
         jl.MetacellsGraphs.umap_graph(
             daf, **_given(axis=axis, entries=_to_julia_array(entries), figure_title=figure_title)
-        )
+        ),
+        PointsGraph,
     )
 
 
@@ -269,7 +276,7 @@ def gene_base_delta_correlations_graph(
     :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.gene_base_delta_correlations_graph>`
     for details.
     """
-    return PointsGraph.wrap_jl_object(
+    return _python_graph(
         jl.MetacellsGraphs.gene_base_delta_correlations_graph(
             daf=daf,
             base_daf=base_daf,
@@ -281,7 +288,8 @@ def gene_base_delta_correlations_graph(
                 gene_fraction_regularization=gene_fraction_regularization,
                 figure_title=figure_title,
             ),
-        )
+        ),
+        PointsGraph,
     )
 
 
@@ -292,4 +300,4 @@ def put_hidden_entries_configuration(configuration: PointsGraphConfiguration) ->
     :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_hidden_entries_configuration!>`
     for details.
     """
-    jl.MetacellsGraphs.put_hidden_entries_configuration_b(_to_julia(configuration))
+    _julia_call(jl.MetacellsGraphs.put_hidden_entries_configuration_b, configuration)

@@ -3,9 +3,6 @@ Test the ``AnnData`` data sources.
 """
 
 from pathlib import Path
-from typing import Any
-from typing import List
-from typing import Mapping
 
 import numpy as np
 import pandas as pd
@@ -13,28 +10,13 @@ import pytest
 import scipy.sparse as sp  # type: ignore
 import somegraphspy as sg
 from anndata import AnnData  # type: ignore
-from somegraphspy.julia_import import _from_julia
-from somegraphspy.julia_import import jl
 
 import metacellsgraphspy as mg
 from metacellsgraphspy.anndata_data_sources import _MEMOIZED_COUNT
 from metacellsgraphspy.anndata_data_sources import _RESULT_OF_KEY
 
-
-def _list(values: Any) -> List[Any]:
-    """
-    A graph field as a list, once it is known to be filled.
-    """
-    assert values is not None
-    return list(values)
-
-
-def _hover_texts(entities: Any) -> Any:
-    """
-    The hover text of each of the ``entities``, joined from their hover lines.
-    """
-    some_graphs_entities = jl.SomeGraphs.SchemaConverter.some_graphs_value(entities.jl_obj)
-    return _from_julia(jl.SomeGraphs.Common.hover_lines_texts(some_graphs_entities.hover_lines))
+from .test_data_sources import _hover_texts
+from .test_data_sources import _list
 
 
 def _test_adata() -> AnnData:
@@ -185,8 +167,8 @@ def test_ad_fill_type(tmp_path: Path) -> None:
     assert _list(_hover_texts(graph.data.points.entities)) == ["type: T1", "type: ", "type: T2"]
     assert _list(graph.data.points.entities.names) == ["M1", "M2", "M3"]
     palette = graph.configuration.points.colors.palette
-    assert isinstance(palette, Mapping)
-    assert dict(palette) == {
+    assert isinstance(palette, sg.CategoricalPalette)
+    assert {str(category): str(color) for category, color in zip(palette.categories, palette.colors)} == {
         "T1": "#ff0000",
         "T2": "#00ff00",
         "T3": "#0000ff",
@@ -324,7 +306,7 @@ def test_ad_genes_fold_matrix() -> None:
     assert matrix is not None
     assert [round(float(ratio), 3) for ratio in matrix[0, :]] == [0.577, 1.732]
     assert _list(heatmap.data.columns.entities.names) == ["M3", "M1"]
-    assert heatmap.configuration.entries.colors.palette == "BuWtRd"
+    assert heatmap.configuration.entries.colors.palette == sg.NamedPalette(name="BuWtRd")
 
 
 def test_ad_is_in_categories() -> None:
@@ -475,13 +457,13 @@ def test_ad_memo_is_bounded() -> None:
 
 def test_ad_fills_share_arrays() -> None:
     """
-    Filling two graphs from the same data gives them the same arrays.
+    Filling two graphs from the same data reads it once: the memo gives the same array to both fills. Each graph holds
+    the array the Julia put wrote, which the bridge brings back as a new array per call.
     """
     adata = _test_adata()
+    assert mg.ad_get_umap_vector(adata, coordinate="x") is mg.ad_get_umap_vector(adata, coordinate="x")
     graphs = [sg.points_graph(), sg.points_graph()]
     for graph in graphs:
         mg.ad_fill_umap(graph.x_axis_vector_fields(), adata, coordinate="x")
-    is_same_x = jl.seval("(left, right) -> left.data.x.vector === right.data.x.vector")
-    is_same_names = jl.seval("(left, right) -> left.data.points.entities.names === right.data.points.entities.names")
-    assert is_same_x(graphs[0].jl_obj, graphs[1].jl_obj)
-    assert is_same_names(graphs[0].jl_obj, graphs[1].jl_obj)
+    assert _list(graphs[0].data.x.vector) == _list(graphs[1].data.x.vector)
+    assert _list(graphs[0].data.points.entities.names) == _list(graphs[1].data.points.entities.names)

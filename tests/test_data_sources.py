@@ -6,6 +6,7 @@ the sinks, the repository, the frame and the arrays all cross to Julia, and the 
 """
 
 from typing import Any
+from typing import Dict
 from typing import List
 
 import dafpy as dp
@@ -13,6 +14,7 @@ import numpy as np
 import pandas as pd
 import pytest
 import somegraphspy as sg
+from somegraphspy.julia_bridge import _julia_call
 from somegraphspy.julia_import import _from_julia
 from somegraphspy.julia_import import jl
 
@@ -31,8 +33,22 @@ def _hover_texts(entities: Any) -> Any:
     """
     The hover text of each of the ``entities``, joined from their hover lines.
     """
-    some_graphs_entities = jl.SomeGraphs.SchemaConverter.some_graphs_value(entities.jl_obj)
-    return _from_julia(jl.SomeGraphs.Common.hover_lines_texts(some_graphs_entities.hover_lines))
+    return _from_julia(_julia_call(_JULIA_HOVER_TEXTS, entities))
+
+
+#: The hover text of each of the entities of a ``VectorEntitiesData`` of the schema, which the bridge sends as the
+#: SomeGraphs.jl struct of the schema, so it is converted to the struct which ``hover_lines_texts`` takes.
+_JULIA_HOVER_TEXTS = jl.seval("""
+    entities -> SomeGraphs.Common.hover_lines_texts(SomeGraphs.SchemaConverter.some_graphs_value(entities).hover_lines)
+    """)
+
+
+def _palette(palette: Any) -> Dict[str, str]:
+    """
+    The color of each category of a categorical ``palette``.
+    """
+    assert isinstance(palette, sg.CategoricalPalette)
+    return {str(category): str(color) for category, color in zip(palette.categories, palette.colors)}
 
 
 def _test_daf() -> dp.DafWriter:
@@ -101,7 +117,7 @@ def test_fill_a_points_graph() -> None:
     assert graph.configuration.x_axis.scale.percent
     assert _list(graph.data.points.entities.names) == ["M1", "M2", "M3"]
     assert _list(graph.data.points.colors.vector) == ["T1", "T2", ""]
-    assert graph.configuration.points.colors.palette == {"T1": "red", "T2": "blue", "": "grey"}
+    assert _palette(graph.configuration.points.colors.palette) == {"T1": "red", "T2": "blue", "": "grey"}
 
 
 def test_fill_several_sinks() -> None:
@@ -169,7 +185,7 @@ def test_type_axes() -> None:
         graph.points_colors_vector_fields(), daf, axis="metacell", type_axis="type", group_axis="system", group="S1"
     )
     assert _list(graph.data.points.colors.vector) == ["T1", "S2", ""]
-    assert graph.configuration.points.colors.palette == {"T1": "red", "S2": "grey", "": "grey"}
+    assert _palette(graph.configuration.points.colors.palette) == {"T1": "red", "S2": "grey", "": "grey"}
     assert graph.configuration.points.colors.title == "type"
 
 
@@ -270,7 +286,7 @@ def test_bucket_fills() -> None:
         graph.points_colors_vector_fields(), np.array(["B1", "B1", "B2"]), names, mg.get_block_colors(daf)
     )
     assert _list(graph.data.x.vector) == [1.0, 2.0, 3.0]
-    assert graph.configuration.points.colors.palette == mg.get_block_colors(daf)
+    assert _palette(graph.configuration.points.colors.palette) == mg.get_block_colors(daf)
 
     heatmap = sg.heatmap_graph()
     mg.fill_genes_expression_matrix(heatmap.entries_matrix_fields(), daf, genes=["A", "B"])
@@ -423,7 +439,7 @@ def test_put_data_and_configuration() -> None:
     assert not graph.configuration.y_axis.show_ticks
     assert graph.configuration.x_axis.scale.log_base == sg.LogBase.Log10Base
     assert graph.configuration.x_axis.scale.log_regularization == 1
-    assert graph.configuration.points.colors.palette == {"a": "red"}
+    assert _palette(graph.configuration.points.colors.palette) == {"a": "red"}
     assert graph.configuration.points.colors.title == "kind"
     assert not graph.configuration.points.colors.legend.show
 

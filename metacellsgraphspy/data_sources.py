@@ -40,6 +40,8 @@ from somegraphspy import NumbersVector
 from somegraphspy import Sinks
 from somegraphspy import StringsVector
 from somegraphspy import VectorDataSinks
+from somegraphspy.julia_bridge import _julia_call
+from somegraphspy.julia_bridge import _python_struct
 from somegraphspy.julia_import import _to_julia
 
 from .julia_import import DEFAULT
@@ -252,41 +254,47 @@ METACELL_POINT_SIZE_FOR_GRAPHS: int = int(jl.MetacellsGraphs.METACELL_POINT_SIZE
 #: for details.
 BLOCK_POINT_SIZE_FOR_GRAPHS: int = int(jl.MetacellsGraphs.BLOCK_POINT_SIZE_FOR_GRAPHS)
 
+
+def _hover_format(julia_format: Any) -> HoverFormat:
+    # The generated hover format of a Julia ``julia_format``, of the type of the same name.
+    return _python_struct(julia_format, getattr(somegraphspy, str(jl.nameof(jl.typeof(julia_format)))))
+
+
 #: The ``hover_format`` of a size (a count): a whole number. See the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.SIZE_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
-SIZE_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(jl.MetacellsGraphs.SIZE_HOVER_FORMAT_FOR_GRAPHS)
+SIZE_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = _hover_format(jl.MetacellsGraphs.SIZE_HOVER_FORMAT_FOR_GRAPHS)
 
 #: The ``hover_format`` of a mean of sizes (e.g., the mean cells per metacell): one digit after the decimal point. See
 #: the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
-MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(jl.MetacellsGraphs.MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS)
+MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = _hover_format(jl.MetacellsGraphs.MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS)
 
 #: The ``hover_format`` of an expression level shown as a fraction: 3 significant digits. See the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
-EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(
+EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = _hover_format(
     jl.MetacellsGraphs.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
 )
 
 #: The ``hover_format`` of an expression level shown as a percent: 3 significant digits. See the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
-EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(
+EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = _hover_format(
     jl.MetacellsGraphs.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS
 )
 
 #: The ``hover_format`` of a fold factor, shown as the ratio it stands for: 3 significant digits. See the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.FOLD_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
-FOLD_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(jl.MetacellsGraphs.FOLD_HOVER_FORMAT_FOR_GRAPHS)
+FOLD_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = _hover_format(jl.MetacellsGraphs.FOLD_HOVER_FORMAT_FOR_GRAPHS)
 
 #: The ``hover_format`` of a correlation: three digits after the decimal point, since small correlations are common.
 #: See the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.CORRELATION_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
-CORRELATION_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = HoverFormat(jl.MetacellsGraphs.CORRELATION_HOVER_FORMAT_FOR_GRAPHS)
+CORRELATION_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = _hover_format(jl.MetacellsGraphs.CORRELATION_HOVER_FORMAT_FOR_GRAPHS)
 
 
 def function_default(function: Callable[..., Any], parameter: str) -> Any:
@@ -322,8 +330,8 @@ def fill_axis_names_data(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_axis_names_data!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_axis_names_data_b(
-        _to_julia(sinks), daf, axis=axis, **_given(entries=_to_julia_array(entries))
+    _julia_call(
+        jl.MetacellsGraphs.fill_axis_names_data_b, sinks, daf, axis=axis, **_given(entries=_to_julia_array(entries))
     )
 
 
@@ -361,8 +369,9 @@ def fill_axis_vector_data(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_axis_vector_data!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_axis_vector_data_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_axis_vector_data_b,
+        sinks,
         daf,
         axis=axis,
         query_suffix=query_suffix,
@@ -417,8 +426,12 @@ def fill_column_vector_data(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_column_vector_data!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_column_vector_data_b(
-        _to_julia(sinks), _to_julia_frame(frame), column=column, **_given(title=title, hover_format=hover_format)
+    _julia_call(
+        jl.MetacellsGraphs.fill_column_vector_data_b,
+        sinks,
+        _to_julia_frame(frame),
+        column=column,
+        **_given(title=title, hover_format=hover_format),
     )
 
 
@@ -428,7 +441,7 @@ def fill_column_names_data(sinks: VectorDataSinks, frame: pd.DataFrame, *, colum
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_column_names_data!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_column_names_data_b(_to_julia(sinks), _to_julia_frame(frame), column=column)
+    _julia_call(jl.MetacellsGraphs.fill_column_names_data_b, sinks, _to_julia_frame(frame), column=column)
 
 
 def fill_column_boolean_annotation(
@@ -445,8 +458,12 @@ def fill_column_boolean_annotation(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_column_boolean_annotation!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_column_boolean_annotation_b(
-        _to_julia(sinks), _to_julia_frame(frame), column=column, **_given(title=title, show_legend=show_legend)
+    _julia_call(
+        jl.MetacellsGraphs.fill_column_boolean_annotation_b,
+        sinks,
+        _to_julia_frame(frame),
+        column=column,
+        **_given(title=title, show_legend=show_legend),
     )
 
 
@@ -471,8 +488,13 @@ def fill_module_regulators_hovers(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_module_regulators_hovers!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_module_regulators_hovers_b(
-        _to_julia(sinks), _to_julia_frame(frame), prefix=prefix, side_name=side_name, regulators_count=regulators_count
+    _julia_call(
+        jl.MetacellsGraphs.fill_module_regulators_hovers_b,
+        sinks,
+        _to_julia_frame(frame),
+        prefix=prefix,
+        side_name=side_name,
+        regulators_count=regulators_count,
     )
 
 
@@ -510,8 +532,9 @@ def fill_axes_names_data(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_axes_names_data!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_axes_names_data_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_axes_names_data_b,
+        sinks,
         daf,
         rows_axis=rows_axis,
         columns_axis=columns_axis,
@@ -537,8 +560,9 @@ def fill_axes_matrix_data(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_axes_matrix_data!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_axes_matrix_data_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_axes_matrix_data_b,
+        sinks,
         daf,
         rows_axis=rows_axis,
         columns_axis=columns_axis,
@@ -597,8 +621,9 @@ def put_expression_level_configuration(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_expression_level_configuration!>`
     for details.
     """
-    jl.MetacellsGraphs.put_expression_level_configuration_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.put_expression_level_configuration_b,
+        sinks,
         **_given(
             gene_fraction_regularization=gene_fraction_regularization,
             percent=percent,
@@ -630,8 +655,9 @@ def fill_gene_expression(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_gene_expression!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_gene_expression_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_gene_expression_b,
+        sinks,
         daf,
         gene=gene,
         **_given(
@@ -684,8 +710,9 @@ def fill_genes_expression_matrix(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_genes_expression_matrix!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_genes_expression_matrix_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_genes_expression_matrix_b,
+        sinks,
         daf,
         **_given(
             genes=_to_julia_array(genes),
@@ -746,8 +773,9 @@ def fill_genes_fold_matrix(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_genes_fold_matrix!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_genes_fold_matrix_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_genes_fold_matrix_b,
+        sinks,
         daf,
         **_given(
             genes=_to_julia_array(genes),
@@ -776,8 +804,10 @@ def put_fold_configuration(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_fold_configuration!>`
     for details.
     """
-    jl.MetacellsGraphs.put_fold_configuration_b(
-        _to_julia(sinks), **_given(max_fold=max_fold, title=title, show_legend=show_legend)
+    _julia_call(
+        jl.MetacellsGraphs.put_fold_configuration_b,
+        sinks,
+        **_given(max_fold=max_fold, title=title, show_legend=show_legend),
     )
 
 
@@ -904,8 +934,9 @@ def fill_gene_correlation(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_gene_correlation!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_gene_correlation_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_gene_correlation_b,
+        sinks,
         daf,
         gene=gene,
         **_given(
@@ -969,8 +1000,9 @@ def fill_gene_correlation_change(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_gene_correlation_change!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_gene_correlation_change_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_gene_correlation_change_b,
+        sinks,
         daf=daf,
         base_daf=base_daf,
         gene=gene,
@@ -998,8 +1030,11 @@ def put_correlation_configuration(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_correlation_configuration!>`
     for details.
     """
-    jl.MetacellsGraphs.put_correlation_configuration_b(
-        _to_julia(sinks), _to_julia(values), **_given(title=title, show_legend=show_legend)
+    _julia_call(
+        jl.MetacellsGraphs.put_correlation_configuration_b,
+        sinks,
+        _to_julia(values),
+        **_given(title=title, show_legend=show_legend),
     )
 
 
@@ -1046,8 +1081,9 @@ def fill_correlation(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_correlation!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_correlation_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_correlation_b,
+        sinks,
         daf,
         axis=axis,
         property=property,
@@ -1077,8 +1113,9 @@ def put_correlation_values(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_correlation_values!>`
     for details.
     """
-    jl.MetacellsGraphs.put_correlation_values_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.put_correlation_values_b,
+        sinks,
         _to_julia(value_per_entry),
         _to_julia(name_per_entry),
         **_given(title=title, show_legend=show_legend, hover_format=hover_format),
@@ -1102,8 +1139,9 @@ def fill_correlation_between_cells_and_punctuated_metacells(  # pylint: disable=
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_correlation_between_cells_and_punctuated_metacells!>`
     for details.
     """  # noqa: E501
-    jl.MetacellsGraphs.fill_correlation_between_cells_and_punctuated_metacells_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_correlation_between_cells_and_punctuated_metacells_b,
+        sinks,
         daf,
         **_property_fill_given(axis, entries, via, empty_value, title, show_legend, hover_format=hover_format),
     )
@@ -1147,8 +1185,9 @@ def fill_correlation_between_cells_and_projected_punctuated_metacells(  # pylint
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_correlation_between_cells_and_projected_punctuated_metacells!>`
     for details.
     """  # noqa: E501
-    jl.MetacellsGraphs.fill_correlation_between_cells_and_projected_punctuated_metacells_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_correlation_between_cells_and_projected_punctuated_metacells_b,
+        sinks,
         daf,
         **_property_fill_given(axis, entries, via, empty_value, title, show_legend, hover_format=hover_format),
     )
@@ -1192,8 +1231,9 @@ def fill_correlation_between_cells_and_projected_metacells(  # pylint: disable=i
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_correlation_between_cells_and_projected_metacells!>`
     for details.
     """  # noqa: E501
-    jl.MetacellsGraphs.fill_correlation_between_cells_and_projected_metacells_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_correlation_between_cells_and_projected_metacells_b,
+        sinks,
         daf,
         **_property_fill_given(axis, entries, via, empty_value, title, show_legend, hover_format=hover_format),
     )
@@ -1262,8 +1302,9 @@ def fill_umap(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_umap!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_umap_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_umap_b,
+        sinks,
         daf,
         coordinate=coordinate,
         **_given(axis=axis, entries=_to_julia_array(entries), title=title),
@@ -1278,7 +1319,7 @@ def put_umap_data(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_umap_data!>`
     for details.
     """
-    jl.MetacellsGraphs.put_umap_data_b(_to_julia(sinks), _to_julia(coordinate_per_entry), **_given(title=title))
+    _julia_call(jl.MetacellsGraphs.put_umap_data_b, sinks, _to_julia(coordinate_per_entry), **_given(title=title))
 
 
 def put_coordinates_configuration(sinks: Sinks, *, title: str | None | DefaultValue = DEFAULT) -> None:
@@ -1287,7 +1328,7 @@ def put_coordinates_configuration(sinks: Sinks, *, title: str | None | DefaultVa
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_coordinates_configuration!>`
     for details.
     """
-    jl.MetacellsGraphs.put_coordinates_configuration_b(_to_julia(sinks), **_given(title=title))
+    _julia_call(jl.MetacellsGraphs.put_coordinates_configuration_b, sinks, **_given(title=title))
 
 
 def get_umap_vector(
@@ -1444,8 +1485,10 @@ def put_size_configuration(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_size_configuration!>`
     for details.
     """
-    jl.MetacellsGraphs.put_size_configuration_b(
-        _to_julia(sinks), **_given(title=title, show_legend=show_legend, log_base=_to_julia(log_base))
+    _julia_call(
+        jl.MetacellsGraphs.put_size_configuration_b,
+        sinks,
+        **_given(title=title, show_legend=show_legend, log_base=_to_julia(log_base)),
     )
 
 
@@ -1456,7 +1499,7 @@ def put_fixed_size_configuration(sinks: Sinks, *, size: float) -> None:
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_fixed_size_configuration!>`
     for details.
     """
-    jl.MetacellsGraphs.put_fixed_size_configuration_b(_to_julia(sinks), size=size)
+    _julia_call(jl.MetacellsGraphs.put_fixed_size_configuration_b, sinks, size=size)
 
 
 def get_size_vector(
@@ -1503,8 +1546,9 @@ def fill_size(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_size!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_size_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_size_b,
+        sinks,
         daf,
         axis=axis,
         property=property,
@@ -1536,8 +1580,9 @@ def put_size_values(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_size_values!>`
     for details.
     """
-    jl.MetacellsGraphs.put_size_values_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.put_size_values_b,
+        sinks,
         _to_julia(value_per_entry),
         _to_julia(name_per_entry),
         **_given(title=title, show_legend=show_legend, log_base=_to_julia(log_base), hover_format=hover_format),
@@ -1563,8 +1608,9 @@ def fill_total_UMIs(  # pylint: disable=invalid-name
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_total_UMIs!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_total_UMIs_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_total_UMIs_b,
+        sinks,
         daf,
         **_given(
             axis=axis,
@@ -1619,8 +1665,9 @@ def fill_n_cells(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_n_cells!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_n_cells_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_n_cells_b,
+        sinks,
         daf,
         **_given(
             axis=axis,
@@ -1675,8 +1722,9 @@ def fill_n_metacells(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_n_metacells!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_n_metacells_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_n_metacells_b,
+        sinks,
         daf,
         **_given(
             axis=axis,
@@ -1731,8 +1779,9 @@ def fill_mean_cells_per_metacell(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_mean_cells_per_metacell!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_mean_cells_per_metacell_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_mean_cells_per_metacell_b,
+        sinks,
         daf,
         **_given(
             axis=axis,
@@ -1784,8 +1833,9 @@ def fill_mean_total_UMIs_per_metacell(  # pylint: disable=invalid-name
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_mean_total_UMIs_per_metacell!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_mean_total_UMIs_per_metacell_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_mean_total_UMIs_per_metacell_b,
+        sinks,
         daf,
         **_given(
             axis=axis,
@@ -1837,8 +1887,9 @@ def fill_mean_total_UMIs_per_cell(  # pylint: disable=invalid-name
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_mean_total_UMIs_per_cell!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_mean_total_UMIs_per_cell_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_mean_total_UMIs_per_cell_b,
+        sinks,
         daf,
         **_given(
             axis=axis,
@@ -1893,8 +1944,9 @@ def fill_pooled_UMIs(  # pylint: disable=invalid-name
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_pooled_UMIs!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_pooled_UMIs_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_pooled_UMIs_b,
+        sinks,
         daf,
         **_given(
             pooled_axis=pooled_axis,
@@ -1954,8 +2006,9 @@ def fill_pooled_fraction(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_pooled_fraction!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_pooled_fraction_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_pooled_fraction_b,
+        sinks,
         daf,
         **_given(
             pooled_axis=pooled_axis,
@@ -2018,8 +2071,9 @@ def fill_block(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_block!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_block_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_block_b,
+        sinks,
         daf,
         **_given(
             axis=axis,
@@ -2087,8 +2141,9 @@ def fill_global_flow_order(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_global_flow_order!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_global_flow_order_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_global_flow_order_b,
+        sinks,
         daf,
         **_given(
             axis=axis,
@@ -2142,8 +2197,9 @@ def fill_type(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_type!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_type_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_type_b,
+        sinks,
         daf,
         **_given(
             axis=axis,
@@ -2291,8 +2347,9 @@ def fill_focused_type(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_focused_type!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_focused_type_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_focused_type_b,
+        sinks,
         daf,
         axis=axis,
         type_axis=type_axis,
@@ -2326,8 +2383,11 @@ def put_category_configuration(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_category_configuration!>`
     for details.
     """
-    jl.MetacellsGraphs.put_category_configuration_b(
-        _to_julia(sinks), _to_julia(dict(color_per_value)), **_given(title=title, show_legend=show_legend)
+    _julia_call(
+        jl.MetacellsGraphs.put_category_configuration_b,
+        sinks,
+        _to_julia(dict(color_per_value)),
+        **_given(title=title, show_legend=show_legend),
     )
 
 
@@ -2396,8 +2456,9 @@ def fill_category(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_category!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_category_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_category_b,
+        sinks,
         daf,
         axis=axis,
         property=property,
@@ -2428,8 +2489,9 @@ def put_category_values(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_category_values!>`
     for details.
     """
-    jl.MetacellsGraphs.put_category_values_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.put_category_values_b,
+        sinks,
         _to_julia(value_per_entry),
         _to_julia(name_per_entry),
         _to_julia(dict(color_per_value)),
@@ -2448,7 +2510,7 @@ def put_boolean_configuration(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_boolean_configuration!>`
     for details.
     """
-    jl.MetacellsGraphs.put_boolean_configuration_b(_to_julia(sinks), **_given(title=title, show_legend=show_legend))
+    _julia_call(jl.MetacellsGraphs.put_boolean_configuration_b, sinks, **_given(title=title, show_legend=show_legend))
 
 
 def get_boolean_vector(
@@ -2494,8 +2556,9 @@ def fill_boolean(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_boolean!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_boolean_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.fill_boolean_b,
+        sinks,
         daf,
         axis=axis,
         property=property,
@@ -2523,8 +2586,9 @@ def put_boolean_values(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_boolean_values!>`
     for details.
     """
-    jl.MetacellsGraphs.put_boolean_values_b(
-        _to_julia(sinks),
+    _julia_call(
+        jl.MetacellsGraphs.put_boolean_values_b,
+        sinks,
         _to_julia(value_per_entry),
         _to_julia(name_per_entry),
         **_given(title=title, show_legend=show_legend),
@@ -2550,8 +2614,11 @@ def fill_is_lateral(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_lateral!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_is_lateral_b(
-        _to_julia(sinks), daf, **_property_fill_given(axis, entries, via, empty_value, title, show_legend)
+    _julia_call(
+        jl.MetacellsGraphs.fill_is_lateral_b,
+        sinks,
+        daf,
+        **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
@@ -2589,8 +2656,11 @@ def fill_is_marker(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_marker!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_is_marker_b(
-        _to_julia(sinks), daf, **_property_fill_given(axis, entries, via, empty_value, title, show_legend)
+    _julia_call(
+        jl.MetacellsGraphs.fill_is_marker_b,
+        sinks,
+        daf,
+        **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
@@ -2646,8 +2716,11 @@ def fill_is_transcription_factor(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_transcription_factor!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_is_transcription_factor_b(
-        _to_julia(sinks), daf, **_property_fill_given(axis, entries, via, empty_value, title, show_legend)
+    _julia_call(
+        jl.MetacellsGraphs.fill_is_transcription_factor_b,
+        sinks,
+        daf,
+        **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
@@ -2687,8 +2760,11 @@ def fill_is_regulator(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_regulator!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_is_regulator_b(
-        _to_julia(sinks), daf, **_property_fill_given(axis, entries, via, empty_value, title, show_legend)
+    _julia_call(
+        jl.MetacellsGraphs.fill_is_regulator_b,
+        sinks,
+        daf,
+        **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
@@ -2726,8 +2802,11 @@ def fill_is_forbidden(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_forbidden!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_is_forbidden_b(
-        _to_julia(sinks), daf, **_property_fill_given(axis, entries, via, empty_value, title, show_legend)
+    _julia_call(
+        jl.MetacellsGraphs.fill_is_forbidden_b,
+        sinks,
+        daf,
+        **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
@@ -2765,8 +2844,11 @@ def fill_is_skeleton(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_skeleton!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_is_skeleton_b(
-        _to_julia(sinks), daf, **_property_fill_given(axis, entries, via, empty_value, title, show_legend)
+    _julia_call(
+        jl.MetacellsGraphs.fill_is_skeleton_b,
+        sinks,
+        daf,
+        **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
@@ -2804,8 +2886,11 @@ def fill_is_correlated_with_skeleton(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_correlated_with_skeleton!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_is_correlated_with_skeleton_b(
-        _to_julia(sinks), daf, **_property_fill_given(axis, entries, via, empty_value, title, show_legend)
+    _julia_call(
+        jl.MetacellsGraphs.fill_is_correlated_with_skeleton_b,
+        sinks,
+        daf,
+        **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
@@ -2845,8 +2930,11 @@ def fill_is_mitochondrial(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_mitochondrial!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_is_mitochondrial_b(
-        _to_julia(sinks), daf, **_property_fill_given(axis, entries, via, empty_value, title, show_legend)
+    _julia_call(
+        jl.MetacellsGraphs.fill_is_mitochondrial_b,
+        sinks,
+        daf,
+        **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
@@ -2884,8 +2972,11 @@ def fill_is_ribosomal(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_ribosomal!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_is_ribosomal_b(
-        _to_julia(sinks), daf, **_property_fill_given(axis, entries, via, empty_value, title, show_legend)
+    _julia_call(
+        jl.MetacellsGraphs.fill_is_ribosomal_b,
+        sinks,
+        daf,
+        **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
@@ -2923,8 +3014,11 @@ def fill_is_excluded(
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_excluded!>`
     for details.
     """
-    jl.MetacellsGraphs.fill_is_excluded_b(
-        _to_julia(sinks), daf, **_property_fill_given(axis, entries, via, empty_value, title, show_legend)
+    _julia_call(
+        jl.MetacellsGraphs.fill_is_excluded_b,
+        sinks,
+        daf,
+        **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
