@@ -107,32 +107,34 @@ def test_ad_gene_gene_graph_by_type(tmp_path: Path) -> None:
     type_colors_csv = tmp_path / "type_colors.csv"
     type_colors_csv.write_text("type,color\nT1,#ff0000\nT2,#00ff00\n")
     adata = _test_adata()
+    mg.ad_embed_type_colors(adata, str(type_colors_csv), "cell_type")
     graph = mg.ad_gene_gene_graph(adata, x_gene="A", y_gene="B")
-    mg.ad_fill_type(
-        graph.points_colors_vector_fields(), adata, type_property="cell_type", type_colors_csv=str(type_colors_csv)
-    )
+    mg.ad_fill_type(graph.points_colors_vector_fields(), adata, type_property="cell_type")
     graph.validate()
     assert graph.compile().figure is not None
 
 
 def test_ad_gene_gene_defaults(tmp_path: Path) -> None:
     """
-    The default colors and sizes of the points are added when the ``AnnData`` has their columns. Without the numbers of
-    cells, the points get the fixed size of metacells.
+    The default colors and sizes of the points are added when the ``AnnData`` has their columns: the colors are the
+    default type, if it is a type with colors. Without the numbers of cells, the points get the fixed size of
+    metacells.
     """
     type_colors_csv = tmp_path / "type_colors.csv"
     type_colors_csv.write_text("type,color\nT1,#ff0000\nT2,#00ff00\n")
     adata = _test_adata()
+    adata.uns["default_type"] = "cell_type"
     graph = mg.ad_gene_gene_graph(adata, x_gene="A", y_gene="B")
-    mg.ad_add_gene_gene_default_colors(graph, adata, type_property="missing", type_colors_csv=str(type_colors_csv))
+    mg.ad_add_gene_gene_default_colors(graph, adata)
     mg.ad_add_gene_gene_default_sizes(graph, adata)
     assert graph.data.points.colors.vector is None
     assert graph.data.points.sizes.vector is None
     assert graph.configuration.points.sizes.fixed == mg.METACELL_POINT_SIZE_FOR_GRAPHS
 
     adata.obs["grouped"] = [10, 20, 30]
+    mg.ad_embed_type_colors(adata, str(type_colors_csv), "cell_type")
     graph = mg.ad_gene_gene_graph(adata, x_gene="A", y_gene="B")
-    mg.ad_add_gene_gene_default_colors(graph, adata, type_property="cell_type", type_colors_csv=str(type_colors_csv))
+    mg.ad_add_gene_gene_default_colors(graph, adata)
     mg.ad_add_gene_gene_default_sizes(graph, adata)
     assert _list(graph.data.points.colors.vector) == ["T1", "", "T2"]
     assert _list(graph.data.points.sizes.vector) == [10, 20, 30]
@@ -199,17 +201,15 @@ def test_ad_default_annotations(tmp_path: Path) -> None:
     adata = _test_adata()
     graph = mg.ad_genes_heatmap_graph(adata, genes=["A", "B"], significant_fold=None)
     mg.ad_add_genes_heatmap_default_rows_annotations(graph, adata)
-    mg.ad_add_genes_heatmap_default_columns_annotations(
-        graph, adata, type_property="missing", type_colors_csv=str(type_colors_csv)
-    )
+    mg.ad_add_genes_heatmap_default_columns_annotations(graph, adata)
     assert not graph.data.rows.annotations
     assert not graph.data.columns.annotations
 
     adata.var["lateral_gene"] = [False, True]
+    mg.ad_embed_type_colors(adata, str(type_colors_csv), "cell_type")
+    adata.uns["default_type"] = "cell_type"
     mg.ad_add_genes_heatmap_default_rows_annotations(graph, adata)
-    mg.ad_add_genes_heatmap_default_columns_annotations(
-        graph, adata, type_property="cell_type", type_colors_csv=str(type_colors_csv)
-    )
+    mg.ad_add_genes_heatmap_default_columns_annotations(graph, adata)
     assert _list(graph.data.rows.annotations[0].values.vector) == ["false", "true"]
     assert _list(graph.data.columns.annotations[0].values.vector) == ["T1", "", "T2"]
 

@@ -136,35 +136,70 @@ def test_ad_get_type_vector() -> None:
     adata = _test_adata()
     assert _list(mg.ad_get_type_vector(adata, type_property="cell_type")) == ["T1", "", "T2"]
     assert _list(mg.ad_get_type_vector(adata, type_property="cell_type", entries=[3, 2])) == ["T2", ""]
+    adata.uns["default_type"] = "cell_type"
+    assert _list(mg.ad_get_type_vector(adata)) == ["T1", "", "T2"]
+
+
+def test_ad_embed_type_colors(tmp_path: Path) -> None:
+    """
+    The colors file becomes the column's categories, in its order, and their colors. A type it lacks is an error, and so
+    is a type it repeats.
+    """
+    adata = _test_adata()
+    mg.ad_embed_type_colors(adata, _type_colors_csv(tmp_path), "cell_type")
+    assert list(adata.obs["cell_type"].cat.categories) == ["T2", "T1", "T3"]
+    assert list(adata.obs["cell_type"].astype(object).fillna("")) == ["T1", "", "T2"]
+    assert list(adata.uns["cell_type_colors"]) == ["#00ff00", "#ff0000", "#0000ff"]
+
+    lacking_csv = tmp_path / "lacking.csv"
+    lacking_csv.write_text("type,color\nT1,#ff0000\n")
+    with pytest.raises(ValueError, match="lacks the cell_type: T2 of the AnnData"):
+        mg.ad_embed_type_colors(_test_adata(), str(lacking_csv), "cell_type")
+
+    repeating_csv = tmp_path / "repeating.csv"
+    repeating_csv.write_text("type,color\nT1,#ff0000\nT2,#00ff00\nT1,#0000ff\n")
+    with pytest.raises(ValueError, match="repeats the types: T1"):
+        mg.ad_embed_type_colors(_test_adata(), str(repeating_csv), "cell_type")
 
 
 def test_ad_get_type_colors(tmp_path: Path) -> None:
     """
-    The palette follows the file, and adds a color for the empty type.
+    The palette is the colors of the ``uns``, aligned with the categories, and adds a color for the empty type.
     """
-    type_colors_csv = _type_colors_csv(tmp_path)
-    assert list(mg.ad_get_type_colors(type_colors_csv).items()) == [
+    adata = _test_adata()
+    with pytest.raises(ValueError, match="the uns has no colors: cell_type_colors"):
+        mg.ad_get_type_colors(adata, type_property="cell_type")
+    mg.ad_embed_type_colors(adata, _type_colors_csv(tmp_path), "cell_type")
+    assert list(mg.ad_get_type_colors(adata, type_property="cell_type").items()) == [
         ("T2", "#00ff00"),
         ("T1", "#ff0000"),
         ("T3", "#0000ff"),
         ("", sg.EMPTY_CATEGORY_COLOR),
     ]
-    assert mg.ad_get_type_colors(type_colors_csv, empty_type_color="grey")[""] == "grey"
+    assert mg.ad_get_type_colors(adata, type_property="cell_type", empty_color="grey")[""] == "grey"
+    assert "" not in mg.ad_get_type_colors(adata, type_property="cell_type", empty_color=None)
+
+    adata.uns["cell_type_colors"] = ["#00ff00", "#ff0000"]
+    with pytest.raises(ValueError, match="has: 2 colors for the: 3 categories of the obs column: cell_type"):
+        mg.ad_get_type_colors(adata, type_property="cell_type")
+
+    adata.obs["cell_type"] = ["T1", "", "T2"]
+    with pytest.raises(ValueError, match="the obs column: cell_type is not categorical"):
+        mg.ad_get_type_colors(adata, type_property="cell_type")
 
 
 def test_ad_fill_type(tmp_path: Path) -> None:
     """
-    The types fill the points colors the same way as the ``Daf`` data source.
+    The types fill the points colors the same way as the ``Daf`` data source. The default type is the
+    ``uns["default_type"]``, and it is the default title.
     """
+    adata = _test_adata()
+    mg.ad_embed_type_colors(adata, _type_colors_csv(tmp_path), "cell_type")
+    adata.uns["default_type"] = "cell_type"
     graph = sg.points_graph()
-    mg.ad_fill_type(
-        graph.points_colors_vector_fields(),
-        _test_adata(),
-        type_property="cell_type",
-        type_colors_csv=_type_colors_csv(tmp_path),
-    )
+    mg.ad_fill_type(graph.points_colors_vector_fields(), adata)
     assert _list(graph.data.points.colors.vector) == ["T1", "", "T2"]
-    assert _list(_hover_texts(graph.data.points.entities)) == ["type: T1", "type: ", "type: T2"]
+    assert _list(_hover_texts(graph.data.points.entities)) == ["cell_type: T1", "cell_type: ", "cell_type: T2"]
     assert _list(graph.data.points.entities.names) == ["M1", "M2", "M3"]
     palette = graph.configuration.points.colors.palette
     assert isinstance(palette, sg.CategoricalPalette)
@@ -175,7 +210,76 @@ def test_ad_fill_type(tmp_path: Path) -> None:
         "": sg.EMPTY_CATEGORY_COLOR,
     }
     assert graph.configuration.points.colors.legend.show
-    assert graph.configuration.points.colors.title == "type"
+    assert graph.configuration.points.colors.title == "cell_type"
+
+
+def test_ad_type_axes() -> None:
+    """
+    The default type is a type, any other column with colors is unless it is a type group, and an explicit ``X_is_type``
+    overrides both. Two meanings of one key of the ``uns`` are an error.
+    """
+    adata = _test_adata()
+    assert mg.ad_get_default_type(adata) == "type"
+    assert mg.ad_get_type_axes(adata) == []
+    adata.obs["type"] = pd.Categorical(["T1", "T1", "T2"])
+    assert mg.ad_get_type_axes(adata) == ["type"]
+    adata.uns["cell_type_colors"] = ["#ff0000", "#00ff00"]
+    assert mg.ad_get_type_axes(adata) == ["cell_type", "type"]
+    adata.uns["cell_type_is_type_group"] = True
+    assert mg.ad_get_type_axes(adata) == ["type"]
+    adata.uns["cell_type_is_type"] = True
+    adata.uns["type_is_type"] = False
+    assert mg.ad_get_type_axes(adata) == ["cell_type"]
+    adata.uns["default_type"] = "cell_type"
+    assert mg.ad_get_default_type(adata) == "cell_type"
+
+    adata = _test_adata()
+    adata.obs["type"] = pd.Categorical(["T1", "T1", "T2"])
+    adata.uns["type_is_type"] = "yes"
+    with pytest.raises(ValueError, match="the uns: type_is_type is not a Bool"):
+        mg.ad_get_type_axes(adata)
+
+    # The group map of the group ``type_colors`` of the column ``cell`` is also the colors of the column ``cell_type``.
+    adata = _test_adata()
+    adata.obs["cell"] = pd.Categorical(["C1", "C1", "C2"])
+    adata.obs["type_colors"] = pd.Categorical(["G1", "G1", "G2"])
+    adata.uns["type_colors_is_type_group"] = True
+    with pytest.raises(ValueError, match="the uns key: cell_type_colors is both"):
+        mg.ad_get_type_axes(adata)
+
+
+def test_ad_type_group_axes() -> None:
+    """
+    A group column gives each type its group, which each metacell of the type must have.
+    """
+    adata = _test_adata()
+    adata.obs["system"] = pd.Categorical(["S1", None, "S2"])
+    adata.uns["system_is_type_group"] = True
+    adata.uns["system_colors"] = ["#111111", "#222222"]
+    assert mg.ad_get_type_group_axes(adata, type_axis="cell_type") == []
+    adata.uns["cell_type_system"] = ["S1", "S2"]
+    assert mg.ad_get_type_group_axes(adata, type_axis="cell_type") == ["system"]
+    assert mg.ad_get_type_axes(adata) == []
+
+    adata.obs["system"] = pd.Categorical(["S2", None, "S2"])
+    with pytest.raises(
+        ValueError, match="the system: S2 of the metacell: M1 is not the system: S1 of its cell_type: T1"
+    ):
+        mg.ad_get_type_group_axes(adata, type_axis="cell_type")
+
+    adata.uns["cell_type_system"] = ["S1"]
+    with pytest.raises(ValueError, match="has: 1 groups for the: 2 categories of the obs column: cell_type"):
+        mg.ad_get_type_group_axes(adata, type_axis="cell_type")
+
+
+def test_ad_repeated_names() -> None:
+    """
+    An ``AnnData`` which repeats an ``obs`` or ``var`` name is an error.
+    """
+    adata = _test_adata()
+    adata.obs_names = ["M1", "M2", "M1"]
+    with pytest.raises(ValueError, match="the AnnData repeats the names: M1"):
+        mg.ad_get_n_cells_vector(adata)
 
 
 def test_ad_fill_named_entries(tmp_path: Path) -> None:
@@ -184,13 +288,9 @@ def test_ad_fill_named_entries(tmp_path: Path) -> None:
     """
     graph = sg.points_graph()
     adata = _test_adata()
+    mg.ad_embed_type_colors(adata, _type_colors_csv(tmp_path), "cell_type")
     mg.ad_fill_gene_expression(graph.x_axis_vector_fields(), adata, gene="A", entries=["M3", "M1"])
-    mg.ad_fill_type(
-        graph.points_colors_vector_fields(),
-        adata,
-        type_property="cell_type",
-        type_colors_csv=_type_colors_csv(tmp_path),
-    )
+    mg.ad_fill_type(graph.points_colors_vector_fields(), adata, type_property="cell_type")
     assert _list(graph.data.points.colors.vector) == ["T2", "T1"]
     assert _list(graph.data.points.entities.names) == ["M3", "M1"]
 
@@ -326,13 +426,16 @@ def test_ad_is_in_categories() -> None:
 
 def test_ad_marker_rank() -> None:
     """
-    A missing marker rank is computed as ``Metacells`` does, and stored, and non-markers get the maximal rank.
+    A missing marker rank is computed as ``Metacells`` does, without writing it into the ``AnnData``, and non-markers
+    get the maximal rank.
     """
     adata = _test_adata()
     assert "marker_rank" not in adata.var
     assert _list(mg.ad_get_marker_rank_vector(adata)) == [2, 1]
-    assert list(adata.var["marker_rank"]) == [2, 1]
+    assert "marker_rank" not in adata.var
+    assert mg.ad_get_marker_rank_vector(adata) is mg.ad_get_marker_rank_vector(adata)
     assert _list(mg.ad_get_top_marker_gene_indices(adata, markers_count=1)) == [2]
+    assert _list(mg.ad_get_top_marker_gene_names(adata, markers_count=1)) == ["B"]
 
     adata = _test_adata()
     adata.var["marker_gene"] = [False, True]

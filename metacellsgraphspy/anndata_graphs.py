@@ -23,9 +23,11 @@ from .anndata_data_sources import ad_fill_n_cells
 from .anndata_data_sources import ad_fill_pooled_fraction
 from .anndata_data_sources import ad_fill_pooled_UMIs
 from .anndata_data_sources import ad_fill_type
+from .anndata_data_sources import ad_get_default_type
 from .anndata_data_sources import ad_get_differential_expression_report
 from .anndata_data_sources import ad_get_genes_fold_matrix
 from .anndata_data_sources import ad_get_top_marker_gene_indices
+from .anndata_data_sources import ad_get_type_axes
 from .data_sources import MAXIMUM_GENE_FRACTION_FOR_GRAPHS
 from .data_sources import METACELL_POINT_SIZE_FOR_GRAPHS
 from .data_sources import SIGNIFICANT_FOLD_FOR_GRAPHS
@@ -73,6 +75,8 @@ def ad_gene_gene_graph(
     data's range for ``None``). The ``figure_title`` (if any) is the title of the whole graph. This is the ``AnnData``
     counterpart of :py:func:`~metacellsgraphspy.scatter_graphs.gene_gene_graph`.
     """
+    if entries is None:
+        entries = DEFAULT
     graph = points_graph(figure_title=figure_title)
     graph.configuration.points_title = "metacell"
     graph.configuration.same_scale = True if isinstance(same_scale, DefaultValue) else same_scale
@@ -103,18 +107,21 @@ def ad_gene_gene_graph(
     return graph
 
 
-def ad_add_gene_gene_default_colors(
-    graph: PointsGraph, adata: AnnData, *, type_property: str, type_colors_csv: str
-) -> None:
+def ad_add_gene_gene_default_colors(graph: PointsGraph, adata: AnnData) -> None:
     """
-    Add the default colors of the points (the metacells) of an :py:func:`ad_gene_gene_graph` of the ``adata``: the type
-    of each metacell, in the ``type_property`` of the ``obs`` (if it has one), colored by the ``type_colors_csv`` file.
-    This is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.scatter_graphs.add_gene_gene_default_colors`.
+    Add the default colors of the points (the metacells) of an :py:func:`ad_gene_gene_graph` of the ``adata``: the
+    default type of each metacell (see
+    :py:func:`~metacellsgraphspy.anndata_data_sources.ad_get_default_type`), if it is a type with colors. This is the
+    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.scatter_graphs.add_gene_gene_default_colors`.
     """
-    if type_property in adata.obs:
-        ad_fill_type(
-            graph.points_colors_vector_fields(), adata, type_property=type_property, type_colors_csv=type_colors_csv
-        )
+    if _has_default_type_colors(adata):
+        ad_fill_type(graph.points_colors_vector_fields(), adata)
+
+
+# Whether the default type of the ``adata`` is a type with colors, so it can color the default graphs.
+def _has_default_type_colors(adata: AnnData) -> bool:
+    default_type = ad_get_default_type(adata)
+    return default_type in ad_get_type_axes(adata) and f"{default_type}_colors" in adata.uns
 
 
 def ad_add_gene_gene_default_sizes(graph: PointsGraph, adata: AnnData) -> None:
@@ -243,6 +250,8 @@ def ad_genes_heatmap_graph(
     """
     if genes is None or isinstance(genes, DefaultValue):
         genes = ad_get_top_marker_gene_indices(adata, markers_count=TOP_MARKERS_COUNT_FOR_GRAPHS)
+    if entries is None:
+        entries = DEFAULT
     if isinstance(significant_fold, DefaultValue):
         significant_fold = SIGNIFICANT_FOLD_FOR_GRAPHS
     graph = heatmap_graph(figure_title=figure_title)
@@ -289,19 +298,13 @@ def ad_add_genes_heatmap_default_rows_annotations(graph: HeatmapGraph, adata: An
         ad_fill_is_lateral(graph.rows_annotations_colors_vector_fields(index=graph.add_rows_annotation()), adata)
 
 
-def ad_add_genes_heatmap_default_columns_annotations(
-    graph: HeatmapGraph, adata: AnnData, *, type_property: str, type_colors_csv: str
-) -> None:
+def ad_add_genes_heatmap_default_columns_annotations(graph: HeatmapGraph, adata: AnnData) -> None:
     """
     Add the default annotations of the columns (the metacells) of an :py:func:`ad_genes_heatmap_graph` of the
-    ``adata``: the type of each metacell, in the ``type_property`` of the ``obs`` (if it has one), colored by the
-    ``type_colors_csv`` file. This is the ``AnnData`` counterpart of
+    ``adata``: the default type of each metacell (see
+    :py:func:`~metacellsgraphspy.anndata_data_sources.ad_get_default_type`), if it is a type with colors. This is the
+    ``AnnData`` counterpart of
     :py:func:`~metacellsgraphspy.heatmap_graphs.add_genes_heatmap_default_columns_annotations`.
     """
-    if type_property in adata.obs:
-        ad_fill_type(
-            graph.columns_annotations_colors_vector_fields(index=graph.add_columns_annotation()),
-            adata,
-            type_property=type_property,
-            type_colors_csv=type_colors_csv,
-        )
+    if _has_default_type_colors(adata):
+        ad_fill_type(graph.columns_annotations_colors_vector_fields(index=graph.add_columns_annotation()), adata)

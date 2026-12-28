@@ -152,7 +152,9 @@ def test_get_vectors() -> None:
     assert list(mg.daf_get_n_cells_vector(daf)) == [10, 20, 30]
     assert list(mg.daf_get_total_UMIs_vector(daf, via=["block"])) == [3000, 3000, 6000]
     assert list(mg.daf_get_top_marker_gene_indices(daf, markers_count=1)) == [2]
+    assert list(mg.daf_get_top_marker_gene_names(daf, markers_count=1)) == ["B"]
     assert list(mg.daf_get_skeleton_gene_indices(daf)) == [2]
+    assert list(mg.daf_get_skeleton_gene_names(daf)) == ["B"]
     assert list(mg.daf_get_boolean_vector(daf, axis="gene", property="is_skeleton")) == [False, True, False]
     assert list(mg.daf_get_is_skeleton_vector(daf)) == [False, True, False]
     assert list(mg.daf_get_axis_entries_vector(daf, axis="gene", entries=mg.daf_get_is_skeleton_vector(daf))) == ["B"]
@@ -191,6 +193,33 @@ def test_type_axes() -> None:
     assert graph.configuration.points.colors.title == "type"
 
 
+def test_default_type() -> None:
+    """
+    The type data sources use the ``default_type`` scalar's property, unless given a ``type_property``.
+    """
+    daf = _test_daf()
+    assert mg.daf_get_default_type(daf) == "type"
+    daf.add_axis("subtype", ["X", "Y"])
+    daf.set_vector("subtype", "color", np.array(["cyan", "pink"], dtype=str))
+    daf.set_vector("metacell", "subtype", np.array(["X", "", "Y"], dtype=str))
+    daf.set_scalar("default_type", "subtype")
+    assert mg.daf_get_default_type(daf) == "subtype"
+    assert mg.daf_get_type_axes(daf, axis="metacell") == ["subtype"]
+    assert list(mg.daf_get_type_vector(daf)) == ["X", "", "Y"]
+    assert list(mg.daf_get_type_vector(daf, type_property="type")) == ["T1", "T2", ""]
+    assert mg.daf_get_type_colors(daf) == {"X": "cyan", "Y": "pink", "": "grey"}
+    assert mg.daf_get_type_colors(daf, type_property="type") == {"T1": "red", "T2": "blue", "": "grey"}
+    graph = sg.points_graph()
+    mg.daf_fill_type(graph.points_colors_vector_fields(), daf)
+    assert _list(graph.data.points.colors.vector) == ["X", "", "Y"]
+    assert graph.configuration.points.colors.title == "subtype"
+    graph = sg.points_graph()
+    mg.daf_fill_type(graph.points_colors_vector_fields(), daf, type_property="type")
+    assert _list(graph.data.points.colors.vector) == ["T1", "T2", ""]
+    assert _palette(graph.configuration.points.colors.palette) == {"T1": "red", "T2": "blue", "": "grey"}
+    assert graph.configuration.points.colors.title == "type"
+
+
 def test_get_correlated_genes() -> None:
     """
     The genes most correlated (or anti-correlated) with a marker gene, and its correlations.
@@ -209,6 +238,8 @@ def test_get_correlated_genes() -> None:
     ]
     assert list(mg.daf_get_most_correlated_gene_indices(daf, gene="B", genes_count=1)) == [1]
     assert list(mg.daf_get_most_correlated_gene_indices(daf, gene="A", genes_count=2, is_anti_correlated=True)) == [3]
+    assert list(mg.daf_get_most_correlated_gene_names(daf, gene="B", genes_count=1)) == ["A"]
+    assert list(mg.daf_get_most_correlated_gene_names(daf, gene="A", genes_count=2, is_anti_correlated=True)) == ["C"]
     assert mg.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS == 200
 
 
@@ -239,6 +270,30 @@ def test_get_matrices() -> None:
         daf, query="@ gene @ metacell :: linear_fraction", column_entries=[True, False, True]
     )
     assert matrix.shape == (3, 2)
+
+
+def test_is_significant_gene_vector() -> None:
+    """
+    The genes with a significant fold in some entry, as a mask of the rows of the fold matrix. ``A`` and ``B`` reach
+    a fold of 1 (half the median, or twice it), and ``C`` is flat.
+    """
+    daf = _test_daf()
+    daf.set_matrix(
+        "gene",
+        "metacell",
+        "log_linear_fraction",
+        np.log2(np.array([[0.1, 0.2, 0.3], [0.3, 0.2, 0.1], [0.5, 0.5, 0.5]], dtype="float32", order="F")),
+    )
+    assert list(mg.daf_get_is_significant_gene_vector(daf, significant_fold=0.9, minimal_fold=0.5)) == [
+        True,
+        True,
+        False,
+    ]
+    assert list(
+        mg.daf_get_is_significant_gene_vector(daf, genes=["C", "A"], significant_fold=0.9, minimal_fold=0.5)
+    ) == [False, True]
+    with pytest.raises(Exception, match="no gene"):
+        mg.daf_get_is_significant_gene_vector(daf, significant_fold=1.5, minimal_fold=0.5)
 
 
 def test_fill_a_heatmap_graph() -> None:
@@ -500,6 +555,7 @@ def test_differential_expression_report() -> None:
     daf.set_vector("gene", "is_lateral", np.array([False, True, False]))
     assert list(mg.daf_get_is_pertinent_marker_vector(daf)) == [True, False, True]
     assert list(mg.daf_get_pertinent_marker_gene_indices(daf)) == [1, 3]
+    assert list(mg.daf_get_pertinent_marker_gene_names(daf)) == ["A", "C"]
 
     report = mg.daf_get_differential_expression_report(daf, x_entries=["M1", "M2"], y_entries=["M3"])
     assert isinstance(report, pd.DataFrame)

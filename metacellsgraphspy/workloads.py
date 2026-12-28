@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 from anndata import AnnData  # type: ignore
 
+from .anndata_data_sources import ad_embed_type_colors
 from .anndata_data_sources import ad_fill_gene_expression
 from .anndata_data_sources import ad_fill_is_excluded
 from .anndata_data_sources import ad_fill_is_marker
@@ -168,9 +169,11 @@ def _run_anndata_workload(directory: str) -> None:
     type_colors_csv = os.path.join(directory, "type_colors.csv")
     with open(type_colors_csv, "w", encoding="utf8") as file:
         file.write("type,color\nT1,red\nT2,blue\n")
+    ad_embed_type_colors(adata, type_colors_csv, "cell_type")
+    adata.uns["default_type"] = "cell_type"
 
     points = ad_gene_gene_graph(adata, x_gene="A", y_gene="B")
-    ad_add_gene_gene_default_colors(points, adata, type_property="cell_type", type_colors_csv=type_colors_csv)
+    ad_add_gene_gene_default_colors(points, adata)
     ad_add_gene_gene_default_sizes(points, adata)
     ad_fill_total_UMIs(points.points_entities(), adata)
     ad_fill_gene_expression(points.points_entities(), adata, gene="C")
@@ -190,9 +193,7 @@ def _run_anndata_workload(directory: str) -> None:
         ad_genes_heatmap_graph(adata, genes=ad_get_top_marker_gene_indices(adata, markers_count=2)),
     ):
         ad_add_genes_heatmap_default_rows_annotations(heatmap, adata)
-        ad_add_genes_heatmap_default_columns_annotations(
-            heatmap, adata, type_property="cell_type", type_colors_csv=type_colors_csv
-        )
+        ad_add_genes_heatmap_default_columns_annotations(heatmap, adata)
         annotation = heatmap.rows_annotations_colors_vector_fields(index=heatmap.add_rows_annotation())
         ad_fill_is_marker(annotation, adata)
         annotation = heatmap.rows_annotations_colors_vector_fields(index=heatmap.add_rows_annotation())

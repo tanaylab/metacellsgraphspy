@@ -11,6 +11,7 @@ something the notebook can display - which is a ``somegraphspy`` graph rather th
 
 import dafpy as dp
 import numpy as np
+import pandas as pd
 import somegraphspy as sg
 from somegraphspy import SeriesBarsGraph
 
@@ -99,6 +100,23 @@ def test_genes_count() -> None:
     bars_names = graph.data.bars.names
     assert bars_names is not None
     assert list(bars_names) == ["A"]
+
+
+def test_changed_genes_report() -> None:
+    """
+    The rows the graphs show come back as a ``pandas`` frame, most changed gene last.
+    """
+    daf, base_daf = _test_dafs()
+    report = mg.sharpened_get_changed_genes_report(daf=daf, base_daf=base_daf, by_improved=True)
+    assert isinstance(report, pd.DataFrame)
+    assert list(report["gene"]) == ["B", "A"]
+    assert list(mg.sharpened_get_changed_genes_report(daf=daf, base_daf=base_daf, by_improved=False)["gene"]) == [
+        "A",
+        "B",
+    ]
+    assert list(
+        mg.sharpened_get_changed_genes_report(daf=daf, base_daf=base_daf, genes_count=1, by_improved=True)["gene"]
+    ) == ["A"]
 
 
 def test_figure_title() -> None:
