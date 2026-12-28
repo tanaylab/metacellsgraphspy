@@ -42,7 +42,7 @@ def genes_heatmap_graph(
     :py:obj:`~metacellsgraphspy.data_sources.TOP_MARKERS_COUNT_FOR_GRAPHS` strongest markers) in each of the
     ``entries`` of the ``axis`` (by default, the metacells), as the fold factor of the gene from its median across the
     entries. Unless the ``significant_fold`` is ``None``, the folds are pruned (see
-    :py:func:`~metacellsgraphspy.data_sources.get_genes_fold_matrix`), and the genes with no significant fold are
+    :py:func:`~metacellsgraphspy.data_sources.daf_get_genes_fold_matrix`), and the genes with no significant fold are
     hidden. The ``figure_title`` (if any) is the title of the whole graph. See the Julia
     :jl:`documentation <heatmap_graphs.html#MetacellsGraphs.HeatmapGraphs.genes_heatmap_graph>`
     for details.

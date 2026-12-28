@@ -58,9 +58,9 @@ from .data_sources import FOLD_HOVER_FORMAT_FOR_GRAPHS
 from .data_sources import MINIMAL_FOLD_FOR_GRAPHS
 from .data_sources import SIGNIFICANT_FOLD_FOR_GRAPHS
 from .data_sources import Entries
-from .data_sources import fill_gene_expression
-from .data_sources import fill_genes_expression_matrix
-from .data_sources import fill_pooled_fraction
+from .data_sources import daf_fill_gene_expression
+from .data_sources import daf_fill_genes_expression_matrix
+from .data_sources import daf_fill_pooled_fraction
 from .data_sources import function_default
 from .data_sources import get_differential_expression_report_of_UMIs
 from .data_sources import put_boolean_values
@@ -130,13 +130,13 @@ def ad_fill_gene_expression(
     ``<gene> percent`` (or ``<gene> fraction``). The default ``hover_format`` is
     :py:obj:`~metacellsgraphspy.data_sources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS` (or
     :py:obj:`~metacellsgraphspy.data_sources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS`). This is the ``AnnData``
-    counterpart of :py:func:`~metacellsgraphspy.data_sources.fill_gene_expression`.
+    counterpart of :py:func:`~metacellsgraphspy.data_sources.daf_fill_gene_expression`.
     """
     is_percent: bool = (
-        function_default(fill_gene_expression, "percent") if isinstance(percent, DefaultValue) else percent
+        function_default(daf_fill_gene_expression, "percent") if isinstance(percent, DefaultValue) else percent
     )
     shown_log_base: LogBase | None = (
-        function_default(fill_gene_expression, "log_base") if isinstance(log_base, DefaultValue) else log_base
+        function_default(daf_fill_gene_expression, "log_base") if isinstance(log_base, DefaultValue) else log_base
     )
     if isinstance(title, DefaultValue):
         title = f"{gene} percent" if is_percent else f"{gene} fraction"
@@ -169,7 +169,7 @@ def ad_get_gene_expression_vector(
     Get the vector of the ``gene`` expression level per each of the ``entries`` of the ``adata``, from ``X`` as it is
     stored. In a metacells ``AnnData`` this is typically a geometric mean of the fractions of the cells, rather than a
     linear fraction. This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.data_sources.get_gene_expression_vector`.
+    :py:func:`~metacellsgraphspy.data_sources.daf_get_gene_expression_vector`.
     """
 
     def compute() -> np.ndarray:
@@ -205,13 +205,15 @@ def ad_fill_genes_expression_matrix(
     and the columns. The default ``title`` is ``percent`` (or ``fraction``). The default ``hover_format`` is
     :py:obj:`~metacellsgraphspy.data_sources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS` (or
     :py:obj:`~metacellsgraphspy.data_sources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS`). This is the ``AnnData``
-    counterpart of :py:func:`~metacellsgraphspy.data_sources.fill_genes_expression_matrix`.
+    counterpart of :py:func:`~metacellsgraphspy.data_sources.daf_fill_genes_expression_matrix`.
     """
     is_percent: bool = (
-        function_default(fill_genes_expression_matrix, "percent") if isinstance(percent, DefaultValue) else percent
+        function_default(daf_fill_genes_expression_matrix, "percent") if isinstance(percent, DefaultValue) else percent
     )
     shown_log_base: LogBase | None = (
-        function_default(fill_genes_expression_matrix, "log_base") if isinstance(log_base, DefaultValue) else log_base
+        function_default(daf_fill_genes_expression_matrix, "log_base")
+        if isinstance(log_base, DefaultValue)
+        else log_base
     )
     if isinstance(title, DefaultValue):
         title = "percent" if is_percent else "fraction"
@@ -251,7 +253,7 @@ def ad_get_genes_expression_matrix(
     Get the expression level of each of the ``genes`` (the rows) in each of the ``entries`` (the columns) of the
     ``adata``, from ``X`` as it is stored. In a metacells ``AnnData`` this is typically a geometric mean of the
     fractions of the cells, rather than a linear fraction. This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.data_sources.get_genes_expression_matrix`.
+    :py:func:`~metacellsgraphspy.data_sources.daf_get_genes_expression_matrix`.
     """
 
     def compute() -> np.ndarray:
@@ -288,7 +290,7 @@ def ad_fill_genes_fold_matrix(
     the ratios the folds stand for (2 to the power of the fold), and the hovers add each fold. The default ``title`` is
     ``fold from median``. The default ``hover_format`` is
     :py:obj:`~metacellsgraphspy.data_sources.FOLD_HOVER_FORMAT_FOR_GRAPHS`. This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.data_sources.fill_genes_fold_matrix`.
+    :py:func:`~metacellsgraphspy.data_sources.daf_fill_genes_fold_matrix`.
     """
     if isinstance(title, DefaultValue):
         title = "fold from median"
@@ -326,7 +328,7 @@ def ad_get_genes_fold_matrix(
     :py:func:`ad_get_genes_expression_matrix`), regularized as ``Metacells`` does
     (``GENE_FRACTION_REGULARIZATION_FOR_METACELLS``), minus its median. Unless the ``significant_fold`` is ``None``, the
     folds are pruned gene by gene, as there. A ``minimal_fold`` above the ``significant_fold`` is an error. This is the
-    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_genes_fold_matrix`.
+    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.daf_get_genes_fold_matrix`.
     """
     if isinstance(significant_fold, DefaultValue):
         significant_fold = SIGNIFICANT_FOLD_FOR_GRAPHS
@@ -379,7 +381,7 @@ def ad_get_differential_expression_report(
     Otherwise, the report is computed by
     :py:func:`~metacellsgraphspy.data_sources.get_differential_expression_report_of_UMIs`, the same way as for a
     ``Daf``. The lateral genes are the ``lateral_gene`` of the ``var``. This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.data_sources.get_differential_expression_report`.
+    :py:func:`~metacellsgraphspy.data_sources.daf_get_differential_expression_report`.
     """
     if isinstance(genes, DefaultValue):
         genes = ad_get_is_marker_vector(adata)
@@ -461,7 +463,7 @@ def ad_get_top_marker_gene_indices(adata: AnnData, *, markers_count: int) -> np.
     """
     Get the (1-based) indices of the ``markers_count`` strongest marker genes of the ``adata`` (see
     :py:func:`ad_get_marker_rank_vector`), to pass as the ``genes`` of another data source. This is the ``AnnData``
-    counterpart of :py:func:`~metacellsgraphspy.data_sources.get_top_marker_gene_indices`.
+    counterpart of :py:func:`~metacellsgraphspy.data_sources.daf_get_top_marker_gene_indices`.
     """
     assert markers_count > 0
     marker_rank_per_gene = ad_get_marker_rank_vector(adata)
@@ -488,7 +490,7 @@ def ad_fill_type(
     Fill the ``sinks`` with the ``type_property`` of each of the ``entries`` of the ``adata``, colored by the
     ``type_colors_csv`` file, and name the entities after the ``entries``. The default ``title`` is ``type``. See
     :py:func:`ad_get_type_vector` and :py:func:`ad_get_type_colors` for details. This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.data_sources.fill_type`.
+    :py:func:`~metacellsgraphspy.data_sources.daf_fill_type`.
     """
     if isinstance(title, DefaultValue):
         title = "type"
@@ -508,7 +510,8 @@ def ad_get_type_vector(
 ) -> np.ndarray:
     """
     Get the ``type_property`` of the ``obs`` of each of the ``entries`` of the ``adata``. A missing type is returned as
-    the empty string. This is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_type_vector`.
+    the empty string. This is the ``AnnData`` counterpart of
+    :py:func:`~metacellsgraphspy.data_sources.daf_get_type_vector`.
     """
 
     def compute() -> np.ndarray:
@@ -531,7 +534,7 @@ def ad_get_type_colors(
     ``empty_type_color`` (by default, :py:obj:`~somegraphspy.EMPTY_CATEGORY_COLOR`) for entries with no
     type (the empty string), unless it is ``None``. The file has a header line. Its first column is the type and its
     second column is the color. The names of the columns don't matter. This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.data_sources.get_type_colors`.
+    :py:func:`~metacellsgraphspy.data_sources.daf_get_type_colors`.
     """
     frame = pd.read_csv(type_colors_csv, dtype=str, keep_default_na=False)
     color_per_type = dict(zip(frame.iloc[:, 0], frame.iloc[:, 1]))
@@ -552,7 +555,7 @@ def ad_get_is_in_categories_vector(
     Get whether the category ``property`` of the ``obs`` of each metacell of the ``adata`` (e.g., its type) is one of
     the ``categories``, as a mask to pass as the ``entries`` of another data source. A missing value is the empty
     string. Each of the ``categories`` must occur in the column. This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.data_sources.get_is_in_categories_vector`.
+    :py:func:`~metacellsgraphspy.data_sources.daf_get_is_in_categories_vector`.
     """
 
     def compute() -> np.ndarray:
@@ -581,7 +584,7 @@ def ad_fill_umap(
     """
     Fill the ``sinks`` with the UMAP ``coordinate`` (``x`` or ``y``) of each of the ``entries`` of the ``adata``, and
     name the entities after the ``entries``. The default ``title`` is ``umap_x`` (or ``umap_y``). This is the
-    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.fill_umap`.
+    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.daf_fill_umap`.
     """
     if isinstance(title, DefaultValue):
         title = f"umap_{coordinate}"
@@ -596,7 +599,7 @@ def ad_get_umap_vector(
 ) -> np.ndarray:
     """
     Get the UMAP ``coordinate`` (the ``x`` or ``y`` of the ``obs``) of each of the ``entries`` of the ``adata``. This is
-    the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_umap_vector`.
+    the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.daf_get_umap_vector`.
     """
     return _memoized(
         ad_get_umap_vector,
@@ -619,7 +622,7 @@ def ad_fill_total_UMIs(  # pylint: disable=invalid-name
     """
     Fill the ``sinks`` with the total UMIs of each of the ``entries`` of the ``adata``, shown as a size, and name the
     entities after the ``entries``. The default ``title`` is ``total_UMIs``. This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.data_sources.fill_total_UMIs`.
+    :py:func:`~metacellsgraphspy.data_sources.daf_fill_total_UMIs`.
     """
     if isinstance(title, DefaultValue):
         title = "total_UMIs"
@@ -640,7 +643,7 @@ def ad_get_total_UMIs_vector(  # pylint: disable=invalid-name
 ) -> np.ndarray:
     """
     Get the total UMIs (the ``total_umis`` of the ``obs``) of each of the ``entries`` of the ``adata``. This is the
-    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_total_UMIs_vector`.
+    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.daf_get_total_UMIs_vector`.
     """
     return _memoized(
         ad_get_total_UMIs_vector,
@@ -663,7 +666,7 @@ def ad_fill_n_cells(
     """
     Fill the ``sinks`` with the number of cells of each of the ``entries`` of the ``adata``, shown as a size, and name
     the entities after the ``entries``. The default ``title`` is ``n_cells``. This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.data_sources.fill_n_cells`.
+    :py:func:`~metacellsgraphspy.data_sources.daf_fill_n_cells`.
     """
     if isinstance(title, DefaultValue):
         title = "n_cells"
@@ -682,7 +685,7 @@ def ad_fill_n_cells(
 def ad_get_n_cells_vector(adata: AnnData, *, entries: Entries | None | DefaultValue = DEFAULT) -> np.ndarray:
     """
     Get the number of cells (the ``grouped`` of the ``obs``) of each of the ``entries`` of the ``adata``. This is the
-    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_n_cells_vector`.
+    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.daf_get_n_cells_vector`.
     """
     return _memoized(
         ad_get_n_cells_vector,
@@ -707,7 +710,7 @@ def ad_fill_pooled_UMIs(  # pylint: disable=invalid-name
     Fill the ``sinks`` with the estimated UMIs of each of the gene ``entries`` of the ``adata``, pooled over the
     ``pooled_entries`` of its metacells (by default, all of them), shown as a size, and name the entities after the
     ``entries``. The default ``title`` is ``pooled UMIs``. This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.data_sources.fill_pooled_UMIs`.
+    :py:func:`~metacellsgraphspy.data_sources.daf_fill_pooled_UMIs`.
     """
     if isinstance(title, DefaultValue):
         title = "pooled UMIs"
@@ -733,7 +736,7 @@ def ad_get_pooled_UMIs_vector(  # pylint: disable=invalid-name
     Get the estimated UMIs of each of the gene ``entries`` of the ``adata``, pooled over the ``pooled_entries`` of its
     metacells (by default, all of them). The UMIs of a gene in a metacell are estimated as its ``X`` times the
     metacell's ``total_umis`` (of the ``obs``), as in :py:func:`ad_get_differential_expression_report`. This is the
-    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_pooled_UMIs_vector`.
+    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.daf_get_pooled_UMIs_vector`.
     """
 
     def compute() -> np.ndarray:
@@ -767,13 +770,13 @@ def ad_fill_pooled_fraction(
     over the ``pooled_entries`` of its metacells (see :py:func:`ad_get_pooled_fraction_vector`), shown on a log scale of
     the ``log_base`` (10 by default, or linear for ``None``), as percents if ``percent`` (by default), and name the
     entities after the ``entries``. The default ``title`` is ``pooled percent`` (or ``pooled fraction``). This is the
-    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.fill_pooled_fraction`.
+    ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.daf_fill_pooled_fraction`.
     """
     is_percent: bool = (
-        function_default(fill_pooled_fraction, "percent") if isinstance(percent, DefaultValue) else percent
+        function_default(daf_fill_pooled_fraction, "percent") if isinstance(percent, DefaultValue) else percent
     )
     shown_log_base: LogBase | None = (
-        function_default(fill_pooled_fraction, "log_base") if isinstance(log_base, DefaultValue) else log_base
+        function_default(daf_fill_pooled_fraction, "log_base") if isinstance(log_base, DefaultValue) else log_base
     )
     if isinstance(title, DefaultValue):
         title = "pooled percent" if is_percent else "pooled fraction"
@@ -809,7 +812,7 @@ def ad_get_pooled_fraction_vector(
     Get the estimated expression level of each of the gene ``entries`` of the ``adata``, pooled over the
     ``pooled_entries`` of its metacells (by default, all of them): its estimated pooled UMIs (see
     :py:func:`ad_get_pooled_UMIs_vector`) divided by the sum of the ``total_umis`` (of the ``obs``) of these metacells.
-    This is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_pooled_fraction_vector`.
+    This is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.daf_get_pooled_fraction_vector`.
     """
 
     def compute() -> np.ndarray:
@@ -837,7 +840,7 @@ def ad_fill_is_lateral(
     """
     Fill the ``sinks`` with whether each of the gene ``entries`` of the ``adata`` is lateral, and name the entities
     after the ``entries``. The default ``title`` is ``is_lateral``. This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.data_sources.fill_is_lateral`.
+    :py:func:`~metacellsgraphspy.data_sources.daf_fill_is_lateral`.
     """
     if isinstance(title, DefaultValue):
         title = "is_lateral"
@@ -847,7 +850,7 @@ def ad_fill_is_lateral(
 def ad_get_is_lateral_vector(adata: AnnData, *, entries: Entries | None | DefaultValue = DEFAULT) -> np.ndarray:
     """
     Get whether each of the gene ``entries`` of the ``adata`` is lateral (the ``lateral_gene`` of the ``var``). This is
-    the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_is_lateral_vector`.
+    the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.daf_get_is_lateral_vector`.
     """
     return _var_flag_vector(adata, column="lateral_gene", entries=entries)
 
@@ -863,7 +866,7 @@ def ad_fill_is_excluded(
     """
     Fill the ``sinks`` with whether each of the gene ``entries`` of the ``adata`` is excluded, and name the entities
     after the ``entries``. The default ``title`` is ``is_excluded``. This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.data_sources.fill_is_excluded`.
+    :py:func:`~metacellsgraphspy.data_sources.daf_fill_is_excluded`.
     """
     if isinstance(title, DefaultValue):
         title = "is_excluded"
@@ -873,7 +876,7 @@ def ad_fill_is_excluded(
 def ad_get_is_excluded_vector(adata: AnnData, *, entries: Entries | None | DefaultValue = DEFAULT) -> np.ndarray:
     """
     Get whether each of the gene ``entries`` of the ``adata`` is excluded (the ``excluded_gene`` of the ``var``). This
-    is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_is_excluded_vector`.
+    is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.daf_get_is_excluded_vector`.
     """
     return _var_flag_vector(adata, column="excluded_gene", entries=entries)
 
@@ -889,7 +892,7 @@ def ad_fill_is_marker(
     """
     Fill the ``sinks`` with whether each of the gene ``entries`` of the ``adata`` is a marker gene, and name the
     entities after the ``entries``. The default ``title`` is ``is_marker``. This is the ``AnnData`` counterpart of
-    :py:func:`~metacellsgraphspy.data_sources.fill_is_marker`.
+    :py:func:`~metacellsgraphspy.data_sources.daf_fill_is_marker`.
     """
     if isinstance(title, DefaultValue):
         title = "is_marker"
@@ -899,7 +902,7 @@ def ad_fill_is_marker(
 def ad_get_is_marker_vector(adata: AnnData, *, entries: Entries | None | DefaultValue = DEFAULT) -> np.ndarray:
     """
     Get whether each of the gene ``entries`` of the ``adata`` is a marker gene (the ``marker_gene`` of the ``var``).
-    This is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.get_is_marker_vector`.
+    This is the ``AnnData`` counterpart of :py:func:`~metacellsgraphspy.data_sources.daf_get_is_marker_vector`.
     """
     return _var_flag_vector(adata, column="marker_gene", entries=entries)
 
@@ -910,7 +913,7 @@ def ad_get_is_pertinent_marker_vector(
     """
     Get whether each of the gene ``entries`` of the ``adata`` is a pertinent marker gene: a marker gene (the
     ``marker_gene`` of the ``var``) which isn't lateral (the ``lateral_gene`` of the ``var``). This is the ``AnnData``
-    counterpart of :py:func:`~metacellsgraphspy.data_sources.get_is_pertinent_marker_vector`.
+    counterpart of :py:func:`~metacellsgraphspy.data_sources.daf_get_is_pertinent_marker_vector`.
     """
     is_marker_per_gene = _var_flag_vector(adata, column="marker_gene", entries=entries)
     is_lateral_per_gene = _var_flag_vector(adata, column="lateral_gene", entries=entries)

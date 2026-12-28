@@ -91,13 +91,13 @@ def test_function_default() -> None:
     The defaults of the data sources are read from their Julia functions, with enums as their Python enums. A default
     which depends on other parameters is an error.
     """
-    assert mg.function_default(mg.fill_n_cells, "show_legend") is True
-    assert mg.function_default(mg.fill_n_cells, "log_base") == sg.LogBase.Log10Base
-    assert mg.function_default(mg.fill_is_lateral, "show_legend") is False
-    assert mg.function_default(mg.fill_gene_expression, "log_base") == sg.LogBase.Log10Base
-    assert mg.function_default(mg.fill_gene_expression, "percent") is True
+    assert mg.function_default(mg.daf_fill_n_cells, "show_legend") is True
+    assert mg.function_default(mg.daf_fill_n_cells, "log_base") == sg.LogBase.Log10Base
+    assert mg.function_default(mg.daf_fill_is_lateral, "show_legend") is False
+    assert mg.function_default(mg.daf_fill_gene_expression, "log_base") == sg.LogBase.Log10Base
+    assert mg.function_default(mg.daf_fill_gene_expression, "percent") is True
     with pytest.raises(Exception, match="no parameter"):
-        mg.function_default(mg.fill_gene_expression, "title")
+        mg.function_default(mg.daf_fill_gene_expression, "title")
 
 
 def test_fill_a_points_graph() -> None:
@@ -106,9 +106,9 @@ def test_fill_a_points_graph() -> None:
     """
     daf = _test_daf()
     graph = sg.points_graph()
-    mg.fill_gene_expression(graph.x_axis_vector_fields(), daf, gene="A")
-    mg.fill_gene_expression(graph.y_axis_vector_fields(), daf, gene="B")
-    mg.fill_type(graph.points_colors_vector_fields(), daf)
+    mg.daf_fill_gene_expression(graph.x_axis_vector_fields(), daf, gene="A")
+    mg.daf_fill_gene_expression(graph.y_axis_vector_fields(), daf, gene="B")
+    mg.daf_fill_type(graph.points_colors_vector_fields(), daf)
     graph.validate()
 
     assert _list(graph.data.x.vector) == [np.float32(0.1), np.float32(0.2), np.float32(0.3)]
@@ -126,7 +126,7 @@ def test_fill_several_sinks() -> None:
     """
     daf = _test_daf()
     graph = sg.points_graph()
-    mg.fill_n_cells([graph.x_axis_vector_fields(), graph.points_colors_vector_fields()], daf)
+    mg.daf_fill_n_cells([graph.x_axis_vector_fields(), graph.points_colors_vector_fields()], daf)
     sg.put_vector_mask_data(graph.points_entities(), [True, False, True])
     sg.put_vector_order_data(graph.points_entities(), [3, 1, 2])
     assert _list(graph.data.x.vector) == [10, 20, 30]
@@ -142,26 +142,26 @@ def test_get_vectors() -> None:
     The vector getters return ``numpy`` arrays, whatever the data type.
     """
     daf = _test_daf()
-    assert list(mg.get_axis_entries_vector(daf, axis="metacell", entries=[3, 1])) == ["M3", "M1"]
-    assert list(mg.get_axis_vector(daf, axis="metacell", query_suffix=": block")) == ["B1", "B1", "B2"]
-    assert list(mg.get_block_vector(daf)) == ["B1", "B1", "B2"]
-    assert list(mg.get_block_colors(daf)) == ["B1", "B2", ""]
-    assert mg.get_block_colors(daf)[""] == "grey"
-    assert list(mg.get_type_vector(daf, entries=["M1", "M3"])) == ["T1", ""]
-    assert mg.get_type_colors(daf) == {"T1": "red", "T2": "blue", "": "grey"}
-    assert list(mg.get_n_cells_vector(daf)) == [10, 20, 30]
-    assert list(mg.get_total_UMIs_vector(daf, via=["block"])) == [3000, 3000, 6000]
-    assert list(mg.get_top_marker_gene_indices(daf, markers_count=1)) == [2]
-    assert list(mg.get_skeleton_gene_indices(daf)) == [2]
-    assert list(mg.get_boolean_vector(daf, axis="gene", property="is_skeleton")) == [False, True, False]
-    assert list(mg.get_is_skeleton_vector(daf)) == [False, True, False]
-    assert list(mg.get_axis_entries_vector(daf, axis="gene", entries=mg.get_is_skeleton_vector(daf))) == ["B"]
-    assert list(mg.get_size_vector(daf, axis="metacell", property="n_cells")) == [10, 20, 30]
-    assert list(mg.get_category_vector(daf, axis="metacell", property="type")) == ["T1", "T2", ""]
-    assert mg.get_category_colors(daf, axis="type") == mg.get_type_colors(daf)
-    assert list(mg.get_vector_query(daf, query="@ metacell : n_cells", entries=["M2"])) == [20]
-    assert list(mg.get_vector_query(daf, query="@ metacell : n_cells", entries=[False, True, False])) == [20]
-    assert list(mg.get_vector_query(daf, query="@ metacell : n_cells")) == [10, 20, 30]
+    assert list(mg.daf_get_axis_entries_vector(daf, axis="metacell", entries=[3, 1])) == ["M3", "M1"]
+    assert list(mg.daf_get_axis_vector(daf, axis="metacell", query_suffix=": block")) == ["B1", "B1", "B2"]
+    assert list(mg.daf_get_block_vector(daf)) == ["B1", "B1", "B2"]
+    assert list(mg.daf_get_block_colors(daf)) == ["B1", "B2", ""]
+    assert mg.daf_get_block_colors(daf)[""] == "grey"
+    assert list(mg.daf_get_type_vector(daf, entries=["M1", "M3"])) == ["T1", ""]
+    assert mg.daf_get_type_colors(daf) == {"T1": "red", "T2": "blue", "": "grey"}
+    assert list(mg.daf_get_n_cells_vector(daf)) == [10, 20, 30]
+    assert list(mg.daf_get_total_UMIs_vector(daf, via=["block"])) == [3000, 3000, 6000]
+    assert list(mg.daf_get_top_marker_gene_indices(daf, markers_count=1)) == [2]
+    assert list(mg.daf_get_skeleton_gene_indices(daf)) == [2]
+    assert list(mg.daf_get_boolean_vector(daf, axis="gene", property="is_skeleton")) == [False, True, False]
+    assert list(mg.daf_get_is_skeleton_vector(daf)) == [False, True, False]
+    assert list(mg.daf_get_axis_entries_vector(daf, axis="gene", entries=mg.daf_get_is_skeleton_vector(daf))) == ["B"]
+    assert list(mg.daf_get_size_vector(daf, axis="metacell", property="n_cells")) == [10, 20, 30]
+    assert list(mg.daf_get_category_vector(daf, axis="metacell", property="type")) == ["T1", "T2", ""]
+    assert mg.daf_get_category_colors(daf, axis="type") == mg.daf_get_type_colors(daf)
+    assert list(mg.daf_get_vector_query(daf, query="@ metacell : n_cells", entries=["M2"])) == [20]
+    assert list(mg.daf_get_vector_query(daf, query="@ metacell : n_cells", entries=[False, True, False])) == [20]
+    assert list(mg.daf_get_vector_query(daf, query="@ metacell : n_cells")) == [10, 20, 30]
 
 
 def test_type_axes() -> None:
@@ -174,16 +174,16 @@ def test_type_axes() -> None:
     daf.set_vector("system", "color", np.array(["green", "purple"], dtype=str))
     daf.set_vector("type", "system", np.array(["S1", "S2"], dtype=str))
     daf.set_scalar("system_is_type_group", True)
-    assert mg.get_type_axes(daf, axis="metacell") == ["type"]
-    assert mg.get_type_group_axes(daf, type_axis="type") == ["system"]
+    assert mg.daf_get_type_axes(daf, axis="metacell") == ["type"]
+    assert mg.daf_get_type_group_axes(daf, type_axis="type") == ["system"]
     assert list(
-        mg.get_focused_type_vector(daf, axis="metacell", type_axis="type", group_axis="system", group="S1")
+        mg.daf_get_focused_type_vector(daf, axis="metacell", type_axis="type", group_axis="system", group="S1")
     ) == ["T1", "S2", ""]
-    assert mg.get_focused_type_colors(
+    assert mg.daf_get_focused_type_colors(
         daf, type_axis="type", group_axis="system", group="S1", color_other_groups=True
     ) == {"T1": "red", "S2": "purple", "": "grey"}
     graph = sg.points_graph()
-    mg.fill_focused_type(
+    mg.daf_fill_focused_type(
         graph.points_colors_vector_fields(), daf, axis="metacell", type_axis="type", group_axis="system", group="S1"
     )
     assert _list(graph.data.points.colors.vector) == ["T1", "S2", ""]
@@ -202,13 +202,13 @@ def test_get_correlated_genes() -> None:
         "correlation_between_markers",
         np.array([[1.0, 0.5, -0.3], [0.5, 1.0, 0.2], [-0.3, 0.2, 1.0]], dtype="float32", order="F"),
     )
-    assert list(mg.get_gene_markers_correlation_vector(daf, gene="A")) == [
+    assert list(mg.daf_get_gene_markers_correlation_vector(daf, gene="A")) == [
         np.float32(1.0),
         np.float32(0.5),
         np.float32(-0.3),
     ]
-    assert list(mg.get_most_correlated_gene_indices(daf, gene="B", genes_count=1)) == [1]
-    assert list(mg.get_most_correlated_gene_indices(daf, gene="A", genes_count=2, is_anti_correlated=True)) == [3]
+    assert list(mg.daf_get_most_correlated_gene_indices(daf, gene="B", genes_count=1)) == [1]
+    assert list(mg.daf_get_most_correlated_gene_indices(daf, gene="A", genes_count=2, is_anti_correlated=True)) == [3]
     assert mg.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS == 200
 
 
@@ -226,16 +226,18 @@ def test_get_matrices() -> None:
     The matrix getters return ``numpy`` matrices, with the rows and columns as Julia has them.
     """
     daf = _test_daf()
-    matrix = mg.get_genes_expression_matrix(daf, genes=["A", "C"], entries=["M1"])
+    matrix = mg.daf_get_genes_expression_matrix(daf, genes=["A", "C"], entries=["M1"])
     assert matrix.shape == (2, 1)
     assert list(matrix[:, 0]) == [np.float32(0.1), np.float32(0.5)]
 
-    matrix = mg.get_axes_matrix(daf, rows_axis="gene", columns_axis="metacell", query_suffix=":: linear_fraction")
+    matrix = mg.daf_get_axes_matrix(daf, rows_axis="gene", columns_axis="metacell", query_suffix=":: linear_fraction")
     assert matrix.shape == (3, 3)
 
-    matrix = mg.get_matrix_query(daf, query="@ gene @ metacell :: linear_fraction", row_entries=["C"])
+    matrix = mg.daf_get_matrix_query(daf, query="@ gene @ metacell :: linear_fraction", row_entries=["C"])
     assert matrix.shape == (1, 3)
-    matrix = mg.get_matrix_query(daf, query="@ gene @ metacell :: linear_fraction", column_entries=[True, False, True])
+    matrix = mg.daf_get_matrix_query(
+        daf, query="@ gene @ metacell :: linear_fraction", column_entries=[True, False, True]
+    )
     assert matrix.shape == (3, 2)
 
 
@@ -245,9 +247,9 @@ def test_fill_a_heatmap_graph() -> None:
     """
     daf = _test_daf()
     graph = sg.heatmap_graph()
-    mg.fill_genes_expression_matrix(graph.entries_matrix_fields(), daf, genes=[1, 2])
-    mg.fill_type(graph.columns_annotations_colors_vector_fields(index=graph.add_columns_annotation()), daf)
-    mg.fill_block(graph.columns_annotations_colors_vector_fields(index=graph.add_columns_annotation()), daf)
+    mg.daf_fill_genes_expression_matrix(graph.entries_matrix_fields(), daf, genes=[1, 2])
+    mg.daf_fill_type(graph.columns_annotations_colors_vector_fields(index=graph.add_columns_annotation()), daf)
+    mg.daf_fill_block(graph.columns_annotations_colors_vector_fields(index=graph.add_columns_annotation()), daf)
     graph.validate()
     assert _list(graph.data.rows.entities.names) == ["A", "B"]
     assert _list(graph.data.columns.entities.names) == ["M1", "M2", "M3"]
@@ -264,8 +266,8 @@ def test_fill_named_entries() -> None:
     """
     daf = _test_daf()
     graph = sg.heatmap_graph()
-    mg.fill_genes_expression_matrix(graph.entries_matrix_fields(), daf, genes=["A"], entries=["M3", "M1"])
-    mg.fill_block(graph.columns_annotations_colors_vector_fields(index=graph.add_columns_annotation()), daf)
+    mg.daf_fill_genes_expression_matrix(graph.entries_matrix_fields(), daf, genes=["A"], entries=["M3", "M1"])
+    mg.daf_fill_block(graph.columns_annotations_colors_vector_fields(index=graph.add_columns_annotation()), daf)
     graph.validate()
     assert _list(graph.data.columns.annotations[0].values.vector) == ["B2", "B1"]
     assert _list(graph.data.columns.entities.names) == ["M3", "M1"]
@@ -277,8 +279,10 @@ def test_bucket_fills() -> None:
     """
     daf = _test_daf()
     graph = sg.points_graph()
-    mg.fill_size(graph.x_axis_vector_fields(), daf, axis="metacell", property="n_cells", log_base=sg.LogBase.Log2Base)
-    mg.fill_category(graph.points_colors_vector_fields(), daf, axis="metacell", property="type")
+    mg.daf_fill_size(
+        graph.x_axis_vector_fields(), daf, axis="metacell", property="n_cells", log_base=sg.LogBase.Log2Base
+    )
+    mg.daf_fill_category(graph.points_colors_vector_fields(), daf, axis="metacell", property="type")
     assert _list(graph.data.x.vector) == [10, 20, 30]
     assert graph.configuration.x_axis.scale.log_base == sg.LogBase.Log2Base
     assert _list(graph.data.points.colors.vector) == ["T1", "T2", ""]
@@ -287,15 +291,15 @@ def test_bucket_fills() -> None:
     names = ["M1", "M2", "M3"]
     mg.put_size_values(graph.x_axis_vector_fields(), np.array([1.0, 2.0, 3.0]), names)
     mg.put_category_values(
-        graph.points_colors_vector_fields(), np.array(["B1", "B1", "B2"]), names, mg.get_block_colors(daf)
+        graph.points_colors_vector_fields(), np.array(["B1", "B1", "B2"]), names, mg.daf_get_block_colors(daf)
     )
     assert _list(graph.data.x.vector) == [1.0, 2.0, 3.0]
-    assert _palette(graph.configuration.points.colors.palette) == mg.get_block_colors(daf)
+    assert _palette(graph.configuration.points.colors.palette) == mg.daf_get_block_colors(daf)
 
     heatmap = sg.heatmap_graph()
-    mg.fill_genes_expression_matrix(heatmap.entries_matrix_fields(), daf, genes=["A", "B"])
-    mg.fill_is_skeleton(heatmap.rows_annotations_colors_vector_fields(index=heatmap.add_rows_annotation()), daf)
-    mg.fill_boolean(
+    mg.daf_fill_genes_expression_matrix(heatmap.entries_matrix_fields(), daf, genes=["A", "B"])
+    mg.daf_fill_is_skeleton(heatmap.rows_annotations_colors_vector_fields(index=heatmap.add_rows_annotation()), daf)
+    mg.daf_fill_boolean(
         heatmap.rows_annotations_colors_vector_fields(index=heatmap.add_rows_annotation()),
         daf,
         axis="gene",
@@ -315,9 +319,9 @@ def test_bucket_fills() -> None:
         "gene", "correlation_between_cells_and_punctuated_metacells", np.array([0.5, -0.1, 0.2], dtype="float32")
     )
     graph = sg.points_graph()
-    mg.fill_correlation_between_cells_and_punctuated_metacells(graph.points_colors_vector_fields(), daf)
+    mg.daf_fill_correlation_between_cells_and_punctuated_metacells(graph.points_colors_vector_fields(), daf)
     assert graph.configuration.points.colors.scale.minimum == np.float32(-0.1)
-    mg.fill_correlation(
+    mg.daf_fill_correlation(
         graph.points_colors_vector_fields(),
         daf,
         axis="gene",
@@ -325,8 +329,8 @@ def test_bucket_fills() -> None:
     )
     mg.put_correlation_values(graph.points_colors_vector_fields(), np.array([0.1, 0.2, 0.3]), ["A", "B", "C"])
     assert graph.configuration.points.colors.scale.minimum == 0
-    assert list(mg.get_correlation_between_cells_and_punctuated_metacells_vector(daf)) == list(
-        mg.get_correlation_vector(daf, axis="gene", property="correlation_between_cells_and_punctuated_metacells")
+    assert list(mg.daf_get_correlation_between_cells_and_punctuated_metacells_vector(daf)) == list(
+        mg.daf_get_correlation_vector(daf, axis="gene", property="correlation_between_cells_and_punctuated_metacells")
     )
 
 
@@ -336,9 +340,9 @@ def test_frame_sources() -> None:
     """
     frame = pd.DataFrame({"gene": ["A", "B"], "score": [0.5, 1.5], "is_marker": [True, False]})
     graph = sg.bars_graph()
-    mg.fill_column_vector_data(graph.values_axis_vector_fields(), frame, column="score", title="Score")
-    mg.fill_column_names_data(graph.bars_entities(), frame, column="gene")
-    mg.fill_column_boolean_annotation(
+    mg.gene_report_fill_column_vector_data(graph.values_axis_vector_fields(), frame, column="score", title="Score")
+    mg.gene_report_fill_column_names_data(graph.bars_entities(), frame, column="gene")
+    mg.gene_report_fill_column_boolean_annotation(
         graph.annotations_colors_vector_fields(index=graph.add_annotation()), frame, column="is_marker"
     )
     graph.validate()
@@ -349,7 +353,7 @@ def test_frame_sources() -> None:
     ]
     assert _list(graph.data.bars.names) == ["A", "B"]
     assert _list(graph.data.annotations[0].values.vector) == ["true", "false"]
-    assert list(mg.get_column_vector(frame, column="score")) == [0.5, 1.5]
+    assert list(mg.gene_report_get_column_vector(frame, column="score")) == [0.5, 1.5]
 
 
 def test_hover_format() -> None:
@@ -358,7 +362,7 @@ def test_hover_format() -> None:
     """
     frame = pd.DataFrame({"share": [0.25, 1.0]})
     graph = sg.bars_graph()
-    mg.fill_column_vector_data(
+    mg.gene_report_fill_column_vector_data(
         graph.values_axis_vector_fields(),
         frame,
         column="share",
@@ -370,7 +374,7 @@ def test_hover_format() -> None:
 
     daf = _test_daf()
     points = sg.points_graph()
-    mg.fill_axis_vector_data(
+    mg.daf_fill_axis_vector_data(
         points.x_axis_vector_fields(),
         daf,
         axis="metacell",
@@ -381,7 +385,7 @@ def test_hover_format() -> None:
     assert _list(_hover_texts(points.data.points.entities)) == ["Cells: 1.0e+01", "Cells: 2.0e+01", "Cells: 3.0e+01"]
 
     heatmap = sg.heatmap_graph()
-    mg.fill_axes_matrix_data(
+    mg.daf_fill_axes_matrix_data(
         heatmap.entries_matrix_fields(),
         daf,
         rows_axis="gene",
@@ -401,7 +405,7 @@ def test_bucket_hover_formats() -> None:
     """
     daf = _test_daf()
     points = sg.points_graph()
-    mg.fill_n_cells(points.x_axis_vector_fields(), daf)
+    mg.daf_fill_n_cells(points.x_axis_vector_fields(), daf)
     assert _list(_hover_texts(points.data.points.entities)) == [
         "n_cells: 10 (<sub>10</sub>1.00)",
         "n_cells: 20 (<sub>10</sub>1.30)",
@@ -462,13 +466,13 @@ def test_entry_masks() -> None:
     daf.set_matrix(
         "metacell", "block", "is_in_environment", np.array([[True, False], [True, True], [False, True]], order="F")
     )
-    is_t2 = mg.get_is_in_categories_vector(daf, axis="metacell", property="type", categories=["T2"])
+    is_t2 = mg.daf_get_is_in_categories_vector(daf, axis="metacell", property="type", categories=["T2"])
     assert list(is_t2) == [False, True, False]
-    assert list(mg.get_is_in_neighborhood_vector(daf, block="B1")) == [True, True, False]
-    assert list(mg.get_is_in_neighborhood_vector(daf, axis="block", block="B2")) == [True, True]
-    is_in_environment = mg.get_is_in_environment_vector(daf, block="B2")
+    assert list(mg.daf_get_is_in_neighborhood_vector(daf, block="B1")) == [True, True, False]
+    assert list(mg.daf_get_is_in_neighborhood_vector(daf, axis="block", block="B2")) == [True, True]
+    is_in_environment = mg.daf_get_is_in_environment_vector(daf, block="B2")
     assert list(is_in_environment) == [False, True, True]
-    assert list(mg.get_axis_entries_vector(daf, axis="metacell", entries=is_t2 & is_in_environment)) == ["M2"]
+    assert list(mg.daf_get_axis_entries_vector(daf, axis="metacell", entries=is_t2 & is_in_environment)) == ["M2"]
 
 
 def test_pooled_UMIs() -> None:  # pylint: disable=invalid-name
@@ -479,8 +483,8 @@ def test_pooled_UMIs() -> None:  # pylint: disable=invalid-name
     daf.set_matrix(
         "gene", "metacell", "UMIs", np.array([[100, 200, 900], [300, 400, 100], [5, 5, 5]], dtype="uint32", order="F")
     )
-    assert list(mg.get_pooled_UMIs_vector(daf)) == [1200, 800, 15]
-    assert list(mg.get_pooled_UMIs_vector(daf, pooled_entries=["M1", "M3"], entries=["C", "A"])) == [10, 1000]
+    assert list(mg.daf_get_pooled_UMIs_vector(daf)) == [1200, 800, 15]
+    assert list(mg.daf_get_pooled_UMIs_vector(daf, pooled_entries=["M1", "M3"], entries=["C", "A"])) == [10, 1000]
 
 
 def test_differential_expression_report() -> None:
@@ -494,10 +498,10 @@ def test_differential_expression_report() -> None:
     )
     daf.set_vector("gene", "is_marker", np.array([True, True, True]))
     daf.set_vector("gene", "is_lateral", np.array([False, True, False]))
-    assert list(mg.get_is_pertinent_marker_vector(daf)) == [True, False, True]
-    assert list(mg.get_pertinent_marker_gene_indices(daf)) == [1, 3]
+    assert list(mg.daf_get_is_pertinent_marker_vector(daf)) == [True, False, True]
+    assert list(mg.daf_get_pertinent_marker_gene_indices(daf)) == [1, 3]
 
-    report = mg.get_differential_expression_report(daf, x_entries=["M1", "M2"], y_entries=["M3"])
+    report = mg.daf_get_differential_expression_report(daf, x_entries=["M1", "M2"], y_entries=["M3"])
     assert isinstance(report, pd.DataFrame)
     assert list(report.columns) == [
         "gene",
@@ -513,7 +517,7 @@ def test_differential_expression_report() -> None:
     assert list(report["x_UMIs"]) == [300, 700]
     assert list(report["y_UMIs"]) == [900, 100]
     assert list(report["is_lateral"]) == [False, True]
-    pooled_fractions = mg.get_pooled_fraction_vector(daf, pooled_entries=["M1", "M2"], entries=["A", "B"])
+    pooled_fractions = mg.daf_get_pooled_fraction_vector(daf, pooled_entries=["M1", "M2"], entries=["A", "B"])
     assert list(pooled_fractions) == list(report["x_fraction"])
 
     in_hand_report = mg.get_differential_expression_report_of_UMIs(

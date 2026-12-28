@@ -186,8 +186,8 @@ def test_gene_base_delta_correlations_graph() -> None:
     assert [round(float(x), 3) for x in _list(graph.data.x.vector)] == [0.1, -0.1]
     assert [round(float(y), 3) for y in _list(graph.data.y.vector)] == [0.1, 0.2]
     assert graph.compile().figure is not None
-    assert list(mg.get_gene_is_correlated_vector(base_daf, gene="A")) == [True, True]
-    changes = mg.get_gene_correlation_change_vector(daf=daf, base_daf=base_daf, gene="A")
+    assert list(mg.daf_get_gene_is_correlated_vector(base_daf, gene="A")) == [True, True]
+    changes = mg.sharpened_get_gene_correlation_change_vector(daf=daf, base_daf=base_daf, gene="A")
     assert [round(float(change), 3) for change in changes] == [0.1, -0.1]
 
 
@@ -253,10 +253,10 @@ def test_put_differential_expression() -> None:
     graph function does.
     """
     daf = _groups_daf()
-    report = mg.get_differential_expression_report(daf, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
+    report = mg.daf_get_differential_expression_report(daf, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
     graph = sg.points_graph()
     for sinks, entries in ((graph.x_axis_vector_fields(), ["M1", "M2"]), (graph.y_axis_vector_fields(), ["M3", "M4"])):
-        mg.fill_pooled_fraction(sinks, daf, pooled_entries=entries, entries=list(report["gene"]))
+        mg.daf_fill_pooled_fraction(sinks, daf, pooled_entries=entries, entries=list(report["gene"]))
     mg.put_differential_expression_values(graph, report, labels_count=1, band_fold=None)
     mg.put_differential_expression_configuration(graph.configuration, band_fold=None)
     assert _list(graph.data.points.entities.names) == ["D", "U", "S", "L"]
@@ -279,7 +279,7 @@ def test_differential_expression_sizes() -> None:
     assert graph.compile().figure is not None
 
     graph = mg.differential_expression_graph(daf, x_entries=["M1", "M2"], y_entries=["M3", "M4"])
-    mg.fill_pooled_UMIs(graph.points_sizes_vector_fields(), daf, pooled_entries=["M1", "M2", "M3", "M4"])
+    mg.daf_fill_pooled_UMIs(graph.points_sizes_vector_fields(), daf, pooled_entries=["M1", "M2", "M3", "M4"])
     assert _list(graph.data.points.sizes.vector) == [880, 880, 200, 450]
     assert graph.configuration.points.sizes.title == "pooled UMIs"
     assert graph.compile().figure is not None

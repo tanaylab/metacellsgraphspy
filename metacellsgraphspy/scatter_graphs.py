@@ -186,11 +186,11 @@ def put_differential_expression_values(
 ) -> None:
     """
     Put the comparison of the two groups of a differential expression ``report`` (see
-    :py:func:`~metacellsgraphspy.data_sources.get_differential_expression_report`) into the ``graph``, a point per
+    :py:func:`~metacellsgraphspy.data_sources.daf_get_differential_expression_report`) into the ``graph``, a point per
     gene: its color by its significance (its q value, and its fold against the ``band_fold``), labels on the
     significant genes with the highest and the lowest folds, and the fold and q value of each gene in its hover. The
-    coordinates (see :py:func:`~metacellsgraphspy.data_sources.fill_pooled_fraction`) and the rest of the hovers come
-    from other data sources. See the Julia
+    coordinates (see :py:func:`~metacellsgraphspy.data_sources.daf_fill_pooled_fraction`) and the rest of the hovers
+    come from other data sources. See the Julia
     :jl:`documentation <scatter_graphs.html#MetacellsGraphs.ScatterGraphs.put_differential_expression_values!>`
     for details.
     """

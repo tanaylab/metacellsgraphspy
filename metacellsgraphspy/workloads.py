@@ -28,30 +28,30 @@ from .anndata_graphs import ad_add_genes_heatmap_default_rows_annotations
 from .anndata_graphs import ad_differential_expression_graph
 from .anndata_graphs import ad_gene_gene_graph
 from .anndata_graphs import ad_genes_heatmap_graph
-from .data_sources import fill_block
-from .data_sources import fill_boolean
-from .data_sources import fill_focused_type
-from .data_sources import fill_gene_expression
-from .data_sources import fill_global_flow_order
-from .data_sources import fill_is_marker
-from .data_sources import fill_mean_cells_per_metacell
-from .data_sources import fill_mean_total_UMIs_per_cell
-from .data_sources import fill_mean_total_UMIs_per_metacell
-from .data_sources import fill_n_metacells
-from .data_sources import fill_pooled_UMIs
-from .data_sources import fill_total_UMIs
-from .data_sources import fill_umap
-from .data_sources import get_differential_expression_report
-from .data_sources import get_is_in_categories_vector
-from .data_sources import get_is_in_environment_vector
-from .data_sources import get_is_in_neighborhood_vector
-from .data_sources import get_is_marker_vector
-from .data_sources import get_is_pertinent_marker_vector
-from .data_sources import get_pertinent_marker_gene_indices
-from .data_sources import get_skeleton_gene_indices
-from .data_sources import get_top_marker_gene_indices
-from .data_sources import get_type_axes
-from .data_sources import get_type_group_axes
+from .data_sources import daf_fill_block
+from .data_sources import daf_fill_boolean
+from .data_sources import daf_fill_focused_type
+from .data_sources import daf_fill_gene_expression
+from .data_sources import daf_fill_global_flow_order
+from .data_sources import daf_fill_is_marker
+from .data_sources import daf_fill_mean_cells_per_metacell
+from .data_sources import daf_fill_mean_total_UMIs_per_cell
+from .data_sources import daf_fill_mean_total_UMIs_per_metacell
+from .data_sources import daf_fill_n_metacells
+from .data_sources import daf_fill_pooled_UMIs
+from .data_sources import daf_fill_total_UMIs
+from .data_sources import daf_fill_umap
+from .data_sources import daf_get_differential_expression_report
+from .data_sources import daf_get_is_in_categories_vector
+from .data_sources import daf_get_is_in_environment_vector
+from .data_sources import daf_get_is_in_neighborhood_vector
+from .data_sources import daf_get_is_marker_vector
+from .data_sources import daf_get_is_pertinent_marker_vector
+from .data_sources import daf_get_pertinent_marker_gene_indices
+from .data_sources import daf_get_skeleton_gene_indices
+from .data_sources import daf_get_top_marker_gene_indices
+from .data_sources import daf_get_type_axes
+from .data_sources import daf_get_type_group_axes
 from .heatmap_graphs import add_genes_heatmap_default_columns_annotations
 from .heatmap_graphs import add_genes_heatmap_default_rows_annotations
 from .heatmap_graphs import genes_heatmap_graph
@@ -84,22 +84,22 @@ def _run_daf_workload(directory: str) -> None:
         points = gene_gene_graph(daf, axis=axis, x_gene="A", y_gene="B")
         add_gene_gene_default_colors(points, daf, axis=axis)
         add_gene_gene_default_sizes(points, daf, axis=axis)
-        fill_total_UMIs(points.points_entities(), daf, axis=axis)
-        fill_mean_total_UMIs_per_cell(points.points_entities(), daf, axis=axis)
-        fill_gene_expression(points.points_entities(), daf, axis=axis, gene="C")
-        fill_global_flow_order(points.points_entities(), daf, axis=axis)
+        daf_fill_total_UMIs(points.points_entities(), daf, axis=axis)
+        daf_fill_mean_total_UMIs_per_cell(points.points_entities(), daf, axis=axis)
+        daf_fill_gene_expression(points.points_entities(), daf, axis=axis, gene="C")
+        daf_fill_global_flow_order(points.points_entities(), daf, axis=axis)
         _ = points.compile()
 
-        get_differential_expression_report(daf, axis=axis, x_entries=[1], y_entries=[2])
-        get_is_marker_vector(daf)
-        get_is_pertinent_marker_vector(daf)
+        daf_get_differential_expression_report(daf, axis=axis, x_entries=[1], y_entries=[2])
+        daf_get_is_marker_vector(daf)
+        daf_get_is_pertinent_marker_vector(daf)
         points = differential_expression_graph(
-            daf, axis=axis, x_entries=[1], y_entries=[2], genes=get_pertinent_marker_gene_indices(daf)
+            daf, axis=axis, x_entries=[1], y_entries=[2], genes=daf_get_pertinent_marker_gene_indices(daf)
         )
         add_differential_expression_default_sizes(points)
         _ = points.compile()
         points = differential_expression_graph(daf, axis=axis, x_entries=[1], y_entries=[2])
-        fill_pooled_UMIs(points.points_sizes_vector_fields(), daf, pooled_axis=axis, pooled_entries=[1, 2])
+        daf_fill_pooled_UMIs(points.points_sizes_vector_fields(), daf, pooled_axis=axis, pooled_entries=[1, 2])
         _ = points.compile()
 
         for heatmap in (
@@ -107,36 +107,36 @@ def _run_daf_workload(directory: str) -> None:
             genes_heatmap_graph(
                 daf,
                 axis=axis,
-                genes=get_top_marker_gene_indices(daf, markers_count=3),
-                entries=get_is_in_neighborhood_vector(daf, axis=axis, block="B1")
-                | get_is_in_categories_vector(daf, axis=axis, property="type", categories=["T2"]),
+                genes=daf_get_top_marker_gene_indices(daf, markers_count=3),
+                entries=daf_get_is_in_neighborhood_vector(daf, axis=axis, block="B1")
+                | daf_get_is_in_categories_vector(daf, axis=axis, property="type", categories=["T2"]),
             ),
         ):
             add_genes_heatmap_default_rows_annotations(heatmap, daf)
             add_genes_heatmap_default_columns_annotations(heatmap, daf, axis=axis)
-            fill_is_marker(heatmap.rows_annotations_colors_vector_fields(index=heatmap.add_rows_annotation()), daf)
+            daf_fill_is_marker(heatmap.rows_annotations_colors_vector_fields(index=heatmap.add_rows_annotation()), daf)
             _ = heatmap.compile()
 
     points = gene_gene_graph(daf, axis="metacell", x_gene="A", y_gene="B")
-    fill_block(points.points_colors_vector_fields(), daf, axis="metacell")
-    fill_boolean(points.points_entities(), daf, axis="metacell", property="is_doublet")
-    fill_umap(points.points_entities(), daf, axis="metacell", coordinate="x")
-    get_is_in_environment_vector(daf, axis="metacell", block="B1")
-    get_skeleton_gene_indices(daf)
-    get_type_axes(daf, axis="metacell")
-    get_type_group_axes(daf, type_axis="type")
+    daf_fill_block(points.points_colors_vector_fields(), daf, axis="metacell")
+    daf_fill_boolean(points.points_entities(), daf, axis="metacell", property="is_doublet")
+    daf_fill_umap(points.points_entities(), daf, axis="metacell", coordinate="x")
+    daf_get_is_in_environment_vector(daf, axis="metacell", block="B1")
+    daf_get_skeleton_gene_indices(daf)
+    daf_get_type_axes(daf, axis="metacell")
+    daf_get_type_group_axes(daf, type_axis="type")
     _ = points.compile()
 
     points = gene_gene_graph(daf, axis="metacell", x_gene="A", y_gene="B")
-    fill_focused_type(
+    daf_fill_focused_type(
         points.points_colors_vector_fields(), daf, axis="metacell", type_axis="type", group_axis="system", group="S1"
     )
     _ = points.compile()
 
     points = gene_gene_graph(daf, axis="block", x_gene="A", y_gene="B")
-    fill_n_metacells(points.points_sizes_vector_fields(), daf, axis="block")
-    fill_mean_cells_per_metacell(points.points_entities(), daf, axis="block")
-    fill_mean_total_UMIs_per_metacell(points.points_entities(), daf, axis="block")
+    daf_fill_n_metacells(points.points_sizes_vector_fields(), daf, axis="block")
+    daf_fill_mean_cells_per_metacell(points.points_entities(), daf, axis="block")
+    daf_fill_mean_total_UMIs_per_metacell(points.points_entities(), daf, axis="block")
     _ = points.compile()
 
 

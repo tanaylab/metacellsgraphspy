@@ -72,10 +72,10 @@ def test_genes_selection() -> None:
     The gene selection sources pick which genes are shown.
     """
     daf = _test_daf()
-    graph = mg.genes_heatmap_graph(daf, genes=mg.get_top_marker_gene_indices(daf, markers_count=1))
+    graph = mg.genes_heatmap_graph(daf, genes=mg.daf_get_top_marker_gene_indices(daf, markers_count=1))
     assert _list(graph.data.rows.entities.names) == ["A"]
 
-    graph = mg.genes_heatmap_graph(daf, genes=mg.get_skeleton_gene_indices(daf), figure_title="skeleton genes")
+    graph = mg.genes_heatmap_graph(daf, genes=mg.daf_get_skeleton_gene_indices(daf), figure_title="skeleton genes")
     assert _list(graph.data.rows.entities.names) == ["A"]
     assert graph.data.figure_title == "skeleton genes"
     assert graph.configuration.rows.title == "gene"

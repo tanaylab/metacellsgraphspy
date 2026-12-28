@@ -15,7 +15,7 @@ Indices are 1-based, as in Julia: the ``entries`` and ``genes`` given by index, 
 queries, and the gene indices returned by the gene selection functions.
 
 The ``entries`` and ``genes`` can also be given by a Boolean mask over the axis. In particular, any Boolean get can
-serve as the mask (e.g., ``entries=get_is_marker_vector(daf)``).
+serve as the mask (e.g., ``entries=daf_get_is_marker_vector(daf)``).
 """
 
 # A function per Julia data source, so the module is as long as the Julia one, and its wrappers look alike.
@@ -72,110 +72,110 @@ __all__ = [
     "SIZE_HOVER_FORMAT_FOR_GRAPHS",
     "TOP_MARKERS_COUNT_FOR_GRAPHS",
     "Via",
-    "fill_axes_matrix_data",
-    "fill_axes_names_data",
-    "fill_axis_names_data",
-    "fill_axis_vector_data",
-    "fill_block",
-    "fill_boolean",
-    "fill_category",
-    "fill_column_boolean_annotation",
-    "fill_column_names_data",
-    "fill_column_vector_data",
-    "fill_correlation",
-    "fill_correlation_between_cells_and_projected_metacells",
-    "fill_correlation_between_cells_and_projected_punctuated_metacells",
-    "fill_correlation_between_cells_and_punctuated_metacells",
-    "fill_focused_type",
-    "fill_gene_correlation",
-    "fill_gene_correlation_change",
-    "fill_gene_expression",
-    "fill_genes_expression_matrix",
-    "fill_genes_fold_matrix",
-    "fill_global_flow_order",
-    "fill_is_correlated_with_skeleton",
-    "fill_is_excluded",
-    "fill_is_forbidden",
-    "fill_is_lateral",
-    "fill_is_marker",
-    "fill_is_mitochondrial",
-    "fill_is_regulator",
-    "fill_is_ribosomal",
-    "fill_is_skeleton",
-    "fill_is_transcription_factor",
-    "fill_mean_cells_per_metacell",
-    "fill_mean_total_UMIs_per_cell",
-    "fill_mean_total_UMIs_per_metacell",
-    "fill_module_regulators_hovers",
-    "fill_n_cells",
-    "fill_n_metacells",
-    "fill_pooled_UMIs",
-    "fill_pooled_fraction",
-    "fill_size",
-    "fill_total_UMIs",
-    "fill_type",
-    "fill_umap",
+    "daf_fill_axes_matrix_data",
+    "daf_fill_axes_names_data",
+    "daf_fill_axis_names_data",
+    "daf_fill_axis_vector_data",
+    "daf_fill_block",
+    "daf_fill_boolean",
+    "daf_fill_category",
+    "gene_report_fill_column_boolean_annotation",
+    "gene_report_fill_column_names_data",
+    "gene_report_fill_column_vector_data",
+    "daf_fill_correlation",
+    "daf_fill_correlation_between_cells_and_projected_metacells",
+    "daf_fill_correlation_between_cells_and_projected_punctuated_metacells",
+    "daf_fill_correlation_between_cells_and_punctuated_metacells",
+    "daf_fill_focused_type",
+    "daf_fill_gene_correlation",
+    "sharpened_fill_gene_correlation_change",
+    "daf_fill_gene_expression",
+    "daf_fill_genes_expression_matrix",
+    "daf_fill_genes_fold_matrix",
+    "daf_fill_global_flow_order",
+    "daf_fill_is_correlated_with_skeleton",
+    "daf_fill_is_excluded",
+    "daf_fill_is_forbidden",
+    "daf_fill_is_lateral",
+    "daf_fill_is_marker",
+    "daf_fill_is_mitochondrial",
+    "daf_fill_is_regulator",
+    "daf_fill_is_ribosomal",
+    "daf_fill_is_skeleton",
+    "daf_fill_is_transcription_factor",
+    "daf_fill_mean_cells_per_metacell",
+    "daf_fill_mean_total_UMIs_per_cell",
+    "daf_fill_mean_total_UMIs_per_metacell",
+    "gene_report_fill_module_regulators_hovers",
+    "daf_fill_n_cells",
+    "daf_fill_n_metacells",
+    "daf_fill_pooled_UMIs",
+    "daf_fill_pooled_fraction",
+    "daf_fill_size",
+    "daf_fill_total_UMIs",
+    "daf_fill_type",
+    "daf_fill_umap",
     "function_default",
-    "get_axes_matrix",
-    "get_axis_entries_vector",
-    "get_axis_vector",
-    "get_block_colors",
-    "get_block_vector",
-    "get_boolean_vector",
-    "get_category_colors",
-    "get_category_vector",
-    "get_column_vector",
-    "get_correlation_between_cells_and_projected_metacells_vector",
-    "get_correlation_between_cells_and_projected_punctuated_metacells_vector",
-    "get_correlation_between_cells_and_punctuated_metacells_vector",
-    "get_correlation_vector",
-    "get_differential_expression_report",
+    "daf_get_axes_matrix",
+    "daf_get_axis_entries_vector",
+    "daf_get_axis_vector",
+    "daf_get_block_colors",
+    "daf_get_block_vector",
+    "daf_get_boolean_vector",
+    "daf_get_category_colors",
+    "daf_get_category_vector",
+    "gene_report_get_column_vector",
+    "daf_get_correlation_between_cells_and_projected_metacells_vector",
+    "daf_get_correlation_between_cells_and_projected_punctuated_metacells_vector",
+    "daf_get_correlation_between_cells_and_punctuated_metacells_vector",
+    "daf_get_correlation_vector",
+    "daf_get_differential_expression_report",
     "get_differential_expression_report_of_UMIs",
-    "get_focused_type_colors",
-    "get_focused_type_vector",
-    "get_gene_correlation_change_vector",
-    "get_gene_correlation_vector",
-    "get_gene_expression_vector",
-    "get_gene_is_correlated_vector",
-    "get_gene_markers_correlation_vector",
-    "get_genes_expression_matrix",
-    "get_genes_fold_matrix",
-    "get_global_flow_order_vector",
-    "get_is_correlated_with_skeleton_vector",
-    "get_is_excluded_vector",
-    "get_is_forbidden_vector",
-    "get_is_in_categories_vector",
-    "get_is_in_environment_vector",
-    "get_is_in_neighborhood_vector",
-    "get_is_lateral_vector",
-    "get_is_marker_vector",
-    "get_is_mitochondrial_vector",
-    "get_is_pertinent_marker_vector",
-    "get_is_regulator_vector",
-    "get_is_ribosomal_vector",
-    "get_is_skeleton_vector",
-    "get_is_transcription_factor_vector",
-    "get_matrix_query",
-    "get_mean_cells_per_metacell_vector",
-    "get_mean_total_UMIs_per_cell_vector",
-    "get_mean_total_UMIs_per_metacell_vector",
-    "get_module_regulators_hovers",
-    "get_most_correlated_gene_indices",
-    "get_n_cells_vector",
-    "get_n_metacells_vector",
-    "get_pertinent_marker_gene_indices",
-    "get_pooled_UMIs_vector",
-    "get_pooled_fraction_vector",
-    "get_size_vector",
-    "get_skeleton_gene_indices",
-    "get_top_marker_gene_indices",
-    "get_total_UMIs_vector",
-    "get_type_axes",
-    "get_type_colors",
-    "get_type_group_axes",
-    "get_type_vector",
-    "get_umap_vector",
-    "get_vector_query",
+    "daf_get_focused_type_colors",
+    "daf_get_focused_type_vector",
+    "sharpened_get_gene_correlation_change_vector",
+    "daf_get_gene_correlation_vector",
+    "daf_get_gene_expression_vector",
+    "daf_get_gene_is_correlated_vector",
+    "daf_get_gene_markers_correlation_vector",
+    "daf_get_genes_expression_matrix",
+    "daf_get_genes_fold_matrix",
+    "daf_get_global_flow_order_vector",
+    "daf_get_is_correlated_with_skeleton_vector",
+    "daf_get_is_excluded_vector",
+    "daf_get_is_forbidden_vector",
+    "daf_get_is_in_categories_vector",
+    "daf_get_is_in_environment_vector",
+    "daf_get_is_in_neighborhood_vector",
+    "daf_get_is_lateral_vector",
+    "daf_get_is_marker_vector",
+    "daf_get_is_mitochondrial_vector",
+    "daf_get_is_pertinent_marker_vector",
+    "daf_get_is_regulator_vector",
+    "daf_get_is_ribosomal_vector",
+    "daf_get_is_skeleton_vector",
+    "daf_get_is_transcription_factor_vector",
+    "daf_get_matrix_query",
+    "daf_get_mean_cells_per_metacell_vector",
+    "daf_get_mean_total_UMIs_per_cell_vector",
+    "daf_get_mean_total_UMIs_per_metacell_vector",
+    "gene_report_get_module_regulators_hovers",
+    "daf_get_most_correlated_gene_indices",
+    "daf_get_n_cells_vector",
+    "daf_get_n_metacells_vector",
+    "daf_get_pertinent_marker_gene_indices",
+    "daf_get_pooled_UMIs_vector",
+    "daf_get_pooled_fraction_vector",
+    "daf_get_size_vector",
+    "daf_get_skeleton_gene_indices",
+    "daf_get_top_marker_gene_indices",
+    "daf_get_total_UMIs_vector",
+    "daf_get_type_axes",
+    "daf_get_type_colors",
+    "daf_get_type_group_axes",
+    "daf_get_type_vector",
+    "daf_get_umap_vector",
+    "daf_get_vector_query",
     "put_boolean_configuration",
     "put_boolean_values",
     "put_category_configuration",
@@ -300,7 +300,7 @@ CORRELATION_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = _hover_format(jl.MetacellsGra
 def function_default(function: Callable[..., Any], parameter: str) -> Any:
     """
     The default of the ``parameter`` of the Julia function which a ``function`` of this package wraps (e.g.
-    ``function_default(fill_n_cells, "log_base")``), as the Julia function declares it. A default which is a Julia
+    ``function_default(daf_fill_n_cells, "log_base")``), as the Julia function declares it. A default which is a Julia
     enum is given as its ``somegraphspy`` enum (e.g. :py:class:`~somegraphspy.LogBase`). A default which depends on
     other parameters (e.g. a title made of the gene's name) is an error. See the Julia
     :tlu:`documentation <documentation.html#TanayLabUtilities.Documentation.function_default>`
@@ -322,36 +322,36 @@ def function_default(function: Callable[..., Any], parameter: str) -> Any:
 # Generic axis names.
 
 
-def fill_axis_names_data(
+def daf_fill_axis_names_data(
     sinks: VectorDataSinks, daf: DafReader, *, axis: str, entries: Entries | None | DefaultValue = DEFAULT
 ) -> None:
     """
     Name the entities of the ``sinks`` after each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_axis_names_data!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_axis_names_data!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_axis_names_data_b, sinks, daf, axis=axis, **_given(entries=_to_julia_array(entries))
+        jl.MetacellsGraphs.daf_fill_axis_names_data_b, sinks, daf, axis=axis, **_given(entries=_to_julia_array(entries))
     )
 
 
-def get_axis_entries_vector(
+def daf_get_axis_entries_vector(
     daf: DafReader, *, axis: str, entries: Entries | None | DefaultValue = DEFAULT
 ) -> np.ndarray:
     """
     Get the name for each of the ``entries`` of the ``daf`` ``axis`` (by default, all of them). See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_axis_entries_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_axis_entries_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_axis_entries_vector(daf, axis=axis, **_given(entries=_to_julia_array(entries)))
+        jl.MetacellsGraphs.daf_get_axis_entries_vector(daf, axis=axis, **_given(entries=_to_julia_array(entries)))
     )
 
 
 # Generic axis vectors.
 
 
-def fill_axis_vector_data(
+def daf_fill_axis_vector_data(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -366,11 +366,11 @@ def fill_axis_vector_data(
     """
     Fill the ``sinks`` with the result of the query ``@ axis query_suffix`` for each of the ``entries`` of the ``daf``
     ``axis``, and name the entities after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_axis_vector_data!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_axis_vector_data!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_axis_vector_data_b,
+        jl.MetacellsGraphs.daf_fill_axis_vector_data_b,
         sinks,
         daf,
         axis=axis,
@@ -385,7 +385,7 @@ def fill_axis_vector_data(
     )
 
 
-def get_axis_vector(
+def daf_get_axis_vector(
     daf: DafReader,
     *,
     axis: str,
@@ -397,11 +397,11 @@ def get_axis_vector(
     """
     Get the result of the query ``@ axis via query_suffix`` for each of the ``entries`` of the ``daf`` ``axis``. See the
     Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_axis_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_axis_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_axis_vector(
+        jl.MetacellsGraphs.daf_get_axis_vector(
             daf,
             axis=axis,
             query_suffix=query_suffix,
@@ -413,7 +413,7 @@ def get_axis_vector(
 # Frame columns.
 
 
-def fill_column_vector_data(
+def gene_report_fill_column_vector_data(
     sinks: VectorDataSinks,
     frame: pd.DataFrame,
     *,
@@ -423,11 +423,11 @@ def fill_column_vector_data(
 ) -> None:
     """
     Fill the ``sinks`` with the ``column`` of a ``frame``, one value per row. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_column_vector_data!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.gene_report_fill_column_vector_data!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_column_vector_data_b,
+        jl.MetacellsGraphs.gene_report_fill_column_vector_data_b,
         sinks,
         _to_julia_frame(frame),
         column=column,
@@ -435,16 +435,16 @@ def fill_column_vector_data(
     )
 
 
-def fill_column_names_data(sinks: VectorDataSinks, frame: pd.DataFrame, *, column: str) -> None:
+def gene_report_fill_column_names_data(sinks: VectorDataSinks, frame: pd.DataFrame, *, column: str) -> None:
     """
     Name the entities of the ``sinks`` after the ``column`` of a ``frame``, one name per row. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_column_names_data!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.gene_report_fill_column_names_data!>`
     for details.
     """
-    _julia_call(jl.MetacellsGraphs.fill_column_names_data_b, sinks, _to_julia_frame(frame), column=column)
+    _julia_call(jl.MetacellsGraphs.gene_report_fill_column_names_data_b, sinks, _to_julia_frame(frame), column=column)
 
 
-def fill_column_boolean_annotation(
+def gene_report_fill_column_boolean_annotation(
     sinks: VectorDataSinks,
     frame: pd.DataFrame,
     *,
@@ -455,11 +455,11 @@ def fill_column_boolean_annotation(
     """
     Fill the ``sinks`` with the Boolean ``column`` of a ``frame``, shown as ``true`` in black and ``false`` in light
     grey. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_column_boolean_annotation!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.gene_report_fill_column_boolean_annotation!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_column_boolean_annotation_b,
+        jl.MetacellsGraphs.gene_report_fill_column_boolean_annotation_b,
         sinks,
         _to_julia_frame(frame),
         column=column,
@@ -467,29 +467,29 @@ def fill_column_boolean_annotation(
     )
 
 
-def get_column_vector(frame: pd.DataFrame, *, column: str) -> np.ndarray:
+def gene_report_get_column_vector(frame: pd.DataFrame, *, column: str) -> np.ndarray:
     """
     Get the ``column`` of a ``frame``, one value per row. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_column_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.gene_report_get_column_vector>`
     for details.
     """
-    return _from_julia_array(jl.MetacellsGraphs.get_column_vector(_to_julia_frame(frame), column=column))
+    return _from_julia_array(jl.MetacellsGraphs.gene_report_get_column_vector(_to_julia_frame(frame), column=column))
 
 
 # Module regulators.
 
 
-def fill_module_regulators_hovers(
+def gene_report_fill_module_regulators_hovers(
     sinks: VectorDataSinks, frame: pd.DataFrame, *, prefix: str, side_name: str, regulators_count: int
 ) -> None:
     """
     Add a hover per row of a gene report ``frame`` to the ``sinks``, saying which regulators the gene is in a module
     with in the base blocks of one side. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_module_regulators_hovers!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.gene_report_fill_module_regulators_hovers!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_module_regulators_hovers_b,
+        jl.MetacellsGraphs.gene_report_fill_module_regulators_hovers_b,
         sinks,
         _to_julia_frame(frame),
         prefix=prefix,
@@ -498,17 +498,17 @@ def fill_module_regulators_hovers(
     )
 
 
-def get_module_regulators_hovers(
+def gene_report_get_module_regulators_hovers(
     frame: pd.DataFrame, *, prefix: str, side_name: str, regulators_count: int
 ) -> np.ndarray:
     """
     Get a hover per row of a gene report ``frame``, saying how often the gene is in no module at all in the base blocks
     of one side, and which regulators it is most often in a module with there. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_module_regulators_hovers>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.gene_report_get_module_regulators_hovers>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_module_regulators_hovers(
+        jl.MetacellsGraphs.gene_report_get_module_regulators_hovers(
             _to_julia_frame(frame), prefix=prefix, side_name=side_name, regulators_count=regulators_count
         )
     )
@@ -517,7 +517,7 @@ def get_module_regulators_hovers(
 # Generic axes names and matrices.
 
 
-def fill_axes_names_data(
+def daf_fill_axes_names_data(
     sinks: MatrixDataSinks,
     daf: DafReader,
     *,
@@ -529,11 +529,11 @@ def fill_axes_names_data(
     """
     Name the rows of the ``sinks`` after the ``row_entries`` of the ``daf`` ``rows_axis``, and their columns after the
     ``column_entries`` of its ``columns_axis``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_axes_names_data!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_axes_names_data!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_axes_names_data_b,
+        jl.MetacellsGraphs.daf_fill_axes_names_data_b,
         sinks,
         daf,
         rows_axis=rows_axis,
@@ -542,7 +542,7 @@ def fill_axes_names_data(
     )
 
 
-def fill_axes_matrix_data(
+def daf_fill_axes_matrix_data(
     sinks: MatrixDataSinks,
     daf: DafReader,
     *,
@@ -557,11 +557,11 @@ def fill_axes_matrix_data(
     """
     Fill the ``sinks`` with the result of the query ``@ rows_axis @ columns_axis query_suffix``, and name the rows and
     the columns. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_axes_matrix_data!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_axes_matrix_data!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_axes_matrix_data_b,
+        jl.MetacellsGraphs.daf_fill_axes_matrix_data_b,
         sinks,
         daf,
         rows_axis=rows_axis,
@@ -576,7 +576,7 @@ def fill_axes_matrix_data(
     )
 
 
-def get_axes_matrix(
+def daf_get_axes_matrix(
     daf: DafReader,
     *,
     rows_axis: str,
@@ -588,11 +588,11 @@ def get_axes_matrix(
     """
     Get the result of the query ``@ rows_axis @ columns_axis query_suffix`` for each of the ``row_entries`` and
     ``column_entries`` of the two ``daf`` axes. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_axes_matrix>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_axes_matrix>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_axes_matrix(
+        jl.MetacellsGraphs.daf_get_axes_matrix(
             daf,
             rows_axis=rows_axis,
             columns_axis=columns_axis,
@@ -634,7 +634,7 @@ def put_expression_level_configuration(
     )
 
 
-def fill_gene_expression(
+def daf_fill_gene_expression(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -652,11 +652,11 @@ def fill_gene_expression(
     Fill the ``sinks`` with the ``gene`` expression level (linear fraction) per each of the ``entries`` of some ``daf``
     ``axis``, shown by :py:func:`put_expression_level_configuration`, and name the entities after the ``entries``. The
     default ``title`` and ``hover_format`` follow ``percent``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_gene_expression!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_gene_expression!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_gene_expression_b,
+        jl.MetacellsGraphs.daf_fill_gene_expression_b,
         sinks,
         daf,
         gene=gene,
@@ -673,23 +673,23 @@ def fill_gene_expression(
     )
 
 
-def get_gene_expression_vector(
+def daf_get_gene_expression_vector(
     daf: DafReader, *, gene: str, axis: str | DefaultValue = DEFAULT, entries: Entries | None | DefaultValue = DEFAULT
 ) -> np.ndarray:
     """
     Get the vector of the ``gene`` expression level (linear fraction) per each of the ``entries`` of some ``daf``
     ``axis``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_gene_expression_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_gene_expression_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_gene_expression_vector(
+        jl.MetacellsGraphs.daf_get_gene_expression_vector(
             daf, gene=gene, **_given(axis=axis, entries=_to_julia_array(entries))
         )
     )
 
 
-def fill_genes_expression_matrix(
+def daf_fill_genes_expression_matrix(
     sinks: MatrixDataSinks,
     daf: DafReader,
     *,
@@ -707,11 +707,11 @@ def fill_genes_expression_matrix(
     Fill the ``sinks`` with the ``genes`` expression level (linear fraction) per each of the ``entries`` of some ``daf``
     ``axis``, shown by :py:func:`put_expression_level_configuration`, and name the rows and the columns. The default
     ``title`` and ``hover_format`` follow ``percent``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_genes_expression_matrix!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_genes_expression_matrix!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_genes_expression_matrix_b,
+        jl.MetacellsGraphs.daf_fill_genes_expression_matrix_b,
         sinks,
         daf,
         **_given(
@@ -728,7 +728,7 @@ def fill_genes_expression_matrix(
     )
 
 
-def get_genes_expression_matrix(
+def daf_get_genes_expression_matrix(
     daf: DafReader,
     *,
     genes: Entries | DefaultValue = DEFAULT,
@@ -738,11 +738,11 @@ def get_genes_expression_matrix(
     """
     Get the matrix of the ``genes`` expression level (linear fraction) per each of the ``entries`` of some ``daf``
     ``axis``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_genes_expression_matrix>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_genes_expression_matrix>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_genes_expression_matrix(
+        jl.MetacellsGraphs.daf_get_genes_expression_matrix(
             daf, **_given(genes=_to_julia_array(genes), axis=axis, entries=_to_julia_array(entries))
         )
     )
@@ -751,7 +751,7 @@ def get_genes_expression_matrix(
 # Gene fold matrices.
 
 
-def fill_genes_fold_matrix(
+def daf_fill_genes_fold_matrix(
     sinks: MatrixDataSinks,
     daf: DafReader,
     *,
@@ -767,14 +767,14 @@ def fill_genes_fold_matrix(
 ) -> None:
     """
     Fill the ``sinks`` with the ``genes`` fold (log base-2 minus the median) per each of the ``entries`` of some ``daf``
-    ``axis``, pruned by the ``significant_fold`` and the ``minimal_fold`` (see :py:func:`get_genes_fold_matrix`), shown
-    in the range -``max_fold`` (blue) to 0 (white) to +``max_fold`` (red), and name the rows and the columns. See the
-    Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_genes_fold_matrix!>`
+    ``axis``, pruned by the ``significant_fold`` and the ``minimal_fold`` (see :py:func:`daf_get_genes_fold_matrix`),
+    shown in the range -``max_fold`` (blue) to 0 (white) to +``max_fold`` (red), and name the rows and the columns. See
+    the Julia
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_genes_fold_matrix!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_genes_fold_matrix_b,
+        jl.MetacellsGraphs.daf_fill_genes_fold_matrix_b,
         sinks,
         daf,
         **_given(
@@ -811,7 +811,7 @@ def put_fold_configuration(
     )
 
 
-def get_genes_fold_matrix(
+def daf_get_genes_fold_matrix(
     daf: DafReader,
     *,
     genes: Entries | DefaultValue = DEFAULT,
@@ -825,11 +825,11 @@ def get_genes_fold_matrix(
     ``axis``. Unless the ``significant_fold`` is ``None``, the folds are pruned gene by gene: a gene with no fold
     reaching the ``significant_fold`` is all 0, and in any other gene the folds below the ``minimal_fold`` are 0. A
     ``minimal_fold`` above the ``significant_fold`` is an error. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_genes_fold_matrix>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_genes_fold_matrix>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_genes_fold_matrix(
+        jl.MetacellsGraphs.daf_get_genes_fold_matrix(
             daf,
             **_given(
                 genes=_to_julia_array(genes),
@@ -845,7 +845,7 @@ def get_genes_fold_matrix(
 # Differential expression.
 
 
-def get_differential_expression_report(
+def daf_get_differential_expression_report(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -860,11 +860,11 @@ def get_differential_expression_report(
     ``axis`` (by default, the metacells): the ``x_entries`` and the ``y_entries``. The report has a row per gene, and
     the columns ``gene``, ``x_UMIs``, ``y_UMIs``, ``x_fraction``, ``y_fraction``, ``fold``, ``q_value`` and
     ``is_lateral``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_differential_expression_report>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_differential_expression_report>`
     for details.
     """
     return _from_julia_frame(
-        jl.MetacellsGraphs.get_differential_expression_report(
+        jl.MetacellsGraphs.daf_get_differential_expression_report(
             daf,
             x_entries=_to_julia_array(x_entries),
             y_entries=_to_julia_array(y_entries),
@@ -895,7 +895,7 @@ def get_differential_expression_report_of_UMIs(  # pylint: disable=invalid-name
     Compare the expression of the ``genes`` (by default, the marker genes, by ``is_marker_per_gene``) between two
     groups, given the UMIs of each of the ``gene_names`` in each group, and the total UMIs of each group. The report is
     the same as that of
-    :py:func:`get_differential_expression_report`. See the Julia
+    :py:func:`daf_get_differential_expression_report`. See the Julia
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_differential_expression_report_of_UMIs>`
     for details.
     """
@@ -920,7 +920,7 @@ def get_differential_expression_report_of_UMIs(  # pylint: disable=invalid-name
 # Gene correlations.
 
 
-def fill_gene_correlation(
+def daf_fill_gene_correlation(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -934,11 +934,11 @@ def fill_gene_correlation(
     """
     Fill the ``sinks`` with the correlation of the ``gene`` per each of the ``entries`` of some ``daf`` ``axis``, shown
     by :py:func:`put_correlation_configuration`, and name the entities after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_gene_correlation!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_gene_correlation!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_gene_correlation_b,
+        jl.MetacellsGraphs.daf_fill_gene_correlation_b,
         sinks,
         daf,
         gene=gene,
@@ -952,39 +952,39 @@ def fill_gene_correlation(
     )
 
 
-def get_gene_correlation_vector(
+def daf_get_gene_correlation_vector(
     daf: DafReader, *, gene: str, axis: str | DefaultValue = DEFAULT, entries: Entries | None | DefaultValue = DEFAULT
 ) -> np.ndarray:
     """
     Get the correlation of the ``gene`` between the cells of the neighborhood of each of the ``entries`` of some
     ``daf`` ``axis`` and their punctuated metacells. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_gene_correlation_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_gene_correlation_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_gene_correlation_vector(
+        jl.MetacellsGraphs.daf_get_gene_correlation_vector(
             daf, gene=gene, **_given(axis=axis, entries=_to_julia_array(entries))
         )
     )
 
 
-def get_gene_is_correlated_vector(
+def daf_get_gene_is_correlated_vector(
     daf: DafReader, *, gene: str, axis: str | DefaultValue = DEFAULT, entries: Entries | None | DefaultValue = DEFAULT
 ) -> np.ndarray:
     """
-    Get whether the :py:func:`get_gene_correlation_vector` of the ``gene`` is not zero for each of the ``entries`` of
-    some ``daf`` ``axis``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_gene_is_correlated_vector>`
+    Get whether the :py:func:`daf_get_gene_correlation_vector` of the ``gene`` is not zero for each of the ``entries``
+    of some ``daf`` ``axis``. See the Julia
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_gene_is_correlated_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_gene_is_correlated_vector(
+        jl.MetacellsGraphs.daf_get_gene_is_correlated_vector(
             daf, gene=gene, **_given(axis=axis, entries=_to_julia_array(entries))
         )
     )
 
 
-def fill_gene_correlation_change(
+def sharpened_fill_gene_correlation_change(
     sinks: VectorDataSinks,
     *,
     daf: DafReader,
@@ -1000,11 +1000,11 @@ def fill_gene_correlation_change(
     """
     Fill the ``sinks`` with how much the correlation of the ``gene`` changed between the ``base_daf`` and the ``daf``,
     per each of the ``entries``, and name the entities after them. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_gene_correlation_change!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.sharpened_fill_gene_correlation_change!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_gene_correlation_change_b,
+        jl.MetacellsGraphs.sharpened_fill_gene_correlation_change_b,
         sinks,
         daf=daf,
         base_daf=base_daf,
@@ -1041,7 +1041,7 @@ def put_correlation_configuration(
     )
 
 
-def get_correlation_vector(
+def daf_get_correlation_vector(
     daf: DafReader,
     *,
     axis: str,
@@ -1052,11 +1052,11 @@ def get_correlation_vector(
 ) -> np.ndarray:
     """
     Get the correlation ``property`` of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_correlation_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_correlation_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_correlation_vector(
+        jl.MetacellsGraphs.daf_get_correlation_vector(
             daf,
             axis=axis,
             property=property,
@@ -1065,7 +1065,7 @@ def get_correlation_vector(
     )
 
 
-def fill_correlation(
+def daf_fill_correlation(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -1081,11 +1081,11 @@ def fill_correlation(
     """
     Fill the ``sinks`` with the correlation ``property`` of each of the ``entries`` of the ``daf`` ``axis``, shown by
     :py:func:`put_correlation_configuration`, and name the entities after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_correlation!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_correlation!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_correlation_b,
+        jl.MetacellsGraphs.daf_fill_correlation_b,
         sinks,
         daf,
         axis=axis,
@@ -1125,7 +1125,7 @@ def put_correlation_values(
     )
 
 
-def fill_correlation_between_cells_and_punctuated_metacells(  # pylint: disable=invalid-name
+def daf_fill_correlation_between_cells_and_punctuated_metacells(  # pylint: disable=invalid-name
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -1139,18 +1139,18 @@ def fill_correlation_between_cells_and_punctuated_metacells(  # pylint: disable=
 ) -> None:
     """
     Fill the ``sinks`` with the correlation of each gene between the cells and their punctuated metacells. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_correlation_between_cells_and_punctuated_metacells!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_correlation_between_cells_and_punctuated_metacells!>`
     for details.
     """  # noqa: E501
     _julia_call(
-        jl.MetacellsGraphs.fill_correlation_between_cells_and_punctuated_metacells_b,
+        jl.MetacellsGraphs.daf_fill_correlation_between_cells_and_punctuated_metacells_b,
         sinks,
         daf,
         **_property_fill_given(axis, entries, via, empty_value, title, show_legend, hover_format=hover_format),
     )
 
 
-def get_correlation_between_cells_and_punctuated_metacells_vector(  # pylint: disable=invalid-name
+def daf_get_correlation_between_cells_and_punctuated_metacells_vector(  # pylint: disable=invalid-name
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -1160,17 +1160,17 @@ def get_correlation_between_cells_and_punctuated_metacells_vector(  # pylint: di
 ) -> np.ndarray:
     """
     Get the correlation of each gene between the cells and their punctuated metacells. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_correlation_between_cells_and_punctuated_metacells_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_correlation_between_cells_and_punctuated_metacells_vector>`
     for details.
     """  # noqa: E501
     return _from_julia_array(
-        jl.MetacellsGraphs.get_correlation_between_cells_and_punctuated_metacells_vector(
+        jl.MetacellsGraphs.daf_get_correlation_between_cells_and_punctuated_metacells_vector(
             daf, **_property_get_given(axis, entries, via, empty_value)
         )
     )
 
 
-def fill_correlation_between_cells_and_projected_punctuated_metacells(  # pylint: disable=invalid-name
+def daf_fill_correlation_between_cells_and_projected_punctuated_metacells(  # pylint: disable=invalid-name
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -1185,18 +1185,18 @@ def fill_correlation_between_cells_and_projected_punctuated_metacells(  # pylint
     """
     Fill the ``sinks`` with the correlation of each gene between the cells and their projected punctuated metacells. See
     the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_correlation_between_cells_and_projected_punctuated_metacells!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_correlation_between_cells_and_projected_punctuated_metacells!>`
     for details.
     """  # noqa: E501
     _julia_call(
-        jl.MetacellsGraphs.fill_correlation_between_cells_and_projected_punctuated_metacells_b,
+        jl.MetacellsGraphs.daf_fill_correlation_between_cells_and_projected_punctuated_metacells_b,
         sinks,
         daf,
         **_property_fill_given(axis, entries, via, empty_value, title, show_legend, hover_format=hover_format),
     )
 
 
-def get_correlation_between_cells_and_projected_punctuated_metacells_vector(  # pylint: disable=invalid-name
+def daf_get_correlation_between_cells_and_projected_punctuated_metacells_vector(  # pylint: disable=invalid-name
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -1206,17 +1206,17 @@ def get_correlation_between_cells_and_projected_punctuated_metacells_vector(  # 
 ) -> np.ndarray:
     """
     Get the correlation of each gene between the cells and their projected punctuated metacells. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_correlation_between_cells_and_projected_punctuated_metacells_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_correlation_between_cells_and_projected_punctuated_metacells_vector>`
     for details.
     """  # noqa: E501
     return _from_julia_array(
-        jl.MetacellsGraphs.get_correlation_between_cells_and_projected_punctuated_metacells_vector(
+        jl.MetacellsGraphs.daf_get_correlation_between_cells_and_projected_punctuated_metacells_vector(
             daf, **_property_get_given(axis, entries, via, empty_value)
         )
     )
 
 
-def fill_correlation_between_cells_and_projected_metacells(  # pylint: disable=invalid-name
+def daf_fill_correlation_between_cells_and_projected_metacells(  # pylint: disable=invalid-name
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -1231,18 +1231,18 @@ def fill_correlation_between_cells_and_projected_metacells(  # pylint: disable=i
     """
     Fill the ``sinks`` with the correlation of each gene between the query cells and their projected atlas metacells.
     See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_correlation_between_cells_and_projected_metacells!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_correlation_between_cells_and_projected_metacells!>`
     for details.
     """  # noqa: E501
     _julia_call(
-        jl.MetacellsGraphs.fill_correlation_between_cells_and_projected_metacells_b,
+        jl.MetacellsGraphs.daf_fill_correlation_between_cells_and_projected_metacells_b,
         sinks,
         daf,
         **_property_fill_given(axis, entries, via, empty_value, title, show_legend, hover_format=hover_format),
     )
 
 
-def get_correlation_between_cells_and_projected_metacells_vector(  # pylint: disable=invalid-name
+def daf_get_correlation_between_cells_and_projected_metacells_vector(  # pylint: disable=invalid-name
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -1252,17 +1252,17 @@ def get_correlation_between_cells_and_projected_metacells_vector(  # pylint: dis
 ) -> np.ndarray:
     """
     Get the correlation of each gene between the query cells and their projected atlas metacells. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_correlation_between_cells_and_projected_metacells_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_correlation_between_cells_and_projected_metacells_vector>`
     for details.
     """  # noqa: E501
     return _from_julia_array(
-        jl.MetacellsGraphs.get_correlation_between_cells_and_projected_metacells_vector(
+        jl.MetacellsGraphs.daf_get_correlation_between_cells_and_projected_metacells_vector(
             daf, **_property_get_given(axis, entries, via, empty_value)
         )
     )
 
 
-def get_gene_correlation_change_vector(
+def sharpened_get_gene_correlation_change_vector(
     *,
     daf: DafReader,
     base_daf: DafReader,
@@ -1274,11 +1274,11 @@ def get_gene_correlation_change_vector(
     """
     Get how much the correlation of the ``gene`` changed between the ``base_daf`` and the ``daf``, per each of the
     ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_gene_correlation_change_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.sharpened_get_gene_correlation_change_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_gene_correlation_change_vector(
+        jl.MetacellsGraphs.sharpened_get_gene_correlation_change_vector(
             daf=daf,
             base_daf=base_daf,
             gene=gene,
@@ -1290,7 +1290,7 @@ def get_gene_correlation_change_vector(
 # UMAP coordinates.
 
 
-def fill_umap(
+def daf_fill_umap(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -1302,11 +1302,11 @@ def fill_umap(
     """
     Fill the ``sinks`` with the UMAP ``coordinate`` per each of the ``entries`` of some ``daf`` ``axis``, shown without
     ticks or a grid, and name the entities after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_umap!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_umap!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_umap_b,
+        jl.MetacellsGraphs.daf_fill_umap_b,
         sinks,
         daf,
         coordinate=coordinate,
@@ -1334,7 +1334,7 @@ def put_coordinates_configuration(sinks: Sinks, *, title: str | None | DefaultVa
     _julia_call(jl.MetacellsGraphs.put_coordinates_configuration_b, sinks, **_given(title=title))
 
 
-def get_umap_vector(
+def daf_get_umap_vector(
     daf: DafReader,
     *,
     coordinate: str,
@@ -1343,11 +1343,11 @@ def get_umap_vector(
 ) -> np.ndarray:
     """
     Get the vector of the UMAP ``coordinate`` per each of the ``entries`` of some ``daf`` ``axis``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_umap_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_umap_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_umap_vector(
+        jl.MetacellsGraphs.daf_get_umap_vector(
             daf, coordinate=coordinate, **_given(axis=axis, entries=_to_julia_array(entries))
         )
     )
@@ -1356,66 +1356,66 @@ def get_umap_vector(
 # Gene selection.
 
 
-def get_top_marker_gene_indices(daf: DafReader, *, markers_count: int) -> np.ndarray:
+def daf_get_top_marker_gene_indices(daf: DafReader, *, markers_count: int) -> np.ndarray:
     """
     Get the (1-based) indices of the ``markers_count`` best marker genes of a ``daf`` repository, to pass as the
     ``genes`` of another data source. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_top_marker_gene_indices>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_top_marker_gene_indices>`
     for details.
     """
-    return _from_julia_array(jl.MetacellsGraphs.get_top_marker_gene_indices(daf, markers_count=markers_count))
+    return _from_julia_array(jl.MetacellsGraphs.daf_get_top_marker_gene_indices(daf, markers_count=markers_count))
 
 
-def get_skeleton_gene_indices(daf: DafReader) -> np.ndarray:
+def daf_get_skeleton_gene_indices(daf: DafReader) -> np.ndarray:
     """
     Get the (1-based) indices of the skeleton genes of a ``daf`` repository, to pass as the ``genes`` of another data
     source. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_skeleton_gene_indices>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_skeleton_gene_indices>`
     for details.
     """
-    return _from_julia_array(jl.MetacellsGraphs.get_skeleton_gene_indices(daf))
+    return _from_julia_array(jl.MetacellsGraphs.daf_get_skeleton_gene_indices(daf))
 
 
-def get_pertinent_marker_gene_indices(daf: DafReader) -> np.ndarray:
+def daf_get_pertinent_marker_gene_indices(daf: DafReader) -> np.ndarray:
     """
     Get the (1-based) indices of the pertinent marker genes of a ``daf`` repository (see
-    :py:func:`get_is_pertinent_marker_vector`), to pass as the ``genes`` of another data source. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_pertinent_marker_gene_indices>`
+    :py:func:`daf_get_is_pertinent_marker_vector`), to pass as the ``genes`` of another data source. See the Julia
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_pertinent_marker_gene_indices>`
     for details.
     """
-    return _from_julia_array(jl.MetacellsGraphs.get_pertinent_marker_gene_indices(daf))
+    return _from_julia_array(jl.MetacellsGraphs.daf_get_pertinent_marker_gene_indices(daf))
 
 
-def get_most_correlated_gene_indices(
+def daf_get_most_correlated_gene_indices(
     daf: DafReader, *, gene: str, genes_count: int, is_anti_correlated: bool | DefaultValue = DEFAULT
 ) -> np.ndarray:
     """
     Get the (1-based) indices of the ``genes_count`` genes most correlated with the ``gene`` (or, if
     ``is_anti_correlated``, most anti-correlated with it), strongest first. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_most_correlated_gene_indices>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_most_correlated_gene_indices>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_most_correlated_gene_indices(
+        jl.MetacellsGraphs.daf_get_most_correlated_gene_indices(
             daf, gene=gene, genes_count=genes_count, **_given(is_anti_correlated=is_anti_correlated)
         )
     )
 
 
-def get_gene_markers_correlation_vector(daf: DafReader, *, gene: str) -> np.ndarray:
+def daf_get_gene_markers_correlation_vector(daf: DafReader, *, gene: str) -> np.ndarray:
     """
     Get the correlation between the log expression of the ``gene`` and of each gene across the metacells of a ``daf``
     repository (zero for non-marker genes). See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_gene_markers_correlation_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_gene_markers_correlation_vector>`
     for details.
     """
-    return _from_julia_array(jl.MetacellsGraphs.get_gene_markers_correlation_vector(daf, gene=gene))
+    return _from_julia_array(jl.MetacellsGraphs.daf_get_gene_markers_correlation_vector(daf, gene=gene))
 
 
 # Entry masks.
 
 
-def get_is_in_categories_vector(
+def daf_get_is_in_categories_vector(
     daf: DafReader,
     *,
     axis: str,
@@ -1427,11 +1427,11 @@ def get_is_in_categories_vector(
     """
     Get whether the category ``property`` of each entry of the ``daf`` ``axis`` is one of the ``categories``, as a mask
     to pass as the ``entries`` of another data source. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_in_categories_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_is_in_categories_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_is_in_categories_vector(
+        jl.MetacellsGraphs.daf_get_is_in_categories_vector(
             daf,
             axis=axis,
             property=property,
@@ -1441,33 +1441,35 @@ def get_is_in_categories_vector(
     )
 
 
-def get_is_in_neighborhood_vector(
+def daf_get_is_in_neighborhood_vector(
     daf: DafReader, *, axis: str | DefaultValue = DEFAULT, block: str, via: Via | None | DefaultValue = DEFAULT
 ) -> np.ndarray:
     """
     Get whether each entry of the ``daf`` ``axis`` (by default, the metacells) is in the neighborhood of the ``block``,
     as a mask to pass as the ``entries`` of another data source. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_in_neighborhood_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_is_in_neighborhood_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_is_in_neighborhood_vector(
+        jl.MetacellsGraphs.daf_get_is_in_neighborhood_vector(
             daf, block=block, **_given(axis=axis, via=_to_julia_array(via))
         )
     )
 
 
-def get_is_in_environment_vector(
+def daf_get_is_in_environment_vector(
     daf: DafReader, *, axis: str | DefaultValue = DEFAULT, block: str, via: Via | None | DefaultValue = DEFAULT
 ) -> np.ndarray:
     """
     Get whether each entry of the ``daf`` ``axis`` (by default, the metacells) is in the environment of the ``block``,
     as a mask to pass as the ``entries`` of another data source. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_in_environment_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_is_in_environment_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_is_in_environment_vector(daf, block=block, **_given(axis=axis, via=_to_julia_array(via)))
+        jl.MetacellsGraphs.daf_get_is_in_environment_vector(
+            daf, block=block, **_given(axis=axis, via=_to_julia_array(via))
+        )
     )
 
 
@@ -1505,7 +1507,7 @@ def put_fixed_size_configuration(sinks: Sinks, *, size: float) -> None:
     _julia_call(jl.MetacellsGraphs.put_fixed_size_configuration_b, sinks, size=size)
 
 
-def get_size_vector(
+def daf_get_size_vector(
     daf: DafReader,
     *,
     axis: str,
@@ -1516,11 +1518,11 @@ def get_size_vector(
 ) -> np.ndarray:
     """
     Get the size (count) ``property`` of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_size_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_size_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_size_vector(
+        jl.MetacellsGraphs.daf_get_size_vector(
             daf,
             axis=axis,
             property=property,
@@ -1529,7 +1531,7 @@ def get_size_vector(
     )
 
 
-def fill_size(
+def daf_fill_size(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -1546,11 +1548,11 @@ def fill_size(
     """
     Fill the ``sinks`` with the size (count) ``property`` of each of the ``entries`` of the ``daf`` ``axis``, shown
     by :py:func:`put_size_configuration`, and name the entities after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_size!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_size!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_size_b,
+        jl.MetacellsGraphs.daf_fill_size_b,
         sinks,
         daf,
         axis=axis,
@@ -1592,7 +1594,7 @@ def put_size_values(
     )
 
 
-def fill_total_UMIs(  # pylint: disable=invalid-name
+def daf_fill_total_UMIs(  # pylint: disable=invalid-name
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -1608,11 +1610,11 @@ def fill_total_UMIs(  # pylint: disable=invalid-name
     """
     Fill the ``sinks`` with the total UMIs of each of the ``entries`` of the ``daf`` ``axis``, shown as a count, and
     name the entities after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_total_UMIs!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_total_UMIs!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_total_UMIs_b,
+        jl.MetacellsGraphs.daf_fill_total_UMIs_b,
         sinks,
         daf,
         **_given(
@@ -1628,7 +1630,7 @@ def fill_total_UMIs(  # pylint: disable=invalid-name
     )
 
 
-def get_total_UMIs_vector(  # pylint: disable=invalid-name
+def daf_get_total_UMIs_vector(  # pylint: disable=invalid-name
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -1638,18 +1640,18 @@ def get_total_UMIs_vector(  # pylint: disable=invalid-name
 ) -> np.ndarray:
     """
     Get the total UMIs of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_total_UMIs_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_total_UMIs_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_total_UMIs_vector(
+        jl.MetacellsGraphs.daf_get_total_UMIs_vector(
             daf,
             **_given(axis=axis, entries=_to_julia_array(entries), via=_to_julia_array(via), empty_value=empty_value),
         )
     )
 
 
-def fill_n_cells(
+def daf_fill_n_cells(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -1665,11 +1667,11 @@ def fill_n_cells(
     """
     Fill the ``sinks`` with the number of cells of each of the ``entries`` of the ``daf`` ``axis``, shown as a count,
     and name the entities after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_n_cells!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_n_cells!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_n_cells_b,
+        jl.MetacellsGraphs.daf_fill_n_cells_b,
         sinks,
         daf,
         **_given(
@@ -1685,7 +1687,7 @@ def fill_n_cells(
     )
 
 
-def get_n_cells_vector(
+def daf_get_n_cells_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -1695,18 +1697,18 @@ def get_n_cells_vector(
 ) -> np.ndarray:
     """
     Get the number of cells of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_n_cells_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_n_cells_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_n_cells_vector(
+        jl.MetacellsGraphs.daf_get_n_cells_vector(
             daf,
             **_given(axis=axis, entries=_to_julia_array(entries), via=_to_julia_array(via), empty_value=empty_value),
         )
     )
 
 
-def fill_n_metacells(
+def daf_fill_n_metacells(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -1722,11 +1724,11 @@ def fill_n_metacells(
     """
     Fill the ``sinks`` with the number of metacells of each of the ``entries`` of the ``daf`` ``axis`` (by default, the
     blocks), shown as a count, and name the entities after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_n_metacells!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_n_metacells!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_n_metacells_b,
+        jl.MetacellsGraphs.daf_fill_n_metacells_b,
         sinks,
         daf,
         **_given(
@@ -1742,7 +1744,7 @@ def fill_n_metacells(
     )
 
 
-def get_n_metacells_vector(
+def daf_get_n_metacells_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -1753,18 +1755,18 @@ def get_n_metacells_vector(
     """
     Get the number of metacells of each of the ``entries`` of the ``daf`` ``axis`` (by default, the blocks). See the
     Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_n_metacells_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_n_metacells_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_n_metacells_vector(
+        jl.MetacellsGraphs.daf_get_n_metacells_vector(
             daf,
             **_given(axis=axis, entries=_to_julia_array(entries), via=_to_julia_array(via), empty_value=empty_value),
         )
     )
 
 
-def fill_mean_cells_per_metacell(
+def daf_fill_mean_cells_per_metacell(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -1779,11 +1781,11 @@ def fill_mean_cells_per_metacell(
     """
     Fill the ``sinks`` with the mean number of cells per metacell of each of the ``entries`` of the ``daf`` ``axis``
     (by default, the blocks), shown as a count, and name the entities after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_mean_cells_per_metacell!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_mean_cells_per_metacell!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_mean_cells_per_metacell_b,
+        jl.MetacellsGraphs.daf_fill_mean_cells_per_metacell_b,
         sinks,
         daf,
         **_given(
@@ -1798,7 +1800,7 @@ def fill_mean_cells_per_metacell(
     )
 
 
-def get_mean_cells_per_metacell_vector(
+def daf_get_mean_cells_per_metacell_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -1808,17 +1810,17 @@ def get_mean_cells_per_metacell_vector(
     """
     Get the mean number of cells per metacell of each of the ``entries`` of the ``daf`` ``axis`` (by default, the
     blocks). See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_mean_cells_per_metacell_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_mean_cells_per_metacell_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_mean_cells_per_metacell_vector(
+        jl.MetacellsGraphs.daf_get_mean_cells_per_metacell_vector(
             daf, **_given(axis=axis, entries=_to_julia_array(entries), via=_to_julia_array(via))
         )
     )
 
 
-def fill_mean_total_UMIs_per_metacell(  # pylint: disable=invalid-name
+def daf_fill_mean_total_UMIs_per_metacell(  # pylint: disable=invalid-name
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -1833,11 +1835,11 @@ def fill_mean_total_UMIs_per_metacell(  # pylint: disable=invalid-name
     """
     Fill the ``sinks`` with the mean total UMIs per metacell of each of the ``entries`` of the ``daf`` ``axis`` (by
     default, the blocks), shown as a count, and name the entities after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_mean_total_UMIs_per_metacell!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_mean_total_UMIs_per_metacell!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_mean_total_UMIs_per_metacell_b,
+        jl.MetacellsGraphs.daf_fill_mean_total_UMIs_per_metacell_b,
         sinks,
         daf,
         **_given(
@@ -1852,7 +1854,7 @@ def fill_mean_total_UMIs_per_metacell(  # pylint: disable=invalid-name
     )
 
 
-def get_mean_total_UMIs_per_metacell_vector(  # pylint: disable=invalid-name
+def daf_get_mean_total_UMIs_per_metacell_vector(  # pylint: disable=invalid-name
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -1862,17 +1864,17 @@ def get_mean_total_UMIs_per_metacell_vector(  # pylint: disable=invalid-name
     """
     Get the mean total UMIs per metacell of each of the ``entries`` of the ``daf`` ``axis`` (by default, the blocks).
     See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_mean_total_UMIs_per_metacell_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_mean_total_UMIs_per_metacell_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_mean_total_UMIs_per_metacell_vector(
+        jl.MetacellsGraphs.daf_get_mean_total_UMIs_per_metacell_vector(
             daf, **_given(axis=axis, entries=_to_julia_array(entries), via=_to_julia_array(via))
         )
     )
 
 
-def fill_mean_total_UMIs_per_cell(  # pylint: disable=invalid-name
+def daf_fill_mean_total_UMIs_per_cell(  # pylint: disable=invalid-name
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -1887,11 +1889,11 @@ def fill_mean_total_UMIs_per_cell(  # pylint: disable=invalid-name
     """
     Fill the ``sinks`` with the mean total UMIs per cell of each of the ``entries`` of the ``daf`` ``axis``, shown as a
     count, and name the entities after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_mean_total_UMIs_per_cell!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_mean_total_UMIs_per_cell!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_mean_total_UMIs_per_cell_b,
+        jl.MetacellsGraphs.daf_fill_mean_total_UMIs_per_cell_b,
         sinks,
         daf,
         **_given(
@@ -1906,7 +1908,7 @@ def fill_mean_total_UMIs_per_cell(  # pylint: disable=invalid-name
     )
 
 
-def get_mean_total_UMIs_per_cell_vector(  # pylint: disable=invalid-name
+def daf_get_mean_total_UMIs_per_cell_vector(  # pylint: disable=invalid-name
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -1915,11 +1917,11 @@ def get_mean_total_UMIs_per_cell_vector(  # pylint: disable=invalid-name
 ) -> np.ndarray:
     """
     Get the mean total UMIs per cell of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_mean_total_UMIs_per_cell_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_mean_total_UMIs_per_cell_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_mean_total_UMIs_per_cell_vector(
+        jl.MetacellsGraphs.daf_get_mean_total_UMIs_per_cell_vector(
             daf, **_given(axis=axis, entries=_to_julia_array(entries), via=_to_julia_array(via))
         )
     )
@@ -1928,7 +1930,7 @@ def get_mean_total_UMIs_per_cell_vector(  # pylint: disable=invalid-name
 # Pooled UMIs.
 
 
-def fill_pooled_UMIs(  # pylint: disable=invalid-name
+def daf_fill_pooled_UMIs(  # pylint: disable=invalid-name
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -1944,11 +1946,11 @@ def fill_pooled_UMIs(  # pylint: disable=invalid-name
     Fill the ``sinks`` with the UMIs of each of the ``entries`` of the ``daf`` genes, pooled over the
     ``pooled_entries`` of the ``pooled_axis`` (by default, all the metacells), shown as a count, and name the entities
     after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_pooled_UMIs!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_pooled_UMIs!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_pooled_UMIs_b,
+        jl.MetacellsGraphs.daf_fill_pooled_UMIs_b,
         sinks,
         daf,
         **_given(
@@ -1963,7 +1965,7 @@ def fill_pooled_UMIs(  # pylint: disable=invalid-name
     )
 
 
-def get_pooled_UMIs_vector(  # pylint: disable=invalid-name
+def daf_get_pooled_UMIs_vector(  # pylint: disable=invalid-name
     daf: DafReader,
     *,
     pooled_axis: str | DefaultValue = DEFAULT,
@@ -1973,11 +1975,11 @@ def get_pooled_UMIs_vector(  # pylint: disable=invalid-name
     """
     Get the UMIs of each of the ``entries`` of the ``daf`` genes, pooled over the ``pooled_entries`` of the
     ``pooled_axis`` (by default, all the metacells). See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_pooled_UMIs_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_pooled_UMIs_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_pooled_UMIs_vector(
+        jl.MetacellsGraphs.daf_get_pooled_UMIs_vector(
             daf,
             **_given(
                 pooled_axis=pooled_axis,
@@ -1988,7 +1990,7 @@ def get_pooled_UMIs_vector(  # pylint: disable=invalid-name
     )
 
 
-def fill_pooled_fraction(
+def daf_fill_pooled_fraction(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -2006,11 +2008,11 @@ def fill_pooled_fraction(
     Fill the ``sinks`` with the expression level of each of the ``entries`` of the ``daf`` genes, pooled over the
     ``pooled_entries`` of the ``pooled_axis`` (by default, all the metacells), shown as an expression level, and name
     the entities after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_pooled_fraction!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_pooled_fraction!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_pooled_fraction_b,
+        jl.MetacellsGraphs.daf_fill_pooled_fraction_b,
         sinks,
         daf,
         **_given(
@@ -2027,7 +2029,7 @@ def fill_pooled_fraction(
     )
 
 
-def get_pooled_fraction_vector(
+def daf_get_pooled_fraction_vector(
     daf: DafReader,
     *,
     pooled_axis: str | DefaultValue = DEFAULT,
@@ -2037,11 +2039,11 @@ def get_pooled_fraction_vector(
     """
     Get the expression level of each of the ``entries`` of the ``daf`` genes, pooled over the ``pooled_entries`` of the
     ``pooled_axis`` (by default, all the metacells). See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_pooled_fraction_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_pooled_fraction_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_pooled_fraction_vector(
+        jl.MetacellsGraphs.daf_get_pooled_fraction_vector(
             daf,
             **_given(
                 pooled_axis=pooled_axis,
@@ -2055,7 +2057,7 @@ def get_pooled_fraction_vector(
 # Blocks.
 
 
-def fill_block(
+def daf_fill_block(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -2071,11 +2073,11 @@ def fill_block(
     """
     Fill the ``sinks`` with the block of each of the ``entries`` of the ``daf`` ``axis``, each block in its own color,
     and name the entities after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_block!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_block!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_block_b,
+        jl.MetacellsGraphs.daf_fill_block_b,
         sinks,
         daf,
         **_given(
@@ -2091,7 +2093,7 @@ def fill_block(
     )
 
 
-def get_block_vector(
+def daf_get_block_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -2101,34 +2103,34 @@ def get_block_vector(
 ) -> np.ndarray:
     """
     Get the block of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_block_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_block_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_block_vector(
+        jl.MetacellsGraphs.daf_get_block_vector(
             daf,
             **_given(axis=axis, entries=_to_julia_array(entries), via=_to_julia_array(via), empty_value=empty_value),
         )
     )
 
 
-def get_block_colors(
+def daf_get_block_colors(
     daf: DafReader, *, empty_value: str | DefaultValue = DEFAULT, empty_color: str | None | DefaultValue = DEFAULT
 ) -> Mapping[str, str]:
     """
     Get the palette of the ``daf`` ``block`` axis, with an additional ``empty_color`` for the ``empty_value`` of entries
     with no block. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_block_colors>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_block_colors>`
     for details.
     """
-    colors = jl.MetacellsGraphs.get_block_colors(daf, **_given(empty_value=empty_value, empty_color=empty_color))
+    colors = jl.MetacellsGraphs.daf_get_block_colors(daf, **_given(empty_value=empty_value, empty_color=empty_color))
     return {str(key): str(jl.getindex(colors, key)) for key in jl.keys(colors)}
 
 
 # Global flow order.
 
 
-def fill_global_flow_order(
+def daf_fill_global_flow_order(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -2141,11 +2143,11 @@ def fill_global_flow_order(
     Fill the ``sinks`` with the global flow order of the type of each of the ``entries`` of the ``daf`` ``axis``, and
     name the entities after the ``entries``. The flow order only arranges the entries, so it adds no hover line. See
     the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_global_flow_order!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_global_flow_order!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_global_flow_order_b,
+        jl.MetacellsGraphs.daf_fill_global_flow_order_b,
         sinks,
         daf,
         **_given(
@@ -2157,7 +2159,7 @@ def fill_global_flow_order(
     )
 
 
-def get_global_flow_order_vector(
+def daf_get_global_flow_order_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -2167,11 +2169,11 @@ def get_global_flow_order_vector(
 ) -> np.ndarray:
     """
     Get the global flow order of the type of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_global_flow_order_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_global_flow_order_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_global_flow_order_vector(
+        jl.MetacellsGraphs.daf_get_global_flow_order_vector(
             daf,
             **_given(axis=axis, entries=_to_julia_array(entries), type_property=type_property, empty_value=empty_value),
         )
@@ -2181,7 +2183,7 @@ def get_global_flow_order_vector(
 # Types.
 
 
-def fill_type(
+def daf_fill_type(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -2197,11 +2199,11 @@ def fill_type(
     """
     Fill the ``sinks`` with the type of each of the ``entries`` of the ``daf`` ``axis``, colored by the palette of the
     ``colors_axis`` (by default, the ``color`` of each type), and name the entities after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_type!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_type!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_type_b,
+        jl.MetacellsGraphs.daf_fill_type_b,
         sinks,
         daf,
         **_given(
@@ -2217,7 +2219,7 @@ def fill_type(
     )
 
 
-def get_type_vector(
+def daf_get_type_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -2227,52 +2229,52 @@ def get_type_vector(
 ) -> np.ndarray:
     """
     Get the type of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_type_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_type_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_type_vector(
+        jl.MetacellsGraphs.daf_get_type_vector(
             daf,
             **_given(axis=axis, entries=_to_julia_array(entries), via=_to_julia_array(via), empty_value=empty_value),
         )
     )
 
 
-def get_type_colors(
+def daf_get_type_colors(
     daf: DafReader, *, empty_value: str | DefaultValue = DEFAULT, empty_color: str | None | DefaultValue = DEFAULT
 ) -> Mapping[str, str]:
     """
     Get the palette of the ``daf`` ``type`` axis (the ``color`` of each type), with an additional ``empty_color`` for
     the ``empty_value`` of entries with no type. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_type_colors>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_type_colors>`
     for details.
     """
-    colors = jl.MetacellsGraphs.get_type_colors(daf, **_given(empty_value=empty_value, empty_color=empty_color))
+    colors = jl.MetacellsGraphs.daf_get_type_colors(daf, **_given(empty_value=empty_value, empty_color=empty_color))
     return {str(key): str(jl.getindex(colors, key)) for key in jl.keys(colors)}
 
 
-def get_type_axes(daf: DafReader, *, axis: str) -> list[str]:
+def daf_get_type_axes(daf: DafReader, *, axis: str) -> list[str]:
     """
     Get the names of the type axes of the entries of the ``daf`` ``axis``, sorted by name. An axis ``X`` is a type axis
     if the ``daf`` has a ``Bool`` scalar ``X_is_type`` which is true; the ``type`` axis is one unless ``type_is_type``
     is false. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_type_axes>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_type_axes>`
     for details.
     """
-    return [str(name) for name in jl.MetacellsGraphs.get_type_axes(daf, axis=axis)]
+    return [str(name) for name in jl.MetacellsGraphs.daf_get_type_axes(daf, axis=axis)]
 
 
-def get_type_group_axes(daf: DafReader, *, type_axis: str) -> list[str]:
+def daf_get_type_group_axes(daf: DafReader, *, type_axis: str) -> list[str]:
     """
     Get the names of the axes which group the types of the ``daf`` ``type_axis``, sorted by name. An axis ``Y`` groups
     types if the ``daf`` has a ``Bool`` scalar ``Y_is_type_group`` which is true. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_type_group_axes>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_type_group_axes>`
     for details.
     """
-    return [str(name) for name in jl.MetacellsGraphs.get_type_group_axes(daf, type_axis=type_axis)]
+    return [str(name) for name in jl.MetacellsGraphs.daf_get_type_group_axes(daf, type_axis=type_axis)]
 
 
-def get_focused_type_vector(
+def daf_get_focused_type_vector(
     daf: DafReader,
     *,
     axis: str,
@@ -2286,11 +2288,11 @@ def get_focused_type_vector(
     """
     Get the type of each of the ``entries`` of the ``daf`` ``axis``, focused on one ``group`` of the ``group_axis``: an
     entry whose type is in the ``group`` gets its type, and any other entry gets the group of its type. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_focused_type_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_focused_type_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_focused_type_vector(
+        jl.MetacellsGraphs.daf_get_focused_type_vector(
             daf,
             axis=axis,
             type_axis=type_axis,
@@ -2301,7 +2303,7 @@ def get_focused_type_vector(
     )
 
 
-def get_focused_type_colors(
+def daf_get_focused_type_colors(
     daf: DafReader,
     *,
     type_axis: str,
@@ -2312,12 +2314,12 @@ def get_focused_type_colors(
     empty_color: str | None | DefaultValue = DEFAULT,
 ) -> Mapping[str, str]:
     """
-    Get the palette of the values of :py:func:`get_focused_type_vector`: the types of the ``group`` in their colors, and
-    the other groups grey, or with ``color_other_groups`` in their own colors. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_focused_type_colors>`
+    Get the palette of the values of :py:func:`daf_get_focused_type_vector`: the types of the ``group`` in their colors,
+    and the other groups grey, or with ``color_other_groups`` in their own colors. See the Julia
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_focused_type_colors>`
     for details.
     """
-    colors = jl.MetacellsGraphs.get_focused_type_colors(
+    colors = jl.MetacellsGraphs.daf_get_focused_type_colors(
         daf,
         type_axis=type_axis,
         group_axis=group_axis,
@@ -2327,7 +2329,7 @@ def get_focused_type_colors(
     return {str(key): str(jl.getindex(colors, key)) for key in jl.keys(colors)}
 
 
-def fill_focused_type(
+def daf_fill_focused_type(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -2345,13 +2347,13 @@ def fill_focused_type(
 ) -> None:
     """
     Fill the ``sinks`` with the type of each of the ``entries`` of the ``daf`` ``axis``, focused on one ``group`` (see
-    :py:func:`get_focused_type_vector`), shown using the palette of :py:func:`get_focused_type_colors`, and name the
-    entities after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_focused_type!>`
+    :py:func:`daf_get_focused_type_vector`), shown using the palette of :py:func:`daf_get_focused_type_colors`, and name
+    the entities after the ``entries``. See the Julia
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_focused_type!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_focused_type_b,
+        jl.MetacellsGraphs.daf_fill_focused_type_b,
         sinks,
         daf,
         axis=axis,
@@ -2394,7 +2396,7 @@ def put_category_configuration(
     )
 
 
-def get_category_colors(
+def daf_get_category_colors(
     daf: DafReader,
     *,
     axis: str,
@@ -2405,16 +2407,16 @@ def get_category_colors(
     Get the palette mapping each entry of the ``daf`` ``axis`` of a category to its color (its ``color`` if the axis
     has one, or a computed one otherwise), with an additional ``empty_color`` for the ``empty_value`` of entries with no
     value. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_category_colors>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_category_colors>`
     for details.
     """
-    colors = jl.MetacellsGraphs.get_category_colors(
+    colors = jl.MetacellsGraphs.daf_get_category_colors(
         daf, axis=axis, **_given(empty_value=empty_value, empty_color=empty_color)
     )
     return {str(key): str(jl.getindex(colors, key)) for key in jl.keys(colors)}
 
 
-def get_category_vector(
+def daf_get_category_vector(
     daf: DafReader,
     *,
     axis: str,
@@ -2425,11 +2427,11 @@ def get_category_vector(
 ) -> np.ndarray:
     """
     Get the category ``property`` (e.g. the type) of each of the ``entries`` of the ``daf`` ``axis``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_category_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_category_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_category_vector(
+        jl.MetacellsGraphs.daf_get_category_vector(
             daf,
             axis=axis,
             property=property,
@@ -2438,7 +2440,7 @@ def get_category_vector(
     )
 
 
-def fill_category(
+def daf_fill_category(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -2456,11 +2458,11 @@ def fill_category(
     Fill the ``sinks`` with the category ``property`` of each of the ``entries`` of the ``daf`` ``axis``, shown by
     :py:func:`put_category_configuration` using the palette of the ``colors_axis`` (by default, the axis named after the
     ``property``), and name the entities after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_category!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_category!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_category_b,
+        jl.MetacellsGraphs.daf_fill_category_b,
         sinks,
         daf,
         axis=axis,
@@ -2516,7 +2518,7 @@ def put_boolean_configuration(
     _julia_call(jl.MetacellsGraphs.put_boolean_configuration_b, sinks, **_given(title=title, show_legend=show_legend))
 
 
-def get_boolean_vector(
+def daf_get_boolean_vector(
     daf: DafReader,
     *,
     axis: str,
@@ -2528,11 +2530,11 @@ def get_boolean_vector(
     """
     Get the Boolean ``property`` of each of the ``entries`` of the ``daf`` ``axis``. This can be shown as colors, or
     used as a mask. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_boolean_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_boolean_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_boolean_vector(
+        jl.MetacellsGraphs.daf_get_boolean_vector(
             daf,
             axis=axis,
             property=property,
@@ -2541,7 +2543,7 @@ def get_boolean_vector(
     )
 
 
-def fill_boolean(
+def daf_fill_boolean(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -2556,11 +2558,11 @@ def fill_boolean(
     """
     Fill the ``sinks`` with the Boolean ``property`` of each of the ``entries`` of the ``daf`` ``axis``, shown by
     :py:func:`put_boolean_configuration`, and name the entities after the ``entries``. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_boolean!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_boolean!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_boolean_b,
+        jl.MetacellsGraphs.daf_fill_boolean_b,
         sinks,
         daf,
         axis=axis,
@@ -2601,7 +2603,7 @@ def put_boolean_values(
 # Gene flags.
 
 
-def fill_is_lateral(
+def daf_fill_is_lateral(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -2614,18 +2616,18 @@ def fill_is_lateral(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is lateral. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_lateral!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_is_lateral!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_is_lateral_b,
+        jl.MetacellsGraphs.daf_fill_is_lateral_b,
         sinks,
         daf,
         **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
-def get_is_lateral_vector(
+def daf_get_is_lateral_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -2635,15 +2637,15 @@ def get_is_lateral_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is lateral. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_lateral_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_is_lateral_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_is_lateral_vector(daf, **_property_get_given(axis, entries, via, empty_value))
+        jl.MetacellsGraphs.daf_get_is_lateral_vector(daf, **_property_get_given(axis, entries, via, empty_value))
     )
 
 
-def fill_is_marker(
+def daf_fill_is_marker(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -2656,18 +2658,18 @@ def fill_is_marker(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is a marker gene. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_marker!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_is_marker!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_is_marker_b,
+        jl.MetacellsGraphs.daf_fill_is_marker_b,
         sinks,
         daf,
         **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
-def get_is_marker_vector(
+def daf_get_is_marker_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -2677,15 +2679,15 @@ def get_is_marker_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is a marker gene. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_marker_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_is_marker_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_is_marker_vector(daf, **_property_get_given(axis, entries, via, empty_value))
+        jl.MetacellsGraphs.daf_get_is_marker_vector(daf, **_property_get_given(axis, entries, via, empty_value))
     )
 
 
-def get_is_pertinent_marker_vector(
+def daf_get_is_pertinent_marker_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -2695,15 +2697,17 @@ def get_is_pertinent_marker_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is a pertinent marker gene: a marker gene which isn't lateral. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_pertinent_marker_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_is_pertinent_marker_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_is_pertinent_marker_vector(daf, **_property_get_given(axis, entries, via, empty_value))
+        jl.MetacellsGraphs.daf_get_is_pertinent_marker_vector(
+            daf, **_property_get_given(axis, entries, via, empty_value)
+        )
     )
 
 
-def fill_is_transcription_factor(
+def daf_fill_is_transcription_factor(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -2716,18 +2720,18 @@ def fill_is_transcription_factor(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is a transcription factor (binds to DNA). See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_transcription_factor!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_is_transcription_factor!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_is_transcription_factor_b,
+        jl.MetacellsGraphs.daf_fill_is_transcription_factor_b,
         sinks,
         daf,
         **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
-def get_is_transcription_factor_vector(
+def daf_get_is_transcription_factor_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -2737,17 +2741,17 @@ def get_is_transcription_factor_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is a transcription factor. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_transcription_factor_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_is_transcription_factor_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_is_transcription_factor_vector(
+        jl.MetacellsGraphs.daf_get_is_transcription_factor_vector(
             daf, **_property_get_given(axis, entries, via, empty_value)
         )
     )
 
 
-def fill_is_regulator(
+def daf_fill_is_regulator(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -2760,18 +2764,18 @@ def fill_is_regulator(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene regulates the expression of other genes. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_regulator!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_is_regulator!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_is_regulator_b,
+        jl.MetacellsGraphs.daf_fill_is_regulator_b,
         sinks,
         daf,
         **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
-def get_is_regulator_vector(
+def daf_get_is_regulator_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -2781,15 +2785,15 @@ def get_is_regulator_vector(
 ) -> np.ndarray:
     """
     Get whether each gene regulates the expression of other genes. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_regulator_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_is_regulator_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_is_regulator_vector(daf, **_property_get_given(axis, entries, via, empty_value))
+        jl.MetacellsGraphs.daf_get_is_regulator_vector(daf, **_property_get_given(axis, entries, via, empty_value))
     )
 
 
-def fill_is_forbidden(
+def daf_fill_is_forbidden(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -2802,18 +2806,18 @@ def fill_is_forbidden(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is forbidden. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_forbidden!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_is_forbidden!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_is_forbidden_b,
+        jl.MetacellsGraphs.daf_fill_is_forbidden_b,
         sinks,
         daf,
         **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
-def get_is_forbidden_vector(
+def daf_get_is_forbidden_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -2823,15 +2827,15 @@ def get_is_forbidden_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is forbidden. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_forbidden_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_is_forbidden_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_is_forbidden_vector(daf, **_property_get_given(axis, entries, via, empty_value))
+        jl.MetacellsGraphs.daf_get_is_forbidden_vector(daf, **_property_get_given(axis, entries, via, empty_value))
     )
 
 
-def fill_is_skeleton(
+def daf_fill_is_skeleton(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -2844,18 +2848,18 @@ def fill_is_skeleton(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is a skeleton gene. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_skeleton!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_is_skeleton!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_is_skeleton_b,
+        jl.MetacellsGraphs.daf_fill_is_skeleton_b,
         sinks,
         daf,
         **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
-def get_is_skeleton_vector(
+def daf_get_is_skeleton_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -2865,15 +2869,15 @@ def get_is_skeleton_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is a skeleton gene. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_skeleton_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_is_skeleton_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_is_skeleton_vector(daf, **_property_get_given(axis, entries, via, empty_value))
+        jl.MetacellsGraphs.daf_get_is_skeleton_vector(daf, **_property_get_given(axis, entries, via, empty_value))
     )
 
 
-def fill_is_correlated_with_skeleton(
+def daf_fill_is_correlated_with_skeleton(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -2886,18 +2890,18 @@ def fill_is_correlated_with_skeleton(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is correlated with some skeleton gene. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_correlated_with_skeleton!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_is_correlated_with_skeleton!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_is_correlated_with_skeleton_b,
+        jl.MetacellsGraphs.daf_fill_is_correlated_with_skeleton_b,
         sinks,
         daf,
         **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
-def get_is_correlated_with_skeleton_vector(
+def daf_get_is_correlated_with_skeleton_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -2907,17 +2911,17 @@ def get_is_correlated_with_skeleton_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is correlated with some skeleton gene. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_correlated_with_skeleton_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_is_correlated_with_skeleton_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_is_correlated_with_skeleton_vector(
+        jl.MetacellsGraphs.daf_get_is_correlated_with_skeleton_vector(
             daf, **_property_get_given(axis, entries, via, empty_value)
         )
     )
 
 
-def fill_is_mitochondrial(
+def daf_fill_is_mitochondrial(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -2930,18 +2934,18 @@ def fill_is_mitochondrial(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is mitochondrial. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_mitochondrial!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_is_mitochondrial!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_is_mitochondrial_b,
+        jl.MetacellsGraphs.daf_fill_is_mitochondrial_b,
         sinks,
         daf,
         **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
-def get_is_mitochondrial_vector(
+def daf_get_is_mitochondrial_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -2951,15 +2955,15 @@ def get_is_mitochondrial_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is mitochondrial. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_mitochondrial_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_is_mitochondrial_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_is_mitochondrial_vector(daf, **_property_get_given(axis, entries, via, empty_value))
+        jl.MetacellsGraphs.daf_get_is_mitochondrial_vector(daf, **_property_get_given(axis, entries, via, empty_value))
     )
 
 
-def fill_is_ribosomal(
+def daf_fill_is_ribosomal(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -2972,18 +2976,18 @@ def fill_is_ribosomal(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is ribosomal. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_ribosomal!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_is_ribosomal!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_is_ribosomal_b,
+        jl.MetacellsGraphs.daf_fill_is_ribosomal_b,
         sinks,
         daf,
         **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
-def get_is_ribosomal_vector(
+def daf_get_is_ribosomal_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -2993,15 +2997,15 @@ def get_is_ribosomal_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is ribosomal. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_ribosomal_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_is_ribosomal_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_is_ribosomal_vector(daf, **_property_get_given(axis, entries, via, empty_value))
+        jl.MetacellsGraphs.daf_get_is_ribosomal_vector(daf, **_property_get_given(axis, entries, via, empty_value))
     )
 
 
-def fill_is_excluded(
+def daf_fill_is_excluded(
     sinks: VectorDataSinks,
     daf: DafReader,
     *,
@@ -3014,18 +3018,18 @@ def fill_is_excluded(
 ) -> None:
     """
     Fill the ``sinks`` with whether each gene is excluded. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.fill_is_excluded!>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_fill_is_excluded!>`
     for details.
     """
     _julia_call(
-        jl.MetacellsGraphs.fill_is_excluded_b,
+        jl.MetacellsGraphs.daf_fill_is_excluded_b,
         sinks,
         daf,
         **_property_fill_given(axis, entries, via, empty_value, title, show_legend),
     )
 
 
-def get_is_excluded_vector(
+def daf_get_is_excluded_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
@@ -3035,11 +3039,11 @@ def get_is_excluded_vector(
 ) -> np.ndarray:
     """
     Get whether each gene is excluded. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_is_excluded_vector>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_is_excluded_vector>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_is_excluded_vector(daf, **_property_get_given(axis, entries, via, empty_value))
+        jl.MetacellsGraphs.daf_get_is_excluded_vector(daf, **_property_get_given(axis, entries, via, empty_value))
     )
 
 
@@ -3078,21 +3082,21 @@ def _property_get_given(
 # Low level queries.
 
 
-def get_vector_query(
+def daf_get_vector_query(
     daf: DafReader, *, query: str, entries: StringsVector | BoolsVector | DefaultValue = DEFAULT
 ) -> np.ndarray:
     """
     Execute a vector ``query`` on a ``daf`` repository, for the ``entries`` of its result (their names, or a Boolean
     per entry). If left out, the entries are the whole result. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_vector_query>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_vector_query>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_vector_query(daf, query=query, **_given(entries=_to_julia_array(entries)))
+        jl.MetacellsGraphs.daf_get_vector_query(daf, query=query, **_given(entries=_to_julia_array(entries)))
     )
 
 
-def get_matrix_query(
+def daf_get_matrix_query(
     daf: DafReader,
     *,
     query: str,
@@ -3103,11 +3107,11 @@ def get_matrix_query(
     Execute a matrix ``query`` on a ``daf`` repository, for the ``row_entries`` and ``column_entries`` of its result
     (their names, or a Boolean per entry). If left out, the row entries are all the rows of the result, and the column
     entries are all the columns of the result. See the Julia
-    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_matrix_query>`
+    :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_matrix_query>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_matrix_query(
+        jl.MetacellsGraphs.daf_get_matrix_query(
             daf,
             query=query,
             **_given(row_entries=_to_julia_array(row_entries), column_entries=_to_julia_array(column_entries)),

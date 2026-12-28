@@ -31,8 +31,8 @@ from .data_sources import METACELL_POINT_SIZE_FOR_GRAPHS
 from .data_sources import SIGNIFICANT_FOLD_FOR_GRAPHS
 from .data_sources import TOP_MARKERS_COUNT_FOR_GRAPHS
 from .data_sources import Entries
+from .data_sources import daf_get_differential_expression_report
 from .data_sources import function_default
-from .data_sources import get_differential_expression_report
 from .data_sources import put_fixed_size_configuration
 from .heatmap_graphs import put_genes_heatmap_configuration
 from .julia_import import DEFAULT
@@ -169,7 +169,7 @@ def ad_differential_expression_graph(
     if len(report) == 0:
         if isinstance(min_significant_gene_UMIs, DefaultValue):
             min_significant_gene_UMIs = function_default(
-                get_differential_expression_report, "min_significant_gene_UMIs"
+                daf_get_differential_expression_report, "min_significant_gene_UMIs"
             )
         raise ValueError(
             f"none of the genes has {min_significant_gene_UMIs} UMIs in the X and Y entries of the metacell"
