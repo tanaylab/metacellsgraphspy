@@ -402,6 +402,7 @@ def ad_get_differential_expression_report(
             x_total_UMIs=float(total_umis[x_indices].sum()),
             y_total_UMIs=float(total_umis[y_indices].sum()),
             is_lateral_per_gene=_var_flag_vector(adata, column="lateral_gene", entries=None),
+            is_marker_per_gene=_var_flag_vector(adata, column="marker_gene", entries=None),
             genes=genes,
             gene_fraction_regularization=gene_fraction_regularization,
             min_significant_gene_UMIs=min_significant_gene_UMIs,
@@ -409,7 +410,14 @@ def ad_get_differential_expression_report(
 
     return _memoized(
         ad_get_differential_expression_report,
-        (adata.X, adata.obs_names, adata.var_names, adata.obs["total_umis"].values, adata.var["lateral_gene"].values),
+        (
+            adata.X,
+            adata.obs_names,
+            adata.var_names,
+            adata.obs["total_umis"].values,
+            adata.var["lateral_gene"].values,
+            adata.var["marker_gene"].values,
+        ),
         (
             _entries_key(x_entries),
             _entries_key(y_entries),

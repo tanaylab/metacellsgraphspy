@@ -381,7 +381,7 @@ def test_ad_differential_expression_report() -> None:
         x_total_UMIs=20000.0,
         y_total_UMIs=20000.0,
         is_lateral_per_gene=np.array([False, False, False, True, False]),
-        genes=np.array([True, True, True, True, False]),
+        is_marker_per_gene=np.array([True, True, True, True, False]),
     )
     adata = _groups_adata()
     for x_matrix in (adata.X, sp.csr_matrix(adata.X)):

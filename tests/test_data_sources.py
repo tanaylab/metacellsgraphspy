@@ -159,7 +159,9 @@ def test_get_vectors() -> None:
     assert list(mg.get_size_vector(daf, axis="metacell", property="n_cells")) == [10, 20, 30]
     assert list(mg.get_category_vector(daf, axis="metacell", property="type")) == ["T1", "T2", ""]
     assert mg.get_category_colors(daf, axis="type") == mg.get_type_colors(daf)
-    assert list(mg.get_vector_query(daf, query="@ metacell : n_cells", indices=[2])) == [20]
+    assert list(mg.get_vector_query(daf, query="@ metacell : n_cells", entries=["M2"])) == [20]
+    assert list(mg.get_vector_query(daf, query="@ metacell : n_cells", entries=[False, True, False])) == [20]
+    assert list(mg.get_vector_query(daf, query="@ metacell : n_cells")) == [10, 20, 30]
 
 
 def test_type_axes() -> None:
@@ -231,8 +233,10 @@ def test_get_matrices() -> None:
     matrix = mg.get_axes_matrix(daf, rows_axis="gene", columns_axis="metacell", query_suffix=":: linear_fraction")
     assert matrix.shape == (3, 3)
 
-    matrix = mg.get_matrix_query(daf, query="@ gene @ metacell :: linear_fraction", row_indices=[3])
+    matrix = mg.get_matrix_query(daf, query="@ gene @ metacell :: linear_fraction", row_entries=["C"])
     assert matrix.shape == (1, 3)
+    matrix = mg.get_matrix_query(daf, query="@ gene @ metacell :: linear_fraction", column_entries=[True, False, True])
+    assert matrix.shape == (3, 2)
 
 
 def test_fill_a_heatmap_graph() -> None:
@@ -519,5 +523,6 @@ def test_differential_expression_report() -> None:
         x_total_UMIs=3000,
         y_total_UMIs=3000,
         is_lateral_per_gene=np.array([False, True, False]),
+        is_marker_per_gene=np.array([True, True, True]),
     )
     pd.testing.assert_frame_equal(in_hand_report, report)

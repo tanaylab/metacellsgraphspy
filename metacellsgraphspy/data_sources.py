@@ -359,7 +359,7 @@ def fill_axis_vector_data(
     query_suffix: str,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: str | float | bool | None | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     hover_format: HoverFormat | None | DefaultValue = DEFAULT,
 ) -> None:
@@ -392,7 +392,7 @@ def get_axis_vector(
     query_suffix: str,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: str | float | bool | None | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
 ) -> np.ndarray:
     """
     Get the result of the query ``@ axis via query_suffix`` for each of the ``entries`` of the ``daf`` ``axis``. See the
@@ -523,8 +523,8 @@ def fill_axes_names_data(
     *,
     rows_axis: str,
     columns_axis: str,
-    row_entries: Entries | None | DefaultValue = DEFAULT,
-    column_entries: Entries | None | DefaultValue = DEFAULT,
+    row_entries: Entries | DefaultValue = DEFAULT,
+    column_entries: Entries | DefaultValue = DEFAULT,
 ) -> None:
     """
     Name the rows of the ``sinks`` after the ``row_entries`` of the ``daf`` ``rows_axis``, and their columns after the
@@ -549,8 +549,8 @@ def fill_axes_matrix_data(
     rows_axis: str,
     columns_axis: str,
     query_suffix: str,
-    row_entries: Entries | None | DefaultValue = DEFAULT,
-    column_entries: Entries | None | DefaultValue = DEFAULT,
+    row_entries: Entries | DefaultValue = DEFAULT,
+    column_entries: Entries | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     hover_format: HoverFormat | None | DefaultValue = DEFAULT,
 ) -> None:
@@ -582,8 +582,8 @@ def get_axes_matrix(
     rows_axis: str,
     columns_axis: str,
     query_suffix: str,
-    row_entries: Entries | None | DefaultValue = DEFAULT,
-    column_entries: Entries | None | DefaultValue = DEFAULT,
+    row_entries: Entries | DefaultValue = DEFAULT,
+    column_entries: Entries | DefaultValue = DEFAULT,
 ) -> np.ndarray:
     """
     Get the result of the query ``@ rows_axis @ columns_axis query_suffix`` for each of the ``row_entries`` and
@@ -640,7 +640,7 @@ def fill_gene_expression(
     *,
     gene: str,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     gene_fraction_regularization: float | DefaultValue = DEFAULT,
     percent: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -693,9 +693,9 @@ def fill_genes_expression_matrix(
     sinks: MatrixDataSinks,
     daf: DafReader,
     *,
-    genes: Entries | None | DefaultValue = DEFAULT,
+    genes: Entries | DefaultValue = DEFAULT,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     gene_fraction_regularization: float | DefaultValue = DEFAULT,
     percent: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -731,9 +731,9 @@ def fill_genes_expression_matrix(
 def get_genes_expression_matrix(
     daf: DafReader,
     *,
-    genes: Entries | None | DefaultValue = DEFAULT,
+    genes: Entries | DefaultValue = DEFAULT,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
 ) -> np.ndarray:
     """
     Get the matrix of the ``genes`` expression level (linear fraction) per each of the ``entries`` of some ``daf``
@@ -755,9 +755,9 @@ def fill_genes_fold_matrix(
     sinks: MatrixDataSinks,
     daf: DafReader,
     *,
-    genes: Entries | None | DefaultValue = DEFAULT,
+    genes: Entries | DefaultValue = DEFAULT,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     max_fold: float | DefaultValue = DEFAULT,
     significant_fold: float | None | DefaultValue = DEFAULT,
     minimal_fold: float | DefaultValue = DEFAULT,
@@ -814,9 +814,9 @@ def put_fold_configuration(
 def get_genes_fold_matrix(
     daf: DafReader,
     *,
-    genes: Entries | None | DefaultValue = DEFAULT,
+    genes: Entries | DefaultValue = DEFAULT,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     significant_fold: float | None | DefaultValue = DEFAULT,
     minimal_fold: float | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -886,13 +886,15 @@ def get_differential_expression_report_of_UMIs(  # pylint: disable=invalid-name
     x_total_UMIs: float,
     y_total_UMIs: float,
     is_lateral_per_gene: BoolsVector,
-    genes: Entries | None | DefaultValue = DEFAULT,
+    is_marker_per_gene: BoolsVector,
+    genes: Entries | DefaultValue = DEFAULT,
     gene_fraction_regularization: float | DefaultValue = DEFAULT,
     min_significant_gene_UMIs: int | DefaultValue = DEFAULT,
 ) -> pd.DataFrame:
     """
-    Compare the expression of the ``genes`` (by default, all of them) between two groups, given the UMIs of each of the
-    ``gene_names`` in each group, and the total UMIs of each group. The report is the same as that of
+    Compare the expression of the ``genes`` (by default, the marker genes, by ``is_marker_per_gene``) between two
+    groups, given the UMIs of each of the ``gene_names`` in each group, and the total UMIs of each group. The report is
+    the same as that of
     :py:func:`get_differential_expression_report`. See the Julia
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_differential_expression_report_of_UMIs>`
     for details.
@@ -905,6 +907,7 @@ def get_differential_expression_report_of_UMIs(  # pylint: disable=invalid-name
             x_total_UMIs=x_total_UMIs,
             y_total_UMIs=y_total_UMIs,
             is_lateral_per_gene=_to_julia_array(is_lateral_per_gene),
+            is_marker_per_gene=_to_julia_array(is_marker_per_gene),
             **_given(
                 genes=_to_julia_array(genes),
                 gene_fraction_regularization=gene_fraction_regularization,
@@ -923,7 +926,7 @@ def fill_gene_correlation(
     *,
     gene: str,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     show_legend: bool | DefaultValue = DEFAULT,
     hover_format: HoverFormat | None | DefaultValue = DEFAULT,
@@ -989,7 +992,7 @@ def fill_gene_correlation_change(
     gene: str,
     axis: str | DefaultValue = DEFAULT,
     base_axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     show_legend: bool | DefaultValue = DEFAULT,
     hover_format: HoverFormat | None | DefaultValue = DEFAULT,
@@ -1043,7 +1046,7 @@ def get_correlation_vector(
     *,
     axis: str,
     property: str,  # pylint: disable=redefined-builtin
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -1068,7 +1071,7 @@ def fill_correlation(
     *,
     axis: str,
     property: str,  # pylint: disable=redefined-builtin
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
@@ -1127,7 +1130,7 @@ def fill_correlation_between_cells_and_punctuated_metacells(  # pylint: disable=
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -1151,7 +1154,7 @@ def get_correlation_between_cells_and_punctuated_metacells_vector(  # pylint: di
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -1172,7 +1175,7 @@ def fill_correlation_between_cells_and_projected_punctuated_metacells(  # pylint
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -1197,7 +1200,7 @@ def get_correlation_between_cells_and_projected_punctuated_metacells_vector(  # 
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -1218,7 +1221,7 @@ def fill_correlation_between_cells_and_projected_metacells(  # pylint: disable=i
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -1243,7 +1246,7 @@ def get_correlation_between_cells_and_projected_metacells_vector(  # pylint: dis
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -1266,7 +1269,7 @@ def get_gene_correlation_change_vector(
     gene: str,
     axis: str | DefaultValue = DEFAULT,
     base_axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
 ) -> np.ndarray:
     """
     Get how much the correlation of the ``gene`` changed between the ``base_daf`` and the ``daf``, per each of the
@@ -1293,7 +1296,7 @@ def fill_umap(
     *,
     coordinate: str,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
 ) -> None:
     """
@@ -1336,7 +1339,7 @@ def get_umap_vector(
     *,
     coordinate: str,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
 ) -> np.ndarray:
     """
     Get the vector of the UMAP ``coordinate`` per each of the ``entries`` of some ``daf`` ``axis``. See the Julia
@@ -1507,7 +1510,7 @@ def get_size_vector(
     *,
     axis: str,
     property: str,  # pylint: disable=redefined-builtin
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -1532,7 +1535,7 @@ def fill_size(
     *,
     axis: str,
     property: str,  # pylint: disable=redefined-builtin
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
@@ -1594,7 +1597,7 @@ def fill_total_UMIs(  # pylint: disable=invalid-name
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -1629,7 +1632,7 @@ def get_total_UMIs_vector(  # pylint: disable=invalid-name
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -1651,7 +1654,7 @@ def fill_n_cells(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -1686,7 +1689,7 @@ def get_n_cells_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -1708,7 +1711,7 @@ def fill_n_metacells(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -1743,7 +1746,7 @@ def get_n_metacells_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -1766,7 +1769,7 @@ def fill_mean_cells_per_metacell(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     show_legend: bool | DefaultValue = DEFAULT,
@@ -1799,7 +1802,7 @@ def get_mean_cells_per_metacell_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
 ) -> np.ndarray:
     """
@@ -1820,7 +1823,7 @@ def fill_mean_total_UMIs_per_metacell(  # pylint: disable=invalid-name
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     show_legend: bool | DefaultValue = DEFAULT,
@@ -1853,7 +1856,7 @@ def get_mean_total_UMIs_per_metacell_vector(  # pylint: disable=invalid-name
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
 ) -> np.ndarray:
     """
@@ -1874,7 +1877,7 @@ def fill_mean_total_UMIs_per_cell(  # pylint: disable=invalid-name
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     show_legend: bool | DefaultValue = DEFAULT,
@@ -1907,7 +1910,7 @@ def get_mean_total_UMIs_per_cell_vector(  # pylint: disable=invalid-name
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
 ) -> np.ndarray:
     """
@@ -1930,8 +1933,8 @@ def fill_pooled_UMIs(  # pylint: disable=invalid-name
     daf: DafReader,
     *,
     pooled_axis: str | DefaultValue = DEFAULT,
-    pooled_entries: Entries | None | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    pooled_entries: Entries | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     show_legend: bool | DefaultValue = DEFAULT,
     log_base: LogBase | None | DefaultValue = DEFAULT,
@@ -1964,8 +1967,8 @@ def get_pooled_UMIs_vector(  # pylint: disable=invalid-name
     daf: DafReader,
     *,
     pooled_axis: str | DefaultValue = DEFAULT,
-    pooled_entries: Entries | None | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    pooled_entries: Entries | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
 ) -> np.ndarray:
     """
     Get the UMIs of each of the ``entries`` of the ``daf`` genes, pooled over the ``pooled_entries`` of the
@@ -1990,8 +1993,8 @@ def fill_pooled_fraction(
     daf: DafReader,
     *,
     pooled_axis: str | DefaultValue = DEFAULT,
-    pooled_entries: Entries | None | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    pooled_entries: Entries | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     gene_fraction_regularization: float | DefaultValue = DEFAULT,
     percent: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -2028,8 +2031,8 @@ def get_pooled_fraction_vector(
     daf: DafReader,
     *,
     pooled_axis: str | DefaultValue = DEFAULT,
-    pooled_entries: Entries | None | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    pooled_entries: Entries | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
 ) -> np.ndarray:
     """
     Get the expression level of each of the ``entries`` of the ``daf`` genes, pooled over the ``pooled_entries`` of the
@@ -2057,7 +2060,7 @@ def fill_block(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: str | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -2092,7 +2095,7 @@ def get_block_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: str | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -2130,7 +2133,7 @@ def fill_global_flow_order(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     type_property: str | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
 ) -> None:
@@ -2158,7 +2161,7 @@ def get_global_flow_order_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     type_property: str | DefaultValue = DEFAULT,
     empty_value: float | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -2183,7 +2186,7 @@ def fill_type(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: str | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -2218,7 +2221,7 @@ def get_type_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: str | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -2276,7 +2279,7 @@ def get_focused_type_vector(
     type_axis: str,
     group_axis: str,
     group: str,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: str | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -2332,7 +2335,7 @@ def fill_focused_type(
     type_axis: str,
     group_axis: str,
     group: str,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     empty_value: str | DefaultValue = DEFAULT,
@@ -2416,7 +2419,7 @@ def get_category_vector(
     *,
     axis: str,
     property: str,  # pylint: disable=redefined-builtin
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: str | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -2441,7 +2444,7 @@ def fill_category(
     *,
     axis: str,
     property: str,  # pylint: disable=redefined-builtin
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     empty_value: str | DefaultValue = DEFAULT,
@@ -2518,7 +2521,7 @@ def get_boolean_vector(
     *,
     axis: str,
     property: str,  # pylint: disable=redefined-builtin
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -2544,7 +2547,7 @@ def fill_boolean(
     *,
     axis: str,
     property: str,  # pylint: disable=redefined-builtin
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
@@ -2603,7 +2606,7 @@ def fill_is_lateral(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -2626,7 +2629,7 @@ def get_is_lateral_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -2645,7 +2648,7 @@ def fill_is_marker(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -2668,7 +2671,7 @@ def get_is_marker_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -2686,7 +2689,7 @@ def get_is_pertinent_marker_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -2705,7 +2708,7 @@ def fill_is_transcription_factor(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -2728,7 +2731,7 @@ def get_is_transcription_factor_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -2749,7 +2752,7 @@ def fill_is_regulator(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -2772,7 +2775,7 @@ def get_is_regulator_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -2791,7 +2794,7 @@ def fill_is_forbidden(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -2814,7 +2817,7 @@ def get_is_forbidden_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -2833,7 +2836,7 @@ def fill_is_skeleton(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -2856,7 +2859,7 @@ def get_is_skeleton_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -2875,7 +2878,7 @@ def fill_is_correlated_with_skeleton(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -2898,7 +2901,7 @@ def get_is_correlated_with_skeleton_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -2919,7 +2922,7 @@ def fill_is_mitochondrial(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -2942,7 +2945,7 @@ def get_is_mitochondrial_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -2961,7 +2964,7 @@ def fill_is_ribosomal(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -2984,7 +2987,7 @@ def get_is_ribosomal_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -3003,7 +3006,7 @@ def fill_is_excluded(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
     title: str | None | DefaultValue = DEFAULT,
@@ -3026,7 +3029,7 @@ def get_is_excluded_vector(
     daf: DafReader,
     *,
     axis: str | DefaultValue = DEFAULT,
-    entries: Entries | None | DefaultValue = DEFAULT,
+    entries: Entries | DefaultValue = DEFAULT,
     via: Via | None | DefaultValue = DEFAULT,
     empty_value: bool | DefaultValue = DEFAULT,
 ) -> np.ndarray:
@@ -3043,7 +3046,7 @@ def get_is_excluded_vector(
 # The keywords given to a per-property fill, as passed to Julia.
 def _property_fill_given(  # pylint: disable=too-many-positional-arguments
     axis: str | DefaultValue,
-    entries: Entries | None | DefaultValue,
+    entries: Entries | DefaultValue,
     via: Via | None | DefaultValue,
     empty_value: bool | float | DefaultValue,
     title: str | None | DefaultValue,
@@ -3065,7 +3068,7 @@ def _property_fill_given(  # pylint: disable=too-many-positional-arguments
 # The keywords given to a per-property get, as passed to Julia.
 def _property_get_given(
     axis: str | DefaultValue,
-    entries: Entries | None | DefaultValue,
+    entries: Entries | DefaultValue,
     via: Via | None | DefaultValue,
     empty_value: bool | float | DefaultValue,
 ) -> Mapping[str, Any]:
@@ -3076,16 +3079,16 @@ def _property_get_given(
 
 
 def get_vector_query(
-    daf: DafReader, *, query: str, indices: Sequence[int] | None | DefaultValue = DEFAULT
+    daf: DafReader, *, query: str, entries: StringsVector | BoolsVector | DefaultValue = DEFAULT
 ) -> np.ndarray:
     """
-    Execute a vector ``query`` on a ``daf`` repository and optionally access specific (1-based) ``indices`` in it. See
-    the Julia
+    Execute a vector ``query`` on a ``daf`` repository, for the ``entries`` of its result (their names, or a Boolean
+    per entry). If left out, the entries are the whole result. See the Julia
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_vector_query>`
     for details.
     """
     return _from_julia_array(
-        jl.MetacellsGraphs.get_vector_query(daf, query=query, **_given(indices=_to_julia_array(indices)))
+        jl.MetacellsGraphs.get_vector_query(daf, query=query, **_given(entries=_to_julia_array(entries)))
     )
 
 
@@ -3093,12 +3096,13 @@ def get_matrix_query(
     daf: DafReader,
     *,
     query: str,
-    row_indices: Sequence[int] | None | DefaultValue = DEFAULT,
-    column_indices: Sequence[int] | None | DefaultValue = DEFAULT,
+    row_entries: StringsVector | BoolsVector | DefaultValue = DEFAULT,
+    column_entries: StringsVector | BoolsVector | DefaultValue = DEFAULT,
 ) -> np.ndarray:
     """
-    Execute a matrix ``query`` on a ``daf`` repository and optionally access specific (1-based) ``row_indices`` and/or
-    ``column_indices`` in it. See the Julia
+    Execute a matrix ``query`` on a ``daf`` repository, for the ``row_entries`` and ``column_entries`` of its result
+    (their names, or a Boolean per entry). If left out, the row entries are all the rows of the result, and the column
+    entries are all the columns of the result. See the Julia
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.get_matrix_query>`
     for details.
     """
@@ -3106,6 +3110,6 @@ def get_matrix_query(
         jl.MetacellsGraphs.get_matrix_query(
             daf,
             query=query,
-            **_given(row_indices=_to_julia_array(row_indices), column_indices=_to_julia_array(column_indices)),
+            **_given(row_entries=_to_julia_array(row_entries), column_entries=_to_julia_array(column_entries)),
         )
     )
