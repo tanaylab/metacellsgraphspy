@@ -6,9 +6,9 @@ Bar graphs of a metacells repository. See the Julia
 from dafpy import DafReader
 from somegraphspy import SeriesBarsGraph
 from somegraphspy import SeriesBarsGraphConfiguration
-from somegraphspy.julia_bridge import _julia_call
-from somegraphspy.julia_bridge import _python_graph
 
+from .julia_bridge import _julia_call
+from .julia_bridge import _python_graph
 from .julia_import import DEFAULT
 from .julia_import import DefaultValue
 from .julia_import import _given

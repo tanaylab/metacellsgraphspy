@@ -6,10 +6,10 @@ Heatmap graphs of a metacells repository. See the Julia
 from dafpy import DafReader
 from somegraphspy import HeatmapGraph
 from somegraphspy import HeatmapGraphConfiguration
-from somegraphspy.julia_bridge import _julia_call
-from somegraphspy.julia_bridge import _python_graph
 
 from .data_sources import Entries
+from .julia_bridge import _julia_call
+from .julia_bridge import _python_graph
 from .julia_import import DEFAULT
 from .julia_import import DefaultValue
 from .julia_import import _given

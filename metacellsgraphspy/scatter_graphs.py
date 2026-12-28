@@ -8,14 +8,14 @@ from dafpy import DafReader
 from somegraphspy import LogBase
 from somegraphspy import PointsGraph
 from somegraphspy import PointsGraphConfiguration
-from somegraphspy.julia_bridge import _julia_call
-from somegraphspy.julia_bridge import _python_graph
-from somegraphspy.julia_import import _to_julia
 
 from .data_sources import Entries
+from .julia_bridge import _julia_call
+from .julia_bridge import _python_graph
 from .julia_import import DEFAULT
 from .julia_import import DefaultValue
 from .julia_import import _given
+from .julia_import import _to_julia
 from .julia_import import _to_julia_array
 from .julia_import import _to_julia_frame
 from .julia_import import jl

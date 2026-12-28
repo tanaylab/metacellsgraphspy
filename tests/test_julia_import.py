@@ -15,10 +15,13 @@ from typing import Collection
 
 import numpy as np
 import pandas as pd
+import pytest
 
 import metacellsgraphspy as mg
 from metacellsgraphspy.julia_import import _GLUE_PROJECT_PATH
+from metacellsgraphspy.julia_import import _JULIA_ARRAY_OF_ID
 from metacellsgraphspy.julia_import import _JULIA_FRAME_OF_ID
+from metacellsgraphspy.julia_import import _to_julia
 from metacellsgraphspy.julia_import import _to_julia_frame
 from metacellsgraphspy.julia_import import jl
 
@@ -129,3 +132,96 @@ def test_url_packages_are_glue_dependencies() -> None:
                 f"the URL package {name} of juliapkg.json is not a dependency of MetacellsGraphsPy, "
                 "nor of its dependencies"
             )
+
+
+def _is_julia_strings_vector(value: Any) -> bool:
+    return bool(jl.seval("value -> value isa AbstractVector{<:AbstractString}")(value))  # NOT F-STRING
+
+
+def test_to_julia_of_strings() -> None:
+    """
+    An array of strings as objects or as bytes becomes a Julia vector of strings.
+    """
+    for value in (np.array(["a", "b"], dtype=object), np.array([b"a", b"b"])):
+        converted = _to_julia(value)
+        assert _is_julia_strings_vector(converted), f"not a vector of strings: {value.dtype}"
+        assert [str(entry) for entry in converted] == ["a", "b"]
+
+
+def test_empty_strings_are_empty_in_julia() -> None:
+    """
+    An empty string from Python is empty in Julia, whatever holds it.
+    """
+    is_empty_per_entry = jl.seval("strings -> Bool[isempty(text) for text in strings]")
+    for value in (
+        ["a", "", "bc"],
+        np.array(["a", "", "bc"]),
+        np.array(["a", "", "bc"], dtype=object),
+        np.array([b"a", b"", b"bc"]),
+    ):
+        assert list(is_empty_per_entry(_to_julia(value))) == [False, True, False], f"for: {type(value)}"
+
+
+def test_to_julia_of_pandas_strings() -> None:
+    """
+    A ``pandas`` series, index or categorical of strings becomes a Julia vector of strings.
+    """
+    for value in (pd.Series(["a", "b"]), pd.Index(["a", "b"]), pd.Categorical(["a", "b"])):
+        converted = _to_julia(value)
+        assert _is_julia_strings_vector(converted), f"not a vector of strings: {type(value)}"
+        assert [str(entry) for entry in converted] == ["a", "b"]
+
+
+def test_to_julia_of_numbers() -> None:
+    """
+    An array of numbers as objects becomes a Julia vector of numbers.
+    """
+    converted = _to_julia(np.array([1, 2], dtype=object))
+    assert str(jl.eltype(converted)) == "Int64"
+    assert list(converted) == [1, 2]
+
+
+def _is_same_in_julia(left: Any, right: Any) -> bool:
+    return bool(jl.seval("(left, right) -> left === right")(left, right))  # NOT F-STRING
+
+
+def test_same_array_is_same_in_julia() -> None:
+    """
+    The same array always becomes the same Julia array.
+    """
+    for value in (np.array([1.0, 2.0]), np.array([[1, 2], [3, 4]]), np.array([True, False]), np.array(["a", "b"])):
+        assert _is_same_in_julia(_to_julia(value), _to_julia(value)), f"not the same: {value.dtype} {value.shape}"
+
+
+def test_equal_arrays_are_different_in_julia() -> None:
+    """
+    An equal array becomes another Julia array.
+    """
+    left = np.array([1.0, 2.0])
+    right = np.array([1.0, 2.0])
+    assert not _is_same_in_julia(_to_julia(left), _to_julia(right))
+
+
+def test_collected_array_leaves_julia_memo() -> None:
+    """
+    The Julia array of an array is forgotten when the array is collected.
+    """
+    value = np.array([1.0, 2.0])
+    _to_julia(value)
+    key = id(value)
+    assert key in _JULIA_ARRAY_OF_ID
+    del value
+    # The conversion's temporary ``PyArray`` holds the array until Julia collects it.
+    jl.GC.gc()
+    assert key not in _JULIA_ARRAY_OF_ID
+
+
+def test_to_julia_rejects_missing_strings() -> None:
+    """
+    An array of objects which aren't all strings or all numbers is an error.
+    """
+    with pytest.raises(TypeError, match="entry 0 is a str and whose entry 1 is a NoneType"):
+        _to_julia(np.array(["a", None], dtype=object))
+
+    with pytest.raises(TypeError, match="an array of NoneType"):
+        _to_julia(np.array([None, None], dtype=object))

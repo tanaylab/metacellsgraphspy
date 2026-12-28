@@ -40,15 +40,15 @@ from somegraphspy import NumbersVector
 from somegraphspy import Sinks
 from somegraphspy import StringsVector
 from somegraphspy import VectorDataSinks
-from somegraphspy.julia_bridge import _julia_call
-from somegraphspy.julia_bridge import _python_struct
-from somegraphspy.julia_import import _to_julia
 
+from .julia_bridge import _julia_call
+from .julia_bridge import _python_struct
 from .julia_import import DEFAULT
 from .julia_import import DefaultValue
 from .julia_import import _from_julia_array
 from .julia_import import _from_julia_frame
 from .julia_import import _given
+from .julia_import import _to_julia
 from .julia_import import _to_julia_array
 from .julia_import import _to_julia_frame
 from .julia_import import jl

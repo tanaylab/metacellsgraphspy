@@ -14,11 +14,11 @@ import numpy as np
 import pandas as pd
 import pytest
 import somegraphspy as sg
-from somegraphspy.julia_bridge import _julia_call
-from somegraphspy.julia_import import _from_julia
-from somegraphspy.julia_import import jl
 
 import metacellsgraphspy as mg
+from metacellsgraphspy.julia_bridge import _julia_call
+from metacellsgraphspy.julia_import import _from_julia
+from metacellsgraphspy.julia_import import jl
 
 
 def _list(values: Any) -> List[Any]:
