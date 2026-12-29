@@ -16,6 +16,8 @@ import pytest
 import somegraphspy as sg
 
 import metacellsgraphspy as mg
+from metacellsgraphspy import data_sources
+from metacellsgraphspy import metacellsgraphs_schema
 from metacellsgraphspy.julia_bridge import _julia_call
 from metacellsgraphspy.julia_import import _from_julia
 from metacellsgraphspy.julia_import import jl
@@ -85,10 +87,17 @@ def _test_daf() -> dp.DafWriter:
 
 def test_constants() -> None:
     """
-    The constants are read from Julia.
+    The constants come from metacellsgraphsts' generated module, and the package exports each of them.
     """
     assert mg.GENE_FRACTION_REGULARIZATION_FOR_GRAPHS == 1e-5
     assert mg.MAX_FOLD_FOR_GRAPHS == 3.0
+    assert isinstance(mg.MAX_FOLD_FOR_GRAPHS, float)
+    assert mg.CORRELATION_HOVER_FORMAT_FOR_GRAPHS == sg.NumberFormat(digits=3)
+    constants = [name for name in metacellsgraphs_schema.__all__ if name.isupper()]
+    assert len(constants) == 16
+    for name in constants:
+        assert name in data_sources.__all__
+        assert getattr(mg, name) == getattr(metacellsgraphs_schema, name), name
 
 
 def test_function_default() -> None:

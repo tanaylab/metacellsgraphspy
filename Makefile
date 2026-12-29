@@ -56,7 +56,7 @@ TODO = todo$()x
 
 pc: $(TODO) ci staged  ## check everything before commit
 
-ci: precompile format smells pytest docs dist  ## check everything in a CI server
+ci: precompile format vendored smells pytest docs dist  ## check everything in a CI server
 
 # The Julia environment is compiled once, before the stages which load Julia, so that none of them compiles what
 # another is compiling. It runs every time: a change in another package of the workspace makes the compiled files stale
@@ -207,6 +207,35 @@ juliaformat: .make.juliaformat  ## check format of Julia code with JuliaFormatte
 	@if ! $(JULIA_FORMAT) 'using JuliaFormatter; exit(format("$(NAME)/julia"; overwrite = false) ? 0 : 1)'; \
 	then \
 	    echo 'Julia files are not formatted (run `make reformat` or `make juliaformatify`).'; \
+	    false; \
+	fi
+	touch $@
+
+# The module which metacellsgraphsts' generator writes from its functions and constants files. It comes from one
+# metacellsgraphsts commit, by default the `main` of the clone. Use `make fetch_vendored COMMIT=<commit>` to fetch from
+# another commit, and `METACELLS_GRAPHS_TS=<clone>` to fetch from another clone. The first line of `vendored/SOURCE`
+# names the metacellsgraphsts commit. Its second line is the first line of metacellsgraphsts' own `vendored/SOURCE`,
+# which names the somegraphsts commit it vendors. The module imports somegraphspy's names, so a test checks this is
+# the somegraphsts commit which somegraphspy vendors.
+METACELLS_GRAPHS_TS ?= ../metacellsgraphsts
+COMMIT ?= main
+SCHEMA_FILE = metacellsgraphs_schema.py
+
+fetch_vendored:  ## fetch the module vendored from metacellsgraphsts, and record it in $(NAME)/vendored/SOURCE
+	@set -e -o pipefail; \
+	COMMIT=$$(git -C $(METACELLS_GRAPHS_TS) rev-parse --short=8 "$(COMMIT)^{commit}"); \
+	git -C $(METACELLS_GRAPHS_TS) show "$$COMMIT:dist/python/$(SCHEMA_FILE)" > $(NAME)/$(SCHEMA_FILE); \
+	mkdir -p $(NAME)/vendored; \
+	(echo "metacellsgraphsts $$COMMIT"; git -C $(METACELLS_GRAPHS_TS) show "$$COMMIT:vendored/SOURCE" | sed -n 1p; \
+	    sha256sum $(NAME)/$(SCHEMA_FILE)) > $(NAME)/vendored/SOURCE
+
+vendored: .make.vendored  ## check the vendored module is the one recorded in $(NAME)/vendored/SOURCE
+
+.make.vendored: $(NAME)/vendored/SOURCE $(NAME)/$(SCHEMA_FILE)
+	@echo "vendored"
+	@if ! tail -n +3 $(NAME)/vendored/SOURCE | sha256sum --check --quiet; \
+	then \
+	    echo 'The vendored module differs from $(NAME)/vendored/SOURCE (run `make fetch_vendored`).'; \
 	    false; \
 	fi
 	touch $@

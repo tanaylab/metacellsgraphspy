@@ -42,8 +42,8 @@ from somegraphspy import Sinks
 from somegraphspy import StringsVector
 from somegraphspy import VectorDataSinks
 
+from . import metacellsgraphs_schema
 from .julia_bridge import _julia_call
-from .julia_bridge import _python_struct
 from .julia_import import DEFAULT
 from .julia_import import DefaultValue
 from .julia_import import _from_julia_array
@@ -209,100 +209,93 @@ Via = Sequence[str]
 #: The regularization added to a gene fraction before taking its log. See the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.GENE_FRACTION_REGULARIZATION_FOR_GRAPHS>`
 #: for details.
-GENE_FRACTION_REGULARIZATION_FOR_GRAPHS: float = float(jl.MetacellsGraphs.GENE_FRACTION_REGULARIZATION_FOR_GRAPHS)
+GENE_FRACTION_REGULARIZATION_FOR_GRAPHS: float = float(metacellsgraphs_schema.GENE_FRACTION_REGULARIZATION_FOR_GRAPHS)
 
 #: The top of both axes of a gene-gene graph, as a gene fraction. See the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.MAXIMUM_GENE_FRACTION_FOR_GRAPHS>`
 #: for details.
-MAXIMUM_GENE_FRACTION_FOR_GRAPHS: float = float(jl.MetacellsGraphs.MAXIMUM_GENE_FRACTION_FOR_GRAPHS)
+MAXIMUM_GENE_FRACTION_FOR_GRAPHS: float = float(metacellsgraphs_schema.MAXIMUM_GENE_FRACTION_FOR_GRAPHS)
 
 #: The extreme of the color scale of the log-base-2 fold factors between gene expression and median gene expression.
 #: See the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.MAX_FOLD_FOR_GRAPHS>`
 #: for details.
-MAX_FOLD_FOR_GRAPHS: float = float(jl.MetacellsGraphs.MAX_FOLD_FOR_GRAPHS)
+MAX_FOLD_FOR_GRAPHS: float = float(metacellsgraphs_schema.MAX_FOLD_FOR_GRAPHS)
 
 #: A gene's log-base-2 fold factor is significant if its absolute value is at least this. A gene with no significant
 #: fold is hidden from a genes heatmap. See the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.SIGNIFICANT_FOLD_FOR_GRAPHS>`
 #: for details.
-SIGNIFICANT_FOLD_FOR_GRAPHS: float = float(jl.MetacellsGraphs.SIGNIFICANT_FOLD_FOR_GRAPHS)
+SIGNIFICANT_FOLD_FOR_GRAPHS: float = float(metacellsgraphs_schema.SIGNIFICANT_FOLD_FOR_GRAPHS)
 
 #: The log-base-2 fold factors of a gene with a significant fold whose absolute value is below this are shown as 0. See
 #: the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.MINIMAL_FOLD_FOR_GRAPHS>`
 #: for details.
-MINIMAL_FOLD_FOR_GRAPHS: float = float(jl.MetacellsGraphs.MINIMAL_FOLD_FOR_GRAPHS)
+MINIMAL_FOLD_FOR_GRAPHS: float = float(metacellsgraphs_schema.MINIMAL_FOLD_FOR_GRAPHS)
 
 #: The number of the strongest marker genes a graph shows when it isn't told which genes to show. See the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.TOP_MARKERS_COUNT_FOR_GRAPHS>`
 #: for details.
-TOP_MARKERS_COUNT_FOR_GRAPHS: int = int(jl.MetacellsGraphs.TOP_MARKERS_COUNT_FOR_GRAPHS)
+TOP_MARKERS_COUNT_FOR_GRAPHS: int = int(metacellsgraphs_schema.TOP_MARKERS_COUNT_FOR_GRAPHS)
 
 #: The number of the genes most correlated with a gene which are offered to pick from. See the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS>`
 #: for details.
-MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS: int = int(jl.MetacellsGraphs.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS)
+MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS: int = int(metacellsgraphs_schema.MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS)
 
 #: The default size (in pixels) of the points of a graph with a point per gene, when it isn't sized by data. See the
 #: Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.GENE_POINT_SIZE_FOR_GRAPHS>`
 #: for details.
-GENE_POINT_SIZE_FOR_GRAPHS: int = int(jl.MetacellsGraphs.GENE_POINT_SIZE_FOR_GRAPHS)
+GENE_POINT_SIZE_FOR_GRAPHS: int = int(metacellsgraphs_schema.GENE_POINT_SIZE_FOR_GRAPHS)
 
 #: The default size (in pixels) of the points of a graph with a point per metacell, when it isn't sized by data. See
 #: the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.METACELL_POINT_SIZE_FOR_GRAPHS>`
 #: for details.
-METACELL_POINT_SIZE_FOR_GRAPHS: int = int(jl.MetacellsGraphs.METACELL_POINT_SIZE_FOR_GRAPHS)
+METACELL_POINT_SIZE_FOR_GRAPHS: int = int(metacellsgraphs_schema.METACELL_POINT_SIZE_FOR_GRAPHS)
 
 #: The default size (in pixels) of the points of a graph with a point per block, when it isn't sized by data. See the
 #: Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.BLOCK_POINT_SIZE_FOR_GRAPHS>`
 #: for details.
-BLOCK_POINT_SIZE_FOR_GRAPHS: int = int(jl.MetacellsGraphs.BLOCK_POINT_SIZE_FOR_GRAPHS)
-
-
-def _hover_format(julia_format: Any) -> HoverFormat:
-    # The generated hover format of a Julia ``julia_format``, of the type of the same name.
-    return _python_struct(julia_format, getattr(somegraphspy, str(jl.nameof(jl.typeof(julia_format)))))
+BLOCK_POINT_SIZE_FOR_GRAPHS: int = int(metacellsgraphs_schema.BLOCK_POINT_SIZE_FOR_GRAPHS)
 
 
 #: The ``hover_format`` of a size (a count): a whole number. See the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.SIZE_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
-SIZE_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = _hover_format(jl.MetacellsGraphs.SIZE_HOVER_FORMAT_FOR_GRAPHS)
+SIZE_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = metacellsgraphs_schema.SIZE_HOVER_FORMAT_FOR_GRAPHS
 
 #: The ``hover_format`` of a mean of sizes (e.g., the mean cells per metacell): one digit after the decimal point. See
 #: the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
-MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = _hover_format(jl.MetacellsGraphs.MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS)
+MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = metacellsgraphs_schema.MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS
 
 #: The ``hover_format`` of an expression level shown as a fraction: 3 significant digits. See the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
-EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = _hover_format(
-    jl.MetacellsGraphs.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
-)
+EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = metacellsgraphs_schema.EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
 
 #: The ``hover_format`` of an expression level shown as a percent: 3 significant digits. See the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
-EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = _hover_format(
-    jl.MetacellsGraphs.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS
+EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = (
+    metacellsgraphs_schema.EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS
 )
 
 #: The ``hover_format`` of a fold factor, shown as the ratio it stands for: 3 significant digits. See the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.FOLD_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
-FOLD_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = _hover_format(jl.MetacellsGraphs.FOLD_HOVER_FORMAT_FOR_GRAPHS)
+FOLD_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = metacellsgraphs_schema.FOLD_HOVER_FORMAT_FOR_GRAPHS
 
 #: The ``hover_format`` of a correlation: three digits after the decimal point, since small correlations are common.
 #: See the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.CORRELATION_HOVER_FORMAT_FOR_GRAPHS>`
 #: for details.
-CORRELATION_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = _hover_format(jl.MetacellsGraphs.CORRELATION_HOVER_FORMAT_FOR_GRAPHS)
+CORRELATION_HOVER_FORMAT_FOR_GRAPHS: HoverFormat = metacellsgraphs_schema.CORRELATION_HOVER_FORMAT_FOR_GRAPHS
 
 
 def function_default(function: Callable[..., Any], parameter: str) -> Any:
