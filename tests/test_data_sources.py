@@ -37,9 +37,14 @@ def _hover_texts(entities: Any) -> Any:
 
 
 #: The hover text of each of the entities of a ``VectorEntitiesData`` of the schema, which the bridge sends as the
-#: SomeGraphs.jl struct of the schema, so it is converted to the struct which ``hover_lines_texts`` takes.
+#: SomeGraphs.jl struct of the schema. Once SomeGraphs.jl has no ``SchemaConverter`` (framework-S-JL-6),
+#: ``hover_lines_texts`` takes its hover lines as they are; until then, they are converted to the struct it takes.
 _JULIA_HOVER_TEXTS = jl.seval("""
-    entities -> SomeGraphs.Common.hover_lines_texts(SomeGraphs.SchemaConverter.some_graphs_value(entities).hover_lines)
+    entities -> SomeGraphs.Common.hover_lines_texts(
+        isdefined(SomeGraphs, :SchemaConverter) ?
+        SomeGraphs.SchemaConverter.some_graphs_value(entities).hover_lines :
+        entities.hover_lines
+    )
     """)
 
 
