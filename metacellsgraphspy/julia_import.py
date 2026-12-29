@@ -15,7 +15,6 @@ import os
 import tomllib
 import weakref
 from typing import Any
-from typing import Mapping
 from typing import MutableMapping
 
 import numpy as np
@@ -99,12 +98,6 @@ def _to_julia(value: Any) -> Any:  # pylint: disable=too-many-return-statements
     # an ``AbstractVector{<:AbstractString}`` so Julia would reject it.
     if isinstance(value, (list, tuple)) and len(value) > 0 and all(isinstance(entry, str) for entry in value):
         return jl.Vector(np.array(value, dtype=str))
-
-    # Ordered, since the order of a palette is the order of its legend.
-    if isinstance(value, Mapping):
-        return jl.MetacellsGraphsPy.OrderedDict(
-            jl.Vector([jl.Pair(key, _to_julia(entry)) for key, entry in value.items()])
-        )
 
     if isinstance(value, (list, tuple)) and len(value) > 0 and all(_is_pair(entry) for entry in value):
         return jl.MetacellsGraphsPy._tuples_vector(

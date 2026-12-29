@@ -32,18 +32,21 @@ import scipy.special  # type: ignore
 import somegraphspy
 from dafpy import DafReader
 from somegraphspy import BoolsVector
+from somegraphspy import CategoricalPalette
 from somegraphspy import HoverFormat
 from somegraphspy import IntegersVector
 from somegraphspy import LogBase
 from somegraphspy import MatrixDataSinks
 from somegraphspy import NumbersMatrix
 from somegraphspy import NumbersVector
+from somegraphspy import Palette
 from somegraphspy import Sinks
 from somegraphspy import StringsVector
 from somegraphspy import VectorDataSinks
 
 from . import metacellsgraphs_schema
 from .julia_bridge import _julia_call
+from .julia_bridge import _python_struct
 from .julia_import import DEFAULT
 from .julia_import import DefaultValue
 from .julia_import import _from_julia_array
@@ -2341,15 +2344,15 @@ def daf_get_block_vector(
 
 def daf_get_block_colors(
     daf: DafReader, *, empty_value: str | DefaultValue = DEFAULT, empty_color: str | None | DefaultValue = DEFAULT
-) -> Mapping[str, str]:
+) -> Palette:
     """
     Get the palette of the ``daf`` ``block`` axis, with an additional ``empty_color`` for the ``empty_value`` of entries
-    with no block. See the Julia
+    with no block (see :py:func:`daf_get_category_colors`). See the Julia
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_block_colors>`
     for details.
     """
     colors = jl.MetacellsGraphs.daf_get_block_colors(daf, **_given(empty_value=empty_value, empty_color=empty_color))
-    return {str(key): str(jl.getindex(colors, key)) for key in jl.keys(colors)}
+    return _python_struct(colors, Palette)
 
 
 # Global flow order.
@@ -2484,7 +2487,7 @@ def daf_get_type_colors(
     type_property: str | DefaultValue = DEFAULT,
     empty_value: str | DefaultValue = DEFAULT,
     empty_color: str | None | DefaultValue = DEFAULT,
-) -> Mapping[str, str]:
+) -> Palette:
     """
     Get the palette of the ``daf`` ``type_property`` axis (by default, :py:func:`daf_get_default_type`), the ``color``
     of each type, with an additional ``empty_color`` for the ``empty_value`` of entries with no type. See the Julia
@@ -2494,7 +2497,7 @@ def daf_get_type_colors(
     colors = jl.MetacellsGraphs.daf_get_type_colors(
         daf, **_given(type_property=type_property, empty_value=empty_value, empty_color=empty_color)
     )
-    return {str(key): str(jl.getindex(colors, key)) for key in jl.keys(colors)}
+    return _python_struct(colors, Palette)
 
 
 def daf_get_default_type(daf: DafReader) -> str:
@@ -2567,10 +2570,12 @@ def daf_get_focused_type_colors(
     color_other_groups: bool | DefaultValue = DEFAULT,
     empty_value: str | DefaultValue = DEFAULT,
     empty_color: str | None | DefaultValue = DEFAULT,
-) -> Mapping[str, str]:
+) -> Palette:
     """
     Get the palette of the values of :py:func:`daf_get_focused_type_vector`: the types of the ``group`` in their colors,
-    and the other groups grey, or with ``color_other_groups`` in their own colors. See the Julia
+    and the other groups grey, or with ``color_other_groups`` in their own colors. It is a
+    ``CombinedCategoricalPalette`` of the other groups' palette, then the types' palette, then the ``empty_color`` of
+    the ``empty_value`` (if any). See the Julia
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_focused_type_colors>`
     for details.
     """
@@ -2581,7 +2586,7 @@ def daf_get_focused_type_colors(
         group=group,
         **_given(color_other_groups=color_other_groups, empty_value=empty_value, empty_color=empty_color),
     )
-    return {str(key): str(jl.getindex(colors, key)) for key in jl.keys(colors)}
+    return _python_struct(colors, Palette)
 
 
 def daf_fill_focused_type(
@@ -2633,23 +2638,34 @@ def daf_fill_focused_type(
 
 def put_category_configuration(
     sinks: Sinks,
-    color_per_value: Mapping[str, str],
+    palette: Palette | Mapping[str, str],
     *,
     title: str | None | DefaultValue = DEFAULT,
     show_legend: bool | DefaultValue = DEFAULT,
 ) -> None:
     """
-    Show the values of a category (e.g. types or blocks) of the ``sinks`` using the ``color_per_value`` palette, named
-    by the ``title``. See the Julia
+    Show the values of a category (e.g. types or blocks) of the ``sinks`` using the ``palette``, named by the
+    ``title``. The ``palette`` is a ``Palette``, or a mapping of each category to its color (a ``CategoricalPalette``).
+    See the Julia
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_category_configuration!>`
     for details.
     """
     _julia_call(
         jl.MetacellsGraphs.put_category_configuration_b,
         sinks,
-        _to_julia(dict(color_per_value)),
+        _palette(palette),
         **_given(title=title, show_legend=show_legend),
     )
+
+
+# The ``Palette`` of a category put: a ``Palette`` as it is, or a mapping of each category to its color as a
+# ``CategoricalPalette``. It goes to Julia by its wire message, as the bridge sends a struct.
+def _palette(palette: Palette | Mapping[str, str]) -> Palette:
+    if isinstance(palette, Palette):
+        return palette
+    if isinstance(palette, Mapping):
+        return CategoricalPalette(categories=list(palette.keys()), colors=list(palette.values()))
+    raise TypeError(f"expected a Palette or a mapping of categories to colors, got {type(palette).__name__}")
 
 
 def daf_get_category_colors(
@@ -2658,18 +2674,20 @@ def daf_get_category_colors(
     axis: str,
     empty_value: str | DefaultValue = DEFAULT,
     empty_color: str | None | DefaultValue = DEFAULT,
-) -> Mapping[str, str]:
+) -> Palette:
     """
     Get the palette mapping each entry of the ``daf`` ``axis`` of a category to its color (its ``color`` if the axis
     has one, or a computed one otherwise), with an additional ``empty_color`` for the ``empty_value`` of entries with no
-    value. See the Julia
+    value. With a ``color`` vector it is a ``CategoricalPalette``, and otherwise a ``ComputedCategoricalPalette``, whose
+    colors are computed when the graph is drawn. For an ``empty_value`` other than ``""`` it is a
+    ``CombinedCategoricalPalette``. See the Julia
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.daf_get_category_colors>`
     for details.
     """
     colors = jl.MetacellsGraphs.daf_get_category_colors(
         daf, axis=axis, **_given(empty_value=empty_value, empty_color=empty_color)
     )
-    return {str(key): str(jl.getindex(colors, key)) for key in jl.keys(colors)}
+    return _python_struct(colors, Palette)
 
 
 def daf_get_category_vector(
@@ -2741,14 +2759,15 @@ def put_category_values(
     sinks: VectorDataSinks,
     value_per_entry: StringsVector,
     name_per_entry: StringsVector,
-    color_per_value: Mapping[str, str],
+    palette: Palette | Mapping[str, str],
     *,
     title: str | None | DefaultValue = DEFAULT,
     show_legend: bool | DefaultValue = DEFAULT,
 ) -> None:
     """
     Put the category ``value_per_entry`` into the ``sinks``, shown by :py:func:`put_category_configuration` using the
-    ``color_per_value`` palette, and name the entities after the ``name_per_entry``. See the Julia
+    ``palette`` (a ``Palette``, or a mapping of each category to its color), and name the entities after the
+    ``name_per_entry``. See the Julia
     :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.put_category_values!>`
     for details.
     """
@@ -2757,7 +2776,7 @@ def put_category_values(
         sinks,
         _to_julia(value_per_entry),
         _to_julia(name_per_entry),
-        _to_julia(dict(color_per_value)),
+        _palette(palette),
         **_given(title=title, show_legend=show_legend),
     )
 

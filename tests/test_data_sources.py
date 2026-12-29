@@ -159,10 +159,12 @@ def test_get_vectors() -> None:
     assert list(mg.daf_get_axis_entries_vector(daf, axis="metacell", entries=[3, 1])) == ["M3", "M1"]
     assert list(mg.daf_get_axis_vector(daf, axis="metacell", query_suffix=": block")) == ["B1", "B1", "B2"]
     assert list(mg.daf_get_block_vector(daf)) == ["B1", "B1", "B2"]
-    assert list(mg.daf_get_block_colors(daf)) == ["B1", "B2", ""]
-    assert mg.daf_get_block_colors(daf)[""] == "grey"
+    assert mg.daf_get_block_colors(daf) == sg.ComputedCategoricalPalette(
+        categories=["B1", "B2", ""], palette=sg.NamedPalette(name="HSV"), empty_color="grey"
+    )
     assert list(mg.daf_get_type_vector(daf, entries=["M1", "M3"])) == ["T1", ""]
-    assert mg.daf_get_type_colors(daf) == {"T1": "red", "T2": "blue", "": "grey"}
+    assert _palette(mg.daf_get_type_colors(daf)) == {"T1": "red", "T2": "blue", "": "grey"}
+    assert _palette(mg.daf_get_type_colors(daf, empty_color=None)) == {"T1": "red", "T2": "blue"}
     assert list(mg.daf_get_n_cells_vector(daf)) == [10, 20, 30]
     assert list(mg.daf_get_total_UMIs_vector(daf, via=["block"])) == [3000, 3000, 6000]
     assert list(mg.daf_get_top_marker_gene_indices(daf, markers_count=1)) == [2]
@@ -197,13 +199,17 @@ def test_type_axes() -> None:
     ) == ["T1", "S2", ""]
     assert mg.daf_get_focused_type_colors(
         daf, type_axis="type", group_axis="system", group="S1", color_other_groups=True
-    ) == {"T1": "red", "S2": "purple", "": "grey"}
+    ) == sg.CombinedCategoricalPalette(
+        palettes=[{"S1": "green", "S2": "purple"}, {"T1": "red", "T2": "blue"}, {"": "grey"}]
+    )
     graph = sg.points_graph()
     mg.daf_fill_focused_type(
         graph.points_colors_vector_fields(), daf, axis="metacell", type_axis="type", group_axis="system", group="S1"
     )
     assert _list(graph.data.points.colors.vector) == ["T1", "S2", ""]
-    assert _palette(graph.configuration.points.colors.palette) == {"T1": "red", "S2": "grey", "": "grey"}
+    assert graph.configuration.points.colors.palette == sg.CombinedCategoricalPalette(
+        palettes=[{"S2": "grey"}, {"T1": "red", "T2": "blue"}, {"": "grey"}]
+    )
     assert graph.configuration.points.colors.title == "type"
 
 
@@ -221,8 +227,8 @@ def test_default_type() -> None:
     assert mg.daf_get_type_axes(daf, axis="metacell") == ["subtype"]
     assert list(mg.daf_get_type_vector(daf)) == ["X", "", "Y"]
     assert list(mg.daf_get_type_vector(daf, type_property="type")) == ["T1", "T2", ""]
-    assert mg.daf_get_type_colors(daf) == {"X": "cyan", "Y": "pink", "": "grey"}
-    assert mg.daf_get_type_colors(daf, type_property="type") == {"T1": "red", "T2": "blue", "": "grey"}
+    assert _palette(mg.daf_get_type_colors(daf)) == {"X": "cyan", "Y": "pink", "": "grey"}
+    assert _palette(mg.daf_get_type_colors(daf, type_property="type")) == {"T1": "red", "T2": "blue", "": "grey"}
     graph = sg.points_graph()
     mg.daf_fill_type(graph.points_colors_vector_fields(), daf)
     assert _list(graph.data.points.colors.vector) == ["X", "", "Y"]
@@ -363,7 +369,7 @@ def test_bucket_fills() -> None:
         graph.points_colors_vector_fields(), np.array(["B1", "B1", "B2"]), names, mg.daf_get_block_colors(daf)
     )
     assert _list(graph.data.x.vector) == [1.0, 2.0, 3.0]
-    assert _palette(graph.configuration.points.colors.palette) == mg.daf_get_block_colors(daf)
+    assert graph.configuration.points.colors.palette == mg.daf_get_block_colors(daf)
 
     heatmap = sg.heatmap_graph()
     mg.daf_fill_genes_expression_matrix(heatmap.entries_matrix_fields(), daf, genes=["A", "B"])
@@ -518,6 +524,12 @@ def test_put_data_and_configuration() -> None:
     assert graph.configuration.x_axis.scale.log_regularization == 1
     assert _palette(graph.configuration.points.colors.palette) == {"a": "red"}
     assert graph.configuration.points.colors.title == "kind"
+    combined_graph = sg.points_graph()
+    combined = sg.CombinedCategoricalPalette(palettes=[{"a": "red"}, {"": "grey"}])
+    mg.put_category_configuration(combined_graph.points_colors_vector_fields(), combined)
+    assert combined_graph.configuration.points.colors.palette == combined
+    with pytest.raises(TypeError, match="expected a Palette or a mapping of categories to colors, got list"):
+        mg.put_category_configuration(combined_graph.points_colors_vector_fields(), ["red"])  # type: ignore[arg-type]
     assert not graph.configuration.points.colors.legend.show
 
     graph = sg.points_graph()

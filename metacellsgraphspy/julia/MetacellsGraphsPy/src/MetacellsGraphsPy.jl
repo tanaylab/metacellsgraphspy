@@ -15,7 +15,6 @@ import Metacells
 import MetacellsGraphs
 import MetacellsPy
 import SomeGraphs
-import SomeGraphs.Common.OrderedDict
 
 # The code this caches depends on the Python code of `metacellsgraphspy`, which runs the workload. Julia only knows of
 # its own sources, so this tells it to compile again when any of those files changes.
