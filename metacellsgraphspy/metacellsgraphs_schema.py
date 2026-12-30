@@ -8,11 +8,37 @@ The fronts of the functions of this package, generated from its functions file.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+from types import EllipsisType
+from typing import Any
 from typing import Protocol
 
+import numpy as np
+import numpy.typing as npt
+from somegraphspy.somegraphs_schema import _BOOLEANS
+from somegraphspy.somegraphs_schema import _NUMBERS
+from somegraphspy.somegraphs_schema import _STRINGS
+from somegraphspy.somegraphs_schema import CategoricalPalette
+from somegraphspy.somegraphs_schema import ContinuousPalette
 from somegraphspy.somegraphs_schema import HoverFormat
+from somegraphspy.somegraphs_schema import LogBase
+from somegraphspy.somegraphs_schema import MatrixDataSinks
+from somegraphspy.somegraphs_schema import NamedPalette
 from somegraphspy.somegraphs_schema import NumberFormat
+from somegraphspy.somegraphs_schema import Palette
 from somegraphspy.somegraphs_schema import PercentFormat
+from somegraphspy.somegraphs_schema import Sinks
+from somegraphspy.somegraphs_schema import VectorDataSinks
+from somegraphspy.somegraphs_schema import _check_bool
+from somegraphspy.somegraphs_schema import _check_instance
+from somegraphspy.somegraphs_schema import _check_maybe
+from somegraphspy.somegraphs_schema import _check_maybe_str
+from somegraphspy.somegraphs_schema import _check_scalar_float
+from somegraphspy.somegraphs_schema import _check_union
+from somegraphspy.somegraphs_schema import _is_str
+from somegraphspy.somegraphs_schema import _to_array
+from somegraphspy.somegraphs_schema import _to_matrix
+from somegraphspy.somegraphs_schema import _to_numbers_or_number_matrix
 
 __all__ = [
     "BLOCK_POINT_SIZE_FOR_GRAPHS",
@@ -24,14 +50,33 @@ __all__ = [
     "GENE_FRACTION_REGULARIZATION_FOR_GRAPHS",
     "GENE_POINT_SIZE_FOR_GRAPHS",
     "MAXIMUM_GENE_FRACTION_FOR_GRAPHS",
-    "MAX_FOLD_FOR_GRAPHS",
+    "MAX_FOLD_FROM_MEDIAN_FOR_GRAPHS",
     "MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS",
     "METACELL_POINT_SIZE_FOR_GRAPHS",
-    "MINIMAL_FOLD_FOR_GRAPHS",
+    "MINIMAL_FOLD_FROM_MEDIAN_FOR_GRAPHS",
     "MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS",
-    "SIGNIFICANT_FOLD_FOR_GRAPHS",
+    "SIGNIFICANT_FOLD_BETWEEN_GROUPS_FOR_GRAPHS",
+    "SIGNIFICANT_FOLD_FROM_MEDIAN_FOR_GRAPHS",
     "SIZE_HOVER_FORMAT_FOR_GRAPHS",
     "TOP_MARKERS_COUNT_FOR_GRAPHS",
+    "put_boolean_configuration",
+    "put_boolean_values",
+    "put_category_configuration",
+    "put_category_values",
+    "put_coordinates_configuration",
+    "put_coordinates_values",
+    "put_correlation_configuration",
+    "put_correlation_matrix_values",
+    "put_correlation_values",
+    "put_expression_level_configuration",
+    "put_expression_level_matrix_values",
+    "put_expression_level_values",
+    "put_fixed_size_configuration",
+    "put_fold_configuration",
+    "put_fold_matrix_values",
+    "put_fold_values",
+    "put_size_configuration",
+    "put_size_values",
     "set_function_bodies",
 ]
 
@@ -42,6 +87,169 @@ class FunctionBodies(Protocol):
     its body with all of them. A computed default which is left out reaches the body as ``...``, and the body computes
     it.
     """
+
+    def put_size_configuration(self, sinks: Sinks, *, show_legend: bool, log_base: LogBase | None) -> None:
+        """The body of :py:func:`put_size_configuration`."""
+
+    def put_size_values(
+        self,
+        sinks: VectorDataSinks,
+        value_per_entry: npt.NDArray[np.number[Any]],
+        *,
+        name_per_entry: npt.NDArray[Any] | None,
+        title: str | None,
+        show_legend: bool,
+        log_base: LogBase | None,
+        hover_format: HoverFormat | None | EllipsisType,
+    ) -> None:
+        """The body of :py:func:`put_size_values`."""
+
+    def put_fixed_size_configuration(self, sinks: Sinks, *, size: float) -> None:
+        """The body of :py:func:`put_fixed_size_configuration`."""
+
+    def put_boolean_configuration(self, sinks: Sinks, *, show_legend: bool) -> None:
+        """The body of :py:func:`put_boolean_configuration`."""
+
+    def put_boolean_values(
+        self,
+        sinks: VectorDataSinks,
+        value_per_entry: npt.NDArray[np.bool_],
+        *,
+        name_per_entry: npt.NDArray[Any] | None,
+        title: str | None,
+        show_legend: bool,
+    ) -> None:
+        """The body of :py:func:`put_boolean_values`."""
+
+    def put_correlation_configuration(
+        self, sinks: Sinks, *, values: npt.NDArray[np.number[Any]], show_legend: bool
+    ) -> None:
+        """The body of :py:func:`put_correlation_configuration`."""
+
+    def put_correlation_values(
+        self,
+        sinks: VectorDataSinks,
+        value_per_entry: npt.NDArray[np.number[Any]],
+        *,
+        name_per_entry: npt.NDArray[Any] | None,
+        title: str | None,
+        show_legend: bool,
+        hover_format: HoverFormat | None | EllipsisType,
+    ) -> None:
+        """The body of :py:func:`put_correlation_values`."""
+
+    def put_correlation_matrix_values(
+        self,
+        sinks: MatrixDataSinks,
+        value_per_row_per_column: npt.NDArray[np.number[Any]],
+        *,
+        name_per_row: npt.NDArray[Any] | None,
+        name_per_column: npt.NDArray[Any] | None,
+        title: str | None,
+        show_legend: bool,
+        hover_format: HoverFormat | None | EllipsisType,
+    ) -> None:
+        """The body of :py:func:`put_correlation_matrix_values`."""
+
+    def put_category_configuration(self, sinks: Sinks, palette: Palette, *, show_legend: bool) -> None:
+        """The body of :py:func:`put_category_configuration`."""
+
+    def put_category_values(
+        self,
+        sinks: VectorDataSinks,
+        value_per_entry: npt.NDArray[Any],
+        *,
+        palette: Palette,
+        name_per_entry: npt.NDArray[Any] | None,
+        title: str | None,
+        show_legend: bool,
+    ) -> None:
+        """The body of :py:func:`put_category_values`."""
+
+    def put_expression_level_configuration(
+        self,
+        sinks: Sinks,
+        *,
+        gene_fraction_regularization: float,
+        percent: bool,
+        show_legend: bool,
+        log_base: LogBase | None,
+    ) -> None:
+        """The body of :py:func:`put_expression_level_configuration`."""
+
+    def put_expression_level_values(
+        self,
+        sinks: VectorDataSinks,
+        value_per_entry: npt.NDArray[np.number[Any]],
+        *,
+        name_per_entry: npt.NDArray[Any] | None,
+        title: str | None,
+        gene_fraction_regularization: float,
+        percent: bool,
+        show_legend: bool,
+        log_base: LogBase | None,
+        hover_format: HoverFormat | None | EllipsisType,
+    ) -> None:
+        """The body of :py:func:`put_expression_level_values`."""
+
+    def put_expression_level_matrix_values(
+        self,
+        sinks: MatrixDataSinks,
+        value_per_row_per_column: npt.NDArray[np.number[Any]],
+        *,
+        name_per_row: npt.NDArray[Any] | None,
+        name_per_column: npt.NDArray[Any] | None,
+        title: str | None,
+        gene_fraction_regularization: float,
+        percent: bool,
+        show_legend: bool,
+        log_base: LogBase | None,
+        hover_format: HoverFormat | None | EllipsisType,
+    ) -> None:
+        """The body of :py:func:`put_expression_level_matrix_values`."""
+
+    def put_fold_configuration(self, sinks: Sinks, *, max_fold: float, show_legend: bool) -> None:
+        """The body of :py:func:`put_fold_configuration`."""
+
+    def put_fold_values(
+        self,
+        sinks: VectorDataSinks,
+        fold_per_entry: npt.NDArray[np.number[Any]],
+        *,
+        name_per_entry: npt.NDArray[Any] | None,
+        title: str | None,
+        max_fold: float,
+        show_legend: bool,
+        hover_format: HoverFormat | None | EllipsisType,
+    ) -> None:
+        """The body of :py:func:`put_fold_values`."""
+
+    def put_fold_matrix_values(
+        self,
+        sinks: MatrixDataSinks,
+        fold_per_row_per_column: npt.NDArray[np.number[Any]],
+        *,
+        name_per_row: npt.NDArray[Any] | None,
+        name_per_column: npt.NDArray[Any] | None,
+        title: str | None,
+        max_fold: float,
+        show_legend: bool,
+        hover_format: HoverFormat | None | EllipsisType,
+    ) -> None:
+        """The body of :py:func:`put_fold_matrix_values`."""
+
+    def put_coordinates_configuration(self, sinks: Sinks) -> None:
+        """The body of :py:func:`put_coordinates_configuration`."""
+
+    def put_coordinates_values(
+        self,
+        sinks: VectorDataSinks,
+        coordinate_per_entry: npt.NDArray[np.number[Any]],
+        *,
+        name_per_entry: npt.NDArray[Any] | None,
+        title: str | None,
+    ) -> None:
+        """The body of :py:func:`put_coordinates_values`."""
 
 
 # The bodies of the functions (see ``set_function_bodies``), or ``None`` before they are set.
@@ -57,6 +265,949 @@ def set_function_bodies(bodies: FunctionBodies | None) -> None:
     _FUNCTION_BODIES = bodies
 
 
+# The bodies of the functions. Fail if none are set.
+def _function_bodies() -> FunctionBodies:
+    if _FUNCTION_BODIES is None:
+        raise RuntimeError("no bodies of the functions are set (import the package)")
+    return _FUNCTION_BODIES
+
+
+def put_size_configuration(
+    sinks: Sinks, *, show_legend: bool | EllipsisType = ..., log_base: LogBase | None | EllipsisType = ...
+) -> None:
+    """
+    Show a size (a count) on a log scale of the ``log_base``, regularized by 1, in the ``YlOrRd_r`` color scale (light
+    yellow for low counts, dark red for high ones). This is how every count-like quantity is shown: how many cells, how
+    many metacells, how many UMIs, and the means of these. They all span orders of magnitude, which is what the log
+    scale is for. The regularization gives a zero count, which is rare, a place on the scale. If the ``log_base`` is
+    ``None``, the scale is linear, and isn't regularized.
+
+    ``sinks``: The sinks.
+
+    ``show_legend``: Whether to show the legend, where the sizes are the colors or the sizes. The default is ``True``.
+
+    ``log_base``: The base of the log scale, or ``None`` for a linear scale. The default is ``LogBase.Log10Base``.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_size_configuration(
+        sinks,
+        show_legend=(
+            True
+            if isinstance(show_legend, EllipsisType)
+            else _check_bool(show_legend, "put_size_configuration.show_legend")
+        ),
+        log_base=(
+            LogBase.Log10Base
+            if isinstance(log_base, EllipsisType)
+            else _check_maybe(_check_instance(LogBase))(log_base, "put_size_configuration.log_base")
+        ),
+    )
+
+
+def put_size_values(
+    sinks: VectorDataSinks,
+    value_per_entry: npt.ArrayLike,
+    *,
+    name_per_entry: npt.ArrayLike | None | EllipsisType = ...,
+    title: str | None | EllipsisType = ...,
+    show_legend: bool | EllipsisType = ...,
+    log_base: LogBase | None | EllipsisType = ...,
+    hover_format: HoverFormat | None | EllipsisType = ...,
+) -> None:
+    """
+    Put the size (count) ``value_per_entry`` into the ``sinks``, shown by :py:func:`put_size_configuration`, and name
+    the entities after the ``name_per_entry`` (if given). Every size data source ends with this. The hovers show each
+    value by the ``hover_format``, followed by its exponent in the ``log_base`` (if any).
+
+    ``sinks``: The sinks.
+
+    ``value_per_entry``: The size of each entry.
+
+    ``name_per_entry``: The name of each entry, or ``None`` to keep the names the entities have. The default is
+    ``None``.
+
+    ``title``: The title of the values (of the axis or the legend, and of the hovers), if any. The default is ``None``.
+
+    ``show_legend``: Whether to show the legend, where the sizes are the colors or the sizes. The default is ``True``.
+
+    ``log_base``: The base of the log scale, or ``None`` for a linear scale. The default is ``LogBase.Log10Base``.
+
+    ``hover_format``: The format of the values in the hovers, or ``None`` for somegraphsts' ``DEFAULT_HOVER_FORMAT``.
+    The default is ``SIZE_HOVER_FORMAT_FOR_GRAPHS``.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_size_values(
+        sinks,
+        _to_array(value_per_entry, "put_size_values.value_per_entry", _NUMBERS),
+        name_per_entry=(
+            None
+            if isinstance(name_per_entry, EllipsisType)
+            else (
+                None
+                if name_per_entry is None
+                else _to_array(name_per_entry, "put_size_values.name_per_entry", _STRINGS)
+            )
+        ),
+        title=None if isinstance(title, EllipsisType) else _check_maybe_str(title, "put_size_values.title"),
+        show_legend=(
+            True if isinstance(show_legend, EllipsisType) else _check_bool(show_legend, "put_size_values.show_legend")
+        ),
+        log_base=(
+            LogBase.Log10Base
+            if isinstance(log_base, EllipsisType)
+            else _check_maybe(_check_instance(LogBase))(log_base, "put_size_values.log_base")
+        ),
+        hover_format=(
+            hover_format
+            if isinstance(hover_format, EllipsisType)
+            else (
+                None
+                if hover_format is None
+                else _check_union(HoverFormat, (), array_members=(), map_member=None, pairs_member=None)(
+                    hover_format, "put_size_values.hover_format"
+                )
+            )
+        ),
+    )
+
+
+def put_fixed_size_configuration(sinks: Sinks, *, size: float) -> None:
+    """
+    Show every entity in the ``sinks`` with the same ``size`` (in pixels), instead of sizing each by its data. Only
+    sizes can be fixed; any other sink is an error.
+
+    ``sinks``: The sinks.
+
+    ``size``: The size of every entity, in pixels.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_fixed_size_configuration(
+        sinks, size=_check_scalar_float(size, "put_fixed_size_configuration.size")
+    )
+
+
+def put_boolean_configuration(sinks: Sinks, *, show_legend: bool | EllipsisType = ...) -> None:
+    """
+    Show Boolean *string* values: ``true`` in black and ``false`` in light grey. The values themselves are put in by
+    :py:func:`put_boolean_values` (or somegraphsts' ``put_vector_data``). Black against light grey has only two values
+    and is named by its title, so ``show_legend`` is off by default.
+
+    ``sinks``: The sinks.
+
+    ``show_legend``: Whether to show the legend. The default is ``False``.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_boolean_configuration(
+        sinks,
+        show_legend=(
+            False
+            if isinstance(show_legend, EllipsisType)
+            else _check_bool(show_legend, "put_boolean_configuration.show_legend")
+        ),
+    )
+
+
+def put_boolean_values(
+    sinks: VectorDataSinks,
+    value_per_entry: npt.ArrayLike,
+    *,
+    name_per_entry: npt.ArrayLike | None | EllipsisType = ...,
+    title: str | None | EllipsisType = ...,
+    show_legend: bool | EllipsisType = ...,
+) -> None:
+    """
+    Put the Boolean ``value_per_entry`` into the ``sinks``, shown by :py:func:`put_boolean_configuration`, and name the
+    entities after the ``name_per_entry`` (if given). Every Boolean data source ends with this. The values are put as
+    the *strings* ``"true"`` and ``"false"``, since coloring by a Boolean is coloring by two categories, and a
+    categorical palette is keyed by strings.
+
+    ``sinks``: The sinks.
+
+    ``value_per_entry``: The Boolean of each entry.
+
+    ``name_per_entry``: The name of each entry, or ``None`` to keep the names the entities have. The default is
+    ``None``.
+
+    ``title``: The title of the values (of the axis or the legend, and of the hovers), if any. The default is ``None``.
+
+    ``show_legend``: Whether to show the legend. The default is ``False``.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_boolean_values(
+        sinks,
+        _to_array(value_per_entry, "put_boolean_values.value_per_entry", _BOOLEANS),
+        name_per_entry=(
+            None
+            if isinstance(name_per_entry, EllipsisType)
+            else (
+                None
+                if name_per_entry is None
+                else _to_array(name_per_entry, "put_boolean_values.name_per_entry", _STRINGS)
+            )
+        ),
+        title=None if isinstance(title, EllipsisType) else _check_maybe_str(title, "put_boolean_values.title"),
+        show_legend=(
+            False
+            if isinstance(show_legend, EllipsisType)
+            else _check_bool(show_legend, "put_boolean_values.show_legend")
+        ),
+    )
+
+
+def put_correlation_configuration(
+    sinks: Sinks, *, values: npt.ArrayLike, show_legend: bool | EllipsisType = ...
+) -> None:
+    """
+    Show a correlation (or a difference of correlations) on a linear scale. The ``values`` are the ones put in by
+    :py:func:`put_correlation_values` or :py:func:`put_correlation_matrix_values` (or somegraphsts' ``put_vector_data``
+    or ``put_matrix_data``), and the colors follow their range. As colors, zero is white, negative values go towards
+    blue and positive values towards red, each side as far as the values go. The range always includes zero, even when
+    all the values are positive (or all negative), so white always means zero. If all the values are zero, the range is
+    -1 to 1.
+
+    ``sinks``: The sinks.
+
+    ``values``: The values whose range the colors follow.
+
+    ``show_legend``: Whether to show the legend, where the correlations are the colors. The default is ``True``.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_correlation_configuration(
+        sinks,
+        values=_to_numbers_or_number_matrix(values, "put_correlation_configuration.values"),
+        show_legend=(
+            True
+            if isinstance(show_legend, EllipsisType)
+            else _check_bool(show_legend, "put_correlation_configuration.show_legend")
+        ),
+    )
+
+
+def put_correlation_values(
+    sinks: VectorDataSinks,
+    value_per_entry: npt.ArrayLike,
+    *,
+    name_per_entry: npt.ArrayLike | None | EllipsisType = ...,
+    title: str | None | EllipsisType = ...,
+    show_legend: bool | EllipsisType = ...,
+    hover_format: HoverFormat | None | EllipsisType = ...,
+) -> None:
+    """
+    Put the correlation ``value_per_entry`` into the ``sinks``, shown by :py:func:`put_correlation_configuration`, and
+    name the entities after the ``name_per_entry`` (if given). Every correlation data source of a vector ends with this.
+    The hovers show each value by the ``hover_format``.
+
+    ``sinks``: The sinks.
+
+    ``value_per_entry``: The correlation of each entry.
+
+    ``name_per_entry``: The name of each entry, or ``None`` to keep the names the entities have. The default is
+    ``None``.
+
+    ``title``: The title of the values (of the axis or the legend, and of the hovers), if any. The default is ``None``.
+
+    ``show_legend``: Whether to show the legend, where the correlations are the colors. The default is ``True``.
+
+    ``hover_format``: The format of the values in the hovers, or ``None`` for somegraphsts' ``DEFAULT_HOVER_FORMAT``.
+    The default is ``CORRELATION_HOVER_FORMAT_FOR_GRAPHS``.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_correlation_values(
+        sinks,
+        _to_array(value_per_entry, "put_correlation_values.value_per_entry", _NUMBERS),
+        name_per_entry=(
+            None
+            if isinstance(name_per_entry, EllipsisType)
+            else (
+                None
+                if name_per_entry is None
+                else _to_array(name_per_entry, "put_correlation_values.name_per_entry", _STRINGS)
+            )
+        ),
+        title=None if isinstance(title, EllipsisType) else _check_maybe_str(title, "put_correlation_values.title"),
+        show_legend=(
+            True
+            if isinstance(show_legend, EllipsisType)
+            else _check_bool(show_legend, "put_correlation_values.show_legend")
+        ),
+        hover_format=(
+            hover_format
+            if isinstance(hover_format, EllipsisType)
+            else (
+                None
+                if hover_format is None
+                else _check_union(HoverFormat, (), array_members=(), map_member=None, pairs_member=None)(
+                    hover_format, "put_correlation_values.hover_format"
+                )
+            )
+        ),
+    )
+
+
+def put_correlation_matrix_values(
+    sinks: MatrixDataSinks,
+    value_per_row_per_column: npt.ArrayLike,
+    *,
+    name_per_row: npt.ArrayLike | None | EllipsisType = ...,
+    name_per_column: npt.ArrayLike | None | EllipsisType = ...,
+    title: str | None | EllipsisType = ...,
+    show_legend: bool | EllipsisType = ...,
+    hover_format: HoverFormat | None | EllipsisType = ...,
+) -> None:
+    """
+    Put the correlation ``value_per_row_per_column`` into the ``sinks``, shown by
+    :py:func:`put_correlation_configuration`, and name the rows and the columns after the ``name_per_row`` and the
+    ``name_per_column`` (if given). Every correlation data source of a matrix ends with this. The hovers show each value
+    by the ``hover_format``.
+
+    ``sinks``: The sinks.
+
+    ``value_per_row_per_column``: The correlation of each entry of each row and column.
+
+    ``name_per_row``: The name of each row, or ``None`` to keep the names the rows have. The default is ``None``.
+
+    ``name_per_column``: The name of each column, or ``None`` to keep the names the columns have. The default is
+    ``None``.
+
+    ``title``: The title of the values (of the legend, and of the hovers), if any. The default is ``None``.
+
+    ``show_legend``: Whether to show the legend. The default is ``True``.
+
+    ``hover_format``: The format of the values in the hovers, or ``None`` for somegraphsts' ``DEFAULT_HOVER_FORMAT``.
+    The default is ``CORRELATION_HOVER_FORMAT_FOR_GRAPHS``.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_correlation_matrix_values(
+        sinks,
+        _to_matrix(value_per_row_per_column, "put_correlation_matrix_values.value_per_row_per_column", _NUMBERS),
+        name_per_row=(
+            None
+            if isinstance(name_per_row, EllipsisType)
+            else (
+                None
+                if name_per_row is None
+                else _to_array(name_per_row, "put_correlation_matrix_values.name_per_row", _STRINGS)
+            )
+        ),
+        name_per_column=(
+            None
+            if isinstance(name_per_column, EllipsisType)
+            else (
+                None
+                if name_per_column is None
+                else _to_array(name_per_column, "put_correlation_matrix_values.name_per_column", _STRINGS)
+            )
+        ),
+        title=(
+            None if isinstance(title, EllipsisType) else _check_maybe_str(title, "put_correlation_matrix_values.title")
+        ),
+        show_legend=(
+            True
+            if isinstance(show_legend, EllipsisType)
+            else _check_bool(show_legend, "put_correlation_matrix_values.show_legend")
+        ),
+        hover_format=(
+            hover_format
+            if isinstance(hover_format, EllipsisType)
+            else (
+                None
+                if hover_format is None
+                else _check_union(HoverFormat, (), array_members=(), map_member=None, pairs_member=None)(
+                    hover_format, "put_correlation_matrix_values.hover_format"
+                )
+            )
+        ),
+    )
+
+
+def put_category_configuration(
+    sinks: Sinks,
+    palette: Palette | str | dict[Any, Any] | Sequence[tuple[Any, Any]],
+    *,
+    show_legend: bool | EllipsisType = ...,
+) -> None:
+    """
+    Show the values of a category (e.g. types or blocks) using the ``palette``. The values themselves are put in by
+    :py:func:`put_category_values` (or somegraphsts' ``put_vector_data``). The palette is required, and covers every
+    value, including the empty one of entries with no value. Where it comes from is up to the data source: the colors
+    given by the repository, or computed ones.
+
+    ``sinks``: The sinks.
+
+    ``palette``: The palette of the values of the category.
+
+    ``show_legend``: Whether to show the legend. The default is ``True``.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_category_configuration(
+        sinks,
+        _check_union(
+            Palette,
+            ((_is_str, NamedPalette, "name"),),
+            array_members=(),
+            map_member=(CategoricalPalette, "categories", "colors"),
+            pairs_member=(ContinuousPalette, "values", "colors"),
+        )(palette, "put_category_configuration.palette"),
+        show_legend=(
+            True
+            if isinstance(show_legend, EllipsisType)
+            else _check_bool(show_legend, "put_category_configuration.show_legend")
+        ),
+    )
+
+
+def put_category_values(
+    sinks: VectorDataSinks,
+    value_per_entry: npt.ArrayLike,
+    *,
+    palette: Palette | str | dict[Any, Any] | Sequence[tuple[Any, Any]],
+    name_per_entry: npt.ArrayLike | None | EllipsisType = ...,
+    title: str | None | EllipsisType = ...,
+    show_legend: bool | EllipsisType = ...,
+) -> None:
+    """
+    Put the category ``value_per_entry`` into the ``sinks``, shown by :py:func:`put_category_configuration` using the
+    ``palette``, and name the entities after the ``name_per_entry`` (if given). Every category data source ends with
+    this.
+
+    ``sinks``: The sinks.
+
+    ``value_per_entry``: The category value of each entry.
+
+    ``palette``: The palette of the values of the category.
+
+    ``name_per_entry``: The name of each entry, or ``None`` to keep the names the entities have. The default is
+    ``None``.
+
+    ``title``: The title of the values (of the legend, and of the hovers), if any. The default is ``None``.
+
+    ``show_legend``: Whether to show the legend. The default is ``True``.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_category_values(
+        sinks,
+        _to_array(value_per_entry, "put_category_values.value_per_entry", _STRINGS),
+        palette=_check_union(
+            Palette,
+            ((_is_str, NamedPalette, "name"),),
+            array_members=(),
+            map_member=(CategoricalPalette, "categories", "colors"),
+            pairs_member=(ContinuousPalette, "values", "colors"),
+        )(palette, "put_category_values.palette"),
+        name_per_entry=(
+            None
+            if isinstance(name_per_entry, EllipsisType)
+            else (
+                None
+                if name_per_entry is None
+                else _to_array(name_per_entry, "put_category_values.name_per_entry", _STRINGS)
+            )
+        ),
+        title=None if isinstance(title, EllipsisType) else _check_maybe_str(title, "put_category_values.title"),
+        show_legend=(
+            True
+            if isinstance(show_legend, EllipsisType)
+            else _check_bool(show_legend, "put_category_values.show_legend")
+        ),
+    )
+
+
+def put_expression_level_configuration(
+    sinks: Sinks,
+    *,
+    gene_fraction_regularization: float | EllipsisType = ...,
+    percent: bool | EllipsisType = ...,
+    show_legend: bool | EllipsisType = ...,
+    log_base: LogBase | None | EllipsisType = ...,
+) -> None:
+    """
+    Show an expression level (the fraction of the UMIs of a gene, or of a gene module) on a log scale of the
+    ``log_base``, regularized by the ``gene_fraction_regularization``. If the ``log_base`` is ``None``, the scale is
+    linear, and isn't regularized. If ``percent``, the fractions are shown as percents; the regularization still applies
+    to the fractions. Unless the ``log_base`` is ``Log2Base``, the tick labels then have 3 digits after the decimal
+    point. As colors, the expression levels are shown in the ``WtYlOrRdDm`` color scale, which starts at zero: zero
+    expression is common, and is white, so any expression above it shows a color.
+
+    ``sinks``: The sinks.
+
+    ``gene_fraction_regularization``: The regularization of the log scale (``GENE_FRACTION_REGULARIZATION_FOR_GRAPHS``).
+    The default is ``0.00001``.
+
+    ``percent``: Whether to show the fractions as percents. The default is ``True``.
+
+    ``show_legend``: Whether to show the legend, where the expression levels are the colors. An axis is read off its own
+    ticks and ignores it. The default is ``True``.
+
+    ``log_base``: The base of the log scale, or ``None`` for a linear scale. The default is ``LogBase.Log10Base``.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_expression_level_configuration(
+        sinks,
+        gene_fraction_regularization=(
+            0.00001
+            if isinstance(gene_fraction_regularization, EllipsisType)
+            else _check_scalar_float(
+                gene_fraction_regularization, "put_expression_level_configuration.gene_fraction_regularization"
+            )
+        ),
+        percent=(
+            True
+            if isinstance(percent, EllipsisType)
+            else _check_bool(percent, "put_expression_level_configuration.percent")
+        ),
+        show_legend=(
+            True
+            if isinstance(show_legend, EllipsisType)
+            else _check_bool(show_legend, "put_expression_level_configuration.show_legend")
+        ),
+        log_base=(
+            LogBase.Log10Base
+            if isinstance(log_base, EllipsisType)
+            else _check_maybe(_check_instance(LogBase))(log_base, "put_expression_level_configuration.log_base")
+        ),
+    )
+
+
+def put_expression_level_values(
+    sinks: VectorDataSinks,
+    value_per_entry: npt.ArrayLike,
+    *,
+    name_per_entry: npt.ArrayLike | None | EllipsisType = ...,
+    title: str | None | EllipsisType = ...,
+    gene_fraction_regularization: float | EllipsisType = ...,
+    percent: bool | EllipsisType = ...,
+    show_legend: bool | EllipsisType = ...,
+    log_base: LogBase | None | EllipsisType = ...,
+    hover_format: HoverFormat | None | EllipsisType = ...,
+) -> None:
+    """
+    Put the expression level ``value_per_entry`` into the ``sinks``, shown by
+    :py:func:`put_expression_level_configuration`, and name the entities after the ``name_per_entry`` (if given). Every
+    expression level data source of a vector ends with this. The hovers show each value by the ``hover_format`` (as a
+    percent if ``percent``), followed by its exponent in the ``log_base`` (if any).
+
+    ``sinks``: The sinks.
+
+    ``value_per_entry``: The expression level (fraction) of each entry.
+
+    ``name_per_entry``: The name of each entry, or ``None`` to keep the names the entities have. The default is
+    ``None``.
+
+    ``title``: The title of the values (of the axis or the legend, and of the hovers), if any. The default is ``None``.
+
+    ``gene_fraction_regularization``: The regularization of the log scale (``GENE_FRACTION_REGULARIZATION_FOR_GRAPHS``).
+    The default is ``0.00001``.
+
+    ``percent``: Whether to show the fractions as percents. The default is ``True``.
+
+    ``show_legend``: Whether to show the legend, where the expression levels are the colors. An axis is read off its own
+    ticks and ignores it. The default is ``True``.
+
+    ``log_base``: The base of the log scale, or ``None`` for a linear scale. The default is ``LogBase.Log10Base``.
+
+    ``hover_format``: The format of the values in the hovers, or ``None`` for somegraphsts' ``DEFAULT_HOVER_FORMAT``.
+    The default is ``EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS`` if ``percent``, or else
+    ``EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS``.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_expression_level_values(
+        sinks,
+        _to_array(value_per_entry, "put_expression_level_values.value_per_entry", _NUMBERS),
+        name_per_entry=(
+            None
+            if isinstance(name_per_entry, EllipsisType)
+            else (
+                None
+                if name_per_entry is None
+                else _to_array(name_per_entry, "put_expression_level_values.name_per_entry", _STRINGS)
+            )
+        ),
+        title=None if isinstance(title, EllipsisType) else _check_maybe_str(title, "put_expression_level_values.title"),
+        gene_fraction_regularization=(
+            0.00001
+            if isinstance(gene_fraction_regularization, EllipsisType)
+            else _check_scalar_float(
+                gene_fraction_regularization, "put_expression_level_values.gene_fraction_regularization"
+            )
+        ),
+        percent=(
+            True if isinstance(percent, EllipsisType) else _check_bool(percent, "put_expression_level_values.percent")
+        ),
+        show_legend=(
+            True
+            if isinstance(show_legend, EllipsisType)
+            else _check_bool(show_legend, "put_expression_level_values.show_legend")
+        ),
+        log_base=(
+            LogBase.Log10Base
+            if isinstance(log_base, EllipsisType)
+            else _check_maybe(_check_instance(LogBase))(log_base, "put_expression_level_values.log_base")
+        ),
+        hover_format=(
+            hover_format
+            if isinstance(hover_format, EllipsisType)
+            else (
+                None
+                if hover_format is None
+                else _check_union(HoverFormat, (), array_members=(), map_member=None, pairs_member=None)(
+                    hover_format, "put_expression_level_values.hover_format"
+                )
+            )
+        ),
+    )
+
+
+def put_expression_level_matrix_values(
+    sinks: MatrixDataSinks,
+    value_per_row_per_column: npt.ArrayLike,
+    *,
+    name_per_row: npt.ArrayLike | None | EllipsisType = ...,
+    name_per_column: npt.ArrayLike | None | EllipsisType = ...,
+    title: str | None | EllipsisType = ...,
+    gene_fraction_regularization: float | EllipsisType = ...,
+    percent: bool | EllipsisType = ...,
+    show_legend: bool | EllipsisType = ...,
+    log_base: LogBase | None | EllipsisType = ...,
+    hover_format: HoverFormat | None | EllipsisType = ...,
+) -> None:
+    """
+    Put the expression level ``value_per_row_per_column`` into the ``sinks``, shown by
+    :py:func:`put_expression_level_configuration`, and name the rows and the columns after the ``name_per_row`` and the
+    ``name_per_column`` (if given). Every expression level data source of a matrix ends with this. The hovers show each
+    value by the ``hover_format`` (as a percent if ``percent``), followed by its exponent in the ``log_base`` (if any).
+
+    ``sinks``: The sinks.
+
+    ``value_per_row_per_column``: The expression level (fraction) of each entry of each row and column.
+
+    ``name_per_row``: The name of each row, or ``None`` to keep the names the rows have. The default is ``None``.
+
+    ``name_per_column``: The name of each column, or ``None`` to keep the names the columns have. The default is
+    ``None``.
+
+    ``title``: The title of the values (of the legend, and of the hovers), if any. The default is ``None``.
+
+    ``gene_fraction_regularization``: The regularization of the log scale (``GENE_FRACTION_REGULARIZATION_FOR_GRAPHS``).
+    The default is ``0.00001``.
+
+    ``percent``: Whether to show the fractions as percents. The default is ``True``.
+
+    ``show_legend``: Whether to show the legend. The default is ``True``.
+
+    ``log_base``: The base of the log scale, or ``None`` for a linear scale. The default is ``LogBase.Log10Base``.
+
+    ``hover_format``: The format of the values in the hovers, or ``None`` for somegraphsts' ``DEFAULT_HOVER_FORMAT``.
+    The default is ``EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS`` if ``percent``, or else
+    ``EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS``.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_expression_level_matrix_values(
+        sinks,
+        _to_matrix(value_per_row_per_column, "put_expression_level_matrix_values.value_per_row_per_column", _NUMBERS),
+        name_per_row=(
+            None
+            if isinstance(name_per_row, EllipsisType)
+            else (
+                None
+                if name_per_row is None
+                else _to_array(name_per_row, "put_expression_level_matrix_values.name_per_row", _STRINGS)
+            )
+        ),
+        name_per_column=(
+            None
+            if isinstance(name_per_column, EllipsisType)
+            else (
+                None
+                if name_per_column is None
+                else _to_array(name_per_column, "put_expression_level_matrix_values.name_per_column", _STRINGS)
+            )
+        ),
+        title=(
+            None
+            if isinstance(title, EllipsisType)
+            else _check_maybe_str(title, "put_expression_level_matrix_values.title")
+        ),
+        gene_fraction_regularization=(
+            0.00001
+            if isinstance(gene_fraction_regularization, EllipsisType)
+            else _check_scalar_float(
+                gene_fraction_regularization, "put_expression_level_matrix_values.gene_fraction_regularization"
+            )
+        ),
+        percent=(
+            True
+            if isinstance(percent, EllipsisType)
+            else _check_bool(percent, "put_expression_level_matrix_values.percent")
+        ),
+        show_legend=(
+            True
+            if isinstance(show_legend, EllipsisType)
+            else _check_bool(show_legend, "put_expression_level_matrix_values.show_legend")
+        ),
+        log_base=(
+            LogBase.Log10Base
+            if isinstance(log_base, EllipsisType)
+            else _check_maybe(_check_instance(LogBase))(log_base, "put_expression_level_matrix_values.log_base")
+        ),
+        hover_format=(
+            hover_format
+            if isinstance(hover_format, EllipsisType)
+            else (
+                None
+                if hover_format is None
+                else _check_union(HoverFormat, (), array_members=(), map_member=None, pairs_member=None)(
+                    hover_format, "put_expression_level_matrix_values.hover_format"
+                )
+            )
+        ),
+    )
+
+
+def put_fold_configuration(
+    sinks: Sinks, *, max_fold: float | EllipsisType = ..., show_legend: bool | EllipsisType = ...
+) -> None:
+    """
+    Show a fold (the log base 2 of a ratio, e.g. of a gene's expression to its median) in the range -``max_fold`` (blue)
+    to 0 (white) to +``max_fold`` (red). The values are the ratios (2 to the power of the folds), on a log base 2 scale,
+    so it labels them as log2 scales are. They are put in by :py:func:`put_fold_values` or
+    :py:func:`put_fold_matrix_values`, which take the folds.
+
+    ``sinks``: The sinks.
+
+    ``max_fold``: The fold at either end of the colors (``MAX_FOLD_FROM_MEDIAN_FOR_GRAPHS``). The default is ``3.0``.
+
+    ``show_legend``: Whether to show the legend. The default is ``True``.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_fold_configuration(
+        sinks,
+        max_fold=(
+            3.0
+            if isinstance(max_fold, EllipsisType)
+            else _check_scalar_float(max_fold, "put_fold_configuration.max_fold")
+        ),
+        show_legend=(
+            True
+            if isinstance(show_legend, EllipsisType)
+            else _check_bool(show_legend, "put_fold_configuration.show_legend")
+        ),
+    )
+
+
+def put_fold_values(
+    sinks: VectorDataSinks,
+    fold_per_entry: npt.ArrayLike,
+    *,
+    name_per_entry: npt.ArrayLike | None | EllipsisType = ...,
+    title: str | None | EllipsisType = ...,
+    max_fold: float | EllipsisType = ...,
+    show_legend: bool | EllipsisType = ...,
+    hover_format: HoverFormat | None | EllipsisType = ...,
+) -> None:
+    """
+    Put the ``fold_per_entry`` into the ``sinks`` as ratios (2 to the power of each fold), shown by
+    :py:func:`put_fold_configuration`, and name the entities after the ``name_per_entry`` (if given). Every fold data
+    source of a vector ends with this. The hovers show each ratio by the ``hover_format``, followed by its fold.
+
+    ``sinks``: The sinks.
+
+    ``fold_per_entry``: The fold of each entry.
+
+    ``name_per_entry``: The name of each entry, or ``None`` to keep the names the entities have. The default is
+    ``None``.
+
+    ``title``: The title of the values (of the axis or the legend, and of the hovers), if any. The default is ``None``.
+
+    ``max_fold``: The fold at either end of the colors (``MAX_FOLD_FROM_MEDIAN_FOR_GRAPHS``). The default is ``3.0``.
+
+    ``show_legend``: Whether to show the legend. The default is ``True``.
+
+    ``hover_format``: The format of the ratios in the hovers, or ``None`` for somegraphsts' ``DEFAULT_HOVER_FORMAT``.
+    The default is ``FOLD_HOVER_FORMAT_FOR_GRAPHS``.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_fold_values(
+        sinks,
+        _to_array(fold_per_entry, "put_fold_values.fold_per_entry", _NUMBERS),
+        name_per_entry=(
+            None
+            if isinstance(name_per_entry, EllipsisType)
+            else (
+                None
+                if name_per_entry is None
+                else _to_array(name_per_entry, "put_fold_values.name_per_entry", _STRINGS)
+            )
+        ),
+        title=None if isinstance(title, EllipsisType) else _check_maybe_str(title, "put_fold_values.title"),
+        max_fold=(
+            3.0 if isinstance(max_fold, EllipsisType) else _check_scalar_float(max_fold, "put_fold_values.max_fold")
+        ),
+        show_legend=(
+            True if isinstance(show_legend, EllipsisType) else _check_bool(show_legend, "put_fold_values.show_legend")
+        ),
+        hover_format=(
+            hover_format
+            if isinstance(hover_format, EllipsisType)
+            else (
+                None
+                if hover_format is None
+                else _check_union(HoverFormat, (), array_members=(), map_member=None, pairs_member=None)(
+                    hover_format, "put_fold_values.hover_format"
+                )
+            )
+        ),
+    )
+
+
+def put_fold_matrix_values(
+    sinks: MatrixDataSinks,
+    fold_per_row_per_column: npt.ArrayLike,
+    *,
+    name_per_row: npt.ArrayLike | None | EllipsisType = ...,
+    name_per_column: npt.ArrayLike | None | EllipsisType = ...,
+    title: str | None | EllipsisType = ...,
+    max_fold: float | EllipsisType = ...,
+    show_legend: bool | EllipsisType = ...,
+    hover_format: HoverFormat | None | EllipsisType = ...,
+) -> None:
+    """
+    Put the ``fold_per_row_per_column`` into the ``sinks`` as ratios (2 to the power of each fold), shown by
+    :py:func:`put_fold_configuration`, and name the rows and the columns after the ``name_per_row`` and the
+    ``name_per_column`` (if given). Every fold data source of a matrix ends with this. The hovers show each ratio by the
+    ``hover_format``, followed by its fold.
+
+    ``sinks``: The sinks.
+
+    ``fold_per_row_per_column``: The fold of each entry of each row and column.
+
+    ``name_per_row``: The name of each row, or ``None`` to keep the names the rows have. The default is ``None``.
+
+    ``name_per_column``: The name of each column, or ``None`` to keep the names the columns have. The default is
+    ``None``.
+
+    ``title``: The title of the values (of the legend, and of the hovers), if any. The default is ``None``.
+
+    ``max_fold``: The fold at either end of the colors (``MAX_FOLD_FROM_MEDIAN_FOR_GRAPHS``). The default is ``3.0``.
+
+    ``show_legend``: Whether to show the legend. The default is ``True``.
+
+    ``hover_format``: The format of the ratios in the hovers, or ``None`` for somegraphsts' ``DEFAULT_HOVER_FORMAT``.
+    The default is ``FOLD_HOVER_FORMAT_FOR_GRAPHS``.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_fold_matrix_values(
+        sinks,
+        _to_matrix(fold_per_row_per_column, "put_fold_matrix_values.fold_per_row_per_column", _NUMBERS),
+        name_per_row=(
+            None
+            if isinstance(name_per_row, EllipsisType)
+            else (
+                None
+                if name_per_row is None
+                else _to_array(name_per_row, "put_fold_matrix_values.name_per_row", _STRINGS)
+            )
+        ),
+        name_per_column=(
+            None
+            if isinstance(name_per_column, EllipsisType)
+            else (
+                None
+                if name_per_column is None
+                else _to_array(name_per_column, "put_fold_matrix_values.name_per_column", _STRINGS)
+            )
+        ),
+        title=None if isinstance(title, EllipsisType) else _check_maybe_str(title, "put_fold_matrix_values.title"),
+        max_fold=(
+            3.0
+            if isinstance(max_fold, EllipsisType)
+            else _check_scalar_float(max_fold, "put_fold_matrix_values.max_fold")
+        ),
+        show_legend=(
+            True
+            if isinstance(show_legend, EllipsisType)
+            else _check_bool(show_legend, "put_fold_matrix_values.show_legend")
+        ),
+        hover_format=(
+            hover_format
+            if isinstance(hover_format, EllipsisType)
+            else (
+                None
+                if hover_format is None
+                else _check_union(HoverFormat, (), array_members=(), map_member=None, pairs_member=None)(
+                    hover_format, "put_fold_matrix_values.hover_format"
+                )
+            )
+        ),
+    )
+
+
+def put_coordinates_configuration(sinks: Sinks) -> None:
+    """
+    Show coordinates (e.g. of a UMAP): the axis at its edge, with no ticks and no grid, since a coordinate means nothing
+    on its own.
+
+    ``sinks``: The sinks.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_coordinates_configuration(sinks)
+
+
+def put_coordinates_values(
+    sinks: VectorDataSinks,
+    coordinate_per_entry: npt.ArrayLike,
+    *,
+    name_per_entry: npt.ArrayLike | None | EllipsisType = ...,
+    title: str | None | EllipsisType = ...,
+) -> None:
+    """
+    Put the ``coordinate_per_entry`` (e.g. of a UMAP) into the ``sinks``, with no hovers (a coordinate means nothing on
+    its own), shown by :py:func:`put_coordinates_configuration`, and name the entities after the ``name_per_entry`` (if
+    given). Every coordinates data source ends with this.
+
+    ``sinks``: The sinks.
+
+    ``coordinate_per_entry``: The coordinate of each entry.
+
+    ``name_per_entry``: The name of each entry, or ``None`` to keep the names the entities have. The default is
+    ``None``.
+
+    ``title``: The title of the coordinates (of the axis), if any. The default is ``None``.
+
+    Raises a ``ValueError`` if an argument is invalid, or as the body refuses it.
+    """
+    _function_bodies().put_coordinates_values(
+        sinks,
+        _to_array(coordinate_per_entry, "put_coordinates_values.coordinate_per_entry", _NUMBERS),
+        name_per_entry=(
+            None
+            if isinstance(name_per_entry, EllipsisType)
+            else (
+                None
+                if name_per_entry is None
+                else _to_array(name_per_entry, "put_coordinates_values.name_per_entry", _STRINGS)
+            )
+        ),
+        title=None if isinstance(title, EllipsisType) else _check_maybe_str(title, "put_coordinates_values.title"),
+    )
+
+
 GENE_FRACTION_REGULARIZATION_FOR_GRAPHS: float = 0.00001
 """
 The regularization added to a gene fraction before taking its log.
@@ -70,23 +1221,31 @@ don't move when switching genes.
 """
 
 
-MAX_FOLD_FOR_GRAPHS: float = 3
+MAX_FOLD_FROM_MEDIAN_FOR_GRAPHS: float = 3.0
 """
 The extreme of the color scale of the log-base-2 fold factors between gene expression and median gene expression.
 """
 
 
-SIGNIFICANT_FOLD_FOR_GRAPHS: float = 1
+SIGNIFICANT_FOLD_FROM_MEDIAN_FOR_GRAPHS: float = 1.0
 """
-A gene's log-base-2 fold factor is significant if its absolute value is at least this. A gene with no significant fold
-is hidden from a ``genes_heatmap_graph``.
+A gene's log-base-2 fold factor between its expression and its median expression is significant if its absolute value is
+at least this. A gene with no significant fold is hidden from a ``genes_heatmap_graph``.
 """
 
 
-MINIMAL_FOLD_FOR_GRAPHS: float = 0.1
+MINIMAL_FOLD_FROM_MEDIAN_FOR_GRAPHS: float = 0.1
 """
-The log-base-2 fold factors of a gene with a significant fold (see ``SIGNIFICANT_FOLD_FOR_GRAPHS``) whose absolute value
-is below this are shown as 0.
+The log-base-2 fold factors between gene expression and median gene expression of a gene with a significant fold (see
+``SIGNIFICANT_FOLD_FROM_MEDIAN_FOR_GRAPHS``) whose absolute value is below this are shown as 0.
+"""
+
+
+SIGNIFICANT_FOLD_BETWEEN_GROUPS_FOR_GRAPHS: float = 3.0
+"""
+A gene's log-base-2 fold factor between the expression of 2 groups, in a differential expression report, is significant
+if its absolute value is at least this (and its q value is small enough). The differential expression graph draws its
+bands at this fold.
 """
 
 

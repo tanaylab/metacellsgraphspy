@@ -67,12 +67,13 @@ __all__ = [
     "GENE_FRACTION_REGULARIZATION_FOR_GRAPHS",
     "GENE_POINT_SIZE_FOR_GRAPHS",
     "MAXIMUM_GENE_FRACTION_FOR_GRAPHS",
-    "MAX_FOLD_FOR_GRAPHS",
+    "MAX_FOLD_FROM_MEDIAN_FOR_GRAPHS",
     "MEAN_SIZE_HOVER_FORMAT_FOR_GRAPHS",
     "METACELL_POINT_SIZE_FOR_GRAPHS",
-    "MINIMAL_FOLD_FOR_GRAPHS",
+    "MINIMAL_FOLD_FROM_MEDIAN_FOR_GRAPHS",
     "MOST_CORRELATED_GENES_COUNT_FOR_GRAPHS",
-    "SIGNIFICANT_FOLD_FOR_GRAPHS",
+    "SIGNIFICANT_FOLD_BETWEEN_GROUPS_FOR_GRAPHS",
+    "SIGNIFICANT_FOLD_FROM_MEDIAN_FOR_GRAPHS",
     "SIZE_HOVER_FORMAT_FOR_GRAPHS",
     "TOP_MARKERS_COUNT_FOR_GRAPHS",
     "Via",
@@ -221,21 +222,30 @@ MAXIMUM_GENE_FRACTION_FOR_GRAPHS: float = float(metacellsgraphs_schema.MAXIMUM_G
 
 #: The extreme of the color scale of the log-base-2 fold factors between gene expression and median gene expression.
 #: See the Julia
-#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.MAX_FOLD_FOR_GRAPHS>`
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.MAX_FOLD_FROM_MEDIAN_FOR_GRAPHS>`
 #: for details.
-MAX_FOLD_FOR_GRAPHS: float = float(metacellsgraphs_schema.MAX_FOLD_FOR_GRAPHS)
+MAX_FOLD_FROM_MEDIAN_FOR_GRAPHS: float = float(metacellsgraphs_schema.MAX_FOLD_FROM_MEDIAN_FOR_GRAPHS)
 
-#: A gene's log-base-2 fold factor is significant if its absolute value is at least this. A gene with no significant
-#: fold is hidden from a genes heatmap. See the Julia
-#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.SIGNIFICANT_FOLD_FOR_GRAPHS>`
+#: A gene's log-base-2 fold factor between its expression and its median expression is significant if its absolute
+#: value is at least this. A gene with no significant fold is hidden from a genes heatmap. See the Julia
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.SIGNIFICANT_FOLD_FROM_MEDIAN_FOR_GRAPHS>`
 #: for details.
-SIGNIFICANT_FOLD_FOR_GRAPHS: float = float(metacellsgraphs_schema.SIGNIFICANT_FOLD_FOR_GRAPHS)
+SIGNIFICANT_FOLD_FROM_MEDIAN_FOR_GRAPHS: float = float(metacellsgraphs_schema.SIGNIFICANT_FOLD_FROM_MEDIAN_FOR_GRAPHS)
 
-#: The log-base-2 fold factors of a gene with a significant fold whose absolute value is below this are shown as 0. See
-#: the Julia
-#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.MINIMAL_FOLD_FOR_GRAPHS>`
+#: The log-base-2 fold factors between gene expression and median gene expression of a gene with a significant fold
+#: whose absolute value is below this are shown as 0. See the Julia
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.MINIMAL_FOLD_FROM_MEDIAN_FOR_GRAPHS>`
 #: for details.
-MINIMAL_FOLD_FOR_GRAPHS: float = float(metacellsgraphs_schema.MINIMAL_FOLD_FOR_GRAPHS)
+MINIMAL_FOLD_FROM_MEDIAN_FOR_GRAPHS: float = float(metacellsgraphs_schema.MINIMAL_FOLD_FROM_MEDIAN_FOR_GRAPHS)
+
+#: A gene's log-base-2 fold factor between the expression of 2 groups, in a differential expression report, is
+#: significant if its absolute value is at least this (and its q value is small enough). The differential expression
+#: graph draws its bands at this fold. See the Julia
+#: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.SIGNIFICANT_FOLD_BETWEEN_GROUPS_FOR_GRAPHS>`
+#: for details.
+SIGNIFICANT_FOLD_BETWEEN_GROUPS_FOR_GRAPHS: float = float(
+    metacellsgraphs_schema.SIGNIFICANT_FOLD_BETWEEN_GROUPS_FOR_GRAPHS
+)
 
 #: The number of the strongest marker genes a graph shows when it isn't told which genes to show. See the Julia
 #: :jl:`documentation <data_sources.html#MetacellsGraphs.DataSources.TOP_MARKERS_COUNT_FOR_GRAPHS>`

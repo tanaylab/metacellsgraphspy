@@ -56,8 +56,8 @@ from somegraphspy import put_vector_names_data
 from .data_sources import EXPRESSION_LEVEL_HOVER_FORMAT_FOR_GRAPHS
 from .data_sources import EXPRESSION_LEVEL_PERCENT_HOVER_FORMAT_FOR_GRAPHS
 from .data_sources import FOLD_HOVER_FORMAT_FOR_GRAPHS
-from .data_sources import MINIMAL_FOLD_FOR_GRAPHS
-from .data_sources import SIGNIFICANT_FOLD_FOR_GRAPHS
+from .data_sources import MINIMAL_FOLD_FROM_MEDIAN_FOR_GRAPHS
+from .data_sources import SIGNIFICANT_FOLD_FROM_MEDIAN_FOR_GRAPHS
 from .data_sources import Entries
 from .data_sources import daf_fill_gene_expression
 from .data_sources import daf_fill_genes_expression_matrix
@@ -341,9 +341,9 @@ def ad_get_genes_fold_matrix(
     ``genes`` are all the genes, and the ``entries`` are the whole axis.
     """
     if isinstance(significant_fold, DefaultValue):
-        significant_fold = SIGNIFICANT_FOLD_FOR_GRAPHS
+        significant_fold = SIGNIFICANT_FOLD_FROM_MEDIAN_FOR_GRAPHS
     if isinstance(minimal_fold, DefaultValue):
-        minimal_fold = MINIMAL_FOLD_FOR_GRAPHS
+        minimal_fold = MINIMAL_FOLD_FROM_MEDIAN_FOR_GRAPHS
     if significant_fold is not None:
         if minimal_fold <= 0:
             raise ValueError(f"minimal_fold: {minimal_fold} is not positive")

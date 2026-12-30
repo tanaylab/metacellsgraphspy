@@ -90,11 +90,15 @@ def test_constants() -> None:
     The constants come from metacellsgraphsts' generated module, and the package exports each of them.
     """
     assert mg.GENE_FRACTION_REGULARIZATION_FOR_GRAPHS == 1e-5
-    assert mg.MAX_FOLD_FOR_GRAPHS == 3.0
-    assert isinstance(mg.MAX_FOLD_FOR_GRAPHS, float)
+    assert mg.MAX_FOLD_FROM_MEDIAN_FOR_GRAPHS == 3.0
+    assert isinstance(mg.MAX_FOLD_FROM_MEDIAN_FOR_GRAPHS, float)
+    assert mg.SIGNIFICANT_FOLD_FROM_MEDIAN_FOR_GRAPHS == 1.0
+    assert mg.MINIMAL_FOLD_FROM_MEDIAN_FOR_GRAPHS == 0.1
+    assert mg.SIGNIFICANT_FOLD_BETWEEN_GROUPS_FOR_GRAPHS == 3.0
+    assert isinstance(mg.SIGNIFICANT_FOLD_BETWEEN_GROUPS_FOR_GRAPHS, float)
     assert mg.CORRELATION_HOVER_FORMAT_FOR_GRAPHS == sg.NumberFormat(digits=3)
     constants = [name for name in metacellsgraphs_schema.__all__ if name.isupper()]
-    assert len(constants) == 16
+    assert len(constants) == 17
     for name in constants:
         assert name in data_sources.__all__
         assert getattr(mg, name) == getattr(metacellsgraphs_schema, name), name

@@ -30,7 +30,7 @@ from .anndata_data_sources import ad_get_top_marker_gene_indices
 from .anndata_data_sources import ad_get_type_axes
 from .data_sources import MAXIMUM_GENE_FRACTION_FOR_GRAPHS
 from .data_sources import METACELL_POINT_SIZE_FOR_GRAPHS
-from .data_sources import SIGNIFICANT_FOLD_FOR_GRAPHS
+from .data_sources import SIGNIFICANT_FOLD_FROM_MEDIAN_FOR_GRAPHS
 from .data_sources import TOP_MARKERS_COUNT_FOR_GRAPHS
 from .data_sources import Entries
 from .data_sources import daf_get_differential_expression_report
@@ -253,7 +253,7 @@ def ad_genes_heatmap_graph(
     if entries is None:
         entries = DEFAULT
     if isinstance(significant_fold, DefaultValue):
-        significant_fold = SIGNIFICANT_FOLD_FOR_GRAPHS
+        significant_fold = SIGNIFICANT_FOLD_FROM_MEDIAN_FOR_GRAPHS
     graph = heatmap_graph(figure_title=figure_title)
     ad_fill_genes_fold_matrix(
         graph.entries_matrix_fields(),
